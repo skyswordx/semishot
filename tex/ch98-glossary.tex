@@ -1,0 +1,53 @@
+\chapter*{术语表与常数}\addcontentsline{toc}{chapter}{术语表与常数}\phantomsection\label{ch:glossary}\markboth{术语表与常数}{术语表与常数}
+
+\section*{术语表}\phantomsection\label{tab:glossary}
+\addcontentsline{toc}{section}{术语表（按拼音）}
+\input{gl-terms}
+
+\section*{常数与材料参数}\phantomsection\label{tab:consts}
+\addcontentsline{toc}{section}{常数与材料参数}
+\subsection*{物理常数}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+量 & 符号 & 数值 & 备注\\ \midrule
+电子电荷 & $q$ & $1.602\times10^{-19}\,\mathrm{C}$ & $1\,\mathrm{eV}=1.602\times10^{-19}\,\mathrm{J}$\\
+电子静止质量 & $m_0$ & $9.109\times10^{-31}\,\mathrm{kg}$ & \\
+普朗克常数 & $h$ & $6.626\times10^{-34}\,\mathrm{J\,s}$ & $\hbar=h/2\pi=1.055\times10^{-34}\,\mathrm{J\,s}$\\
+玻尔兹曼常数 & $k_0$ & $1.381\times10^{-23}\,\mathrm{J/K}=8.617\times10^{-5}\,\mathrm{eV/K}$ & \\
+室温热能 & $\kT$ & $0.0259\,\mathrm{eV}$（$T=300\,\mathrm K$） & 课件也写作 $26\,\mathrm{meV}$\\
+真空介电常数 & $\varepsilon_0$ & $8.854\times10^{-12}\,\mathrm{F/m}$ & $=8.854\times10^{-14}\,\mathrm{F/cm}$\\
+氢原子基态电离能 & $E_0$ & $13.6\,\mathrm{eV}$ & 类氢模型的基准\\
+玻尔半径 & $a_0$ & $0.529\,\textup{\AA}$ & $1\,\textup{\AA}=10^{-8}\,\mathrm{cm}$\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+\subsection*{硅、锗、砷化镓（300 K，取课件的数值）}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{center}
+\begin{tabular}{@{}P{4.4cm}P{3.3cm}P{3.3cm}P{3.3cm}@{}}
+\toprule
+参数 & Si & Ge & GaAs\\ \midrule
+晶体结构 & 金刚石 & 金刚石 & 闪锌矿\\
+晶格常数 $a$ & $5.43\,\textup{\AA}$ & $5.66\,\textup{\AA}$ & $5.65\,\textup{\AA}$\\
+原子密度 & $5.0\times10^{22}\,\mathrm{cm^{-3}}$ & $4.4\times10^{22}\,\mathrm{cm^{-3}}$ & $4.4\times10^{22}\,\mathrm{cm^{-3}}$\\
+禁带宽度 $\Eg$ & $1.12\,\mathrm{eV}$，间接 & $0.67\,\mathrm{eV}$，间接 & $1.428\,\mathrm{eV}$，直接\\
+$\Eg(0)$，$\alpha$，$\beta$（Varshni） & $1.170\,\mathrm{eV}$，$4.73\times10^{-4}\,\mathrm{eV/K}$，$636\,\mathrm K$ & $0.743\,\mathrm{eV}$，$4.774\times10^{-4}\,\mathrm{eV/K}$，$235\,\mathrm K$ & \\
+导带底位置 & $\langle100\rangle$ 方向，6 个能谷 & $L$ 点（$\langle111\rangle$ 端），4 个能谷 & $\Gamma$ 点（$k=0$）\\
+$m_l^*$，$m_t^*$ & $0.98m_0$，$0.19m_0$ & $1.64m_0$，$0.082m_0$ & $0.068m_0$（各向同性）\\
+重空穴、轻空穴 & $0.53m_0$，$0.16m_0$ & $0.36m_0$，$0.044m_0$ & \\
+态密度有效质量 $\mdn$，$\mdp$ & $1.08m_0$，$0.59m_0$ & $0.56m_0$，$0.37m_0$ & $0.068m_0$，$0.47m_0$\\
+$\Nc$ & $2.8\times10^{19}\,\mathrm{cm^{-3}}$ & $1.05\times10^{19}\,\mathrm{cm^{-3}}$ & $4.5\times10^{17}\,\mathrm{cm^{-3}}$\\
+$\Nv$ & $1.1\times10^{19}\,\mathrm{cm^{-3}}$ & $5.7\times10^{18}\,\mathrm{cm^{-3}}$ & $8.1\times10^{18}\,\mathrm{cm^{-3}}$\\
+$\nit$（测量值） & $1.5\times10^{10}\,\mathrm{cm^{-3}}$ & $2.4\times10^{13}\,\mathrm{cm^{-3}}$ & $1.1\times10^{7}\,\mathrm{cm^{-3}}$\\
+$\nit$（按上面参数算） & $7.8\times10^{9}\,\mathrm{cm^{-3}}$ & $2\times10^{13}\,\mathrm{cm^{-3}}$ & $2.3\times10^{6}\,\mathrm{cm^{-3}}$\\
+相对介电常数 $\varepsilon_r$ & 11.9（课件类氢估算取 12） & 16.0 & 13.1\\
+浅施主电离能 & P 0.044，As 0.049，Sb 0.039 eV & P 0.0126，As 0.0127，Sb 0.0096 eV & \\
+浅受主电离能 & B 0.045，Al 0.057，Ga 0.065，In 0.16 eV & B 0.01，Al 0.01，Ga 0.011，In 0.011 eV & \\
+简并临界施主浓度（估算） & $3\times10^{20}\,\mathrm{cm^{-3}}$ & $1.6\times10^{19}\,\mathrm{cm^{-3}}$ & \\
+\bottomrule
+\end{tabular}
+\end{center}}
+{\footnotesize 出处：$\Eg$、$\mdn$、$\mdp$、$\Nc$、$\Nv$、$\nit$ 取自 \kj{3-2}{13}；Varshni 参数 \kj{1-4}{25}；空穴有效质量 \kj{1-4}{22}；电离能 \kj{2-1}{15}；简并临界浓度 \kj{3-3}{49}。课件的例题有时用略不同的取值（如 Si 的 $\Nv=1.04\times10^{19}$、$\mep=0.56m_0$，GaAs 的 $\Nc=4.7\times10^{17}$、$\Nv=7.0\times10^{18}$、$\Eg=1.42\,\mathrm{eV}$），做题时\textbf{以题目给的数为准}。$m_l^*,m_t^*$ 与 $\varepsilon_r$ 课件没有给，取自刘恩科《半导体物理学》附录。}

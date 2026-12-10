@@ -1,0 +1,202 @@
+\PassOptionsToPackage{gray}{xcolor}
+\documentclass[11pt,a4paper,openright,oneside]{ctexbook}
+\usepackage[margin=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,mathrsfs}
+\usepackage{booktabs,array,longtable,multirow,tabularx}
+\usepackage{enumitem,varwidth}
+\usepackage{tikz}
+\graphicspath{{./}{../}}% build.py 在 build/ 里编译，图片在上一级
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,patterns,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace,newunicodechar}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{imakeidx}
+\makeindex[title=关键词索引,columns=3,intoc]
+\usepackage{pifont}
+\setcounter{tocdepth}{2}% 目录列到小节（subsection）
+\setcounter{secnumdepth}{2}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Sans CJK SC]
+\setCJKsansfont{Noto Sans CJK SC}[AutoFakeBold=2.5]
+\xeCJKsetcharclass{"2460}{"24FF}{1}
+\setlist{nosep,leftmargin=2em}
+\linespread{1.15}
+\setlength{\parskip}{0.7ex plus 0.3ex minus 0.1ex}% 段与段之间留一点空，读起来不那么密
+\ctexset{chapter={format=\huge\bfseries\sffamily,beforeskip=0pt,afterskip=12pt},
+  section={format=\Large\bfseries\sffamily},subsection={format=\large\bfseries\sffamily}}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\hbversion}{v0.12（2026-12-10）}
+\fancyhead[L]{\small\sffamily 半导体物理 · 入门手册\quad\textbar\quad \hbversion}
+\fancyhead[R]{\small\sffamily\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\bfseries\thepage}
+
+% ---------- 记号（与课件、刘恩科《半导体物理学》一致） ----------
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\kT}{k_0T}% 玻尔兹曼常数写 k_0，课件记法
+\newcommand{\Ec}{E_{\mathrm c}}
+\newcommand{\Ev}{E_{\mathrm v}}
+\newcommand{\Eg}{E_{\mathrm g}}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\Ei}{E_{\mathrm i}}
+\newcommand{\ED}{E_{\mathrm D}}
+\newcommand{\EA}{E_{\mathrm A}}
+\newcommand{\Et}{E_{\mathrm t}}
+\newcommand{\EFn}{E_{\mathrm F}^{\,n}}
+\newcommand{\EFp}{E_{\mathrm F}^{\,p}}
+\newcommand{\Nc}{N_{\mathrm c}}
+\newcommand{\Nv}{N_{\mathrm v}}
+\newcommand{\ND}{N_{\mathrm D}}
+\newcommand{\NA}{N_{\mathrm A}}
+\newcommand{\Nt}{N_{\mathrm t}}
+\newcommand{\nit}{n_{\mathrm i}}
+\newcommand{\men}{m_n^{*}}
+\newcommand{\mep}{m_p^{*}}
+\newcommand{\mdn}{m_{\mathrm{dn}}}
+\newcommand{\mdp}{m_{\mathrm{dp}}}
+\newcommand{\dn}{\Delta n}
+\newcommand{\dpp}{\Delta p}
+\newcommand{\kv}{\bm k}
+\newcommand{\ix}[1]{\index{#1}}
+% 课件页码：\kj{1-2}{17} 印成 [1-2 p17]，即课件第1章2的第 17 页（PDF 页序；pptx 为幻灯片序号）
+\newcommand{\kj}[2]{\mbox{\sffamily\small[#1\,p#2]}}
+
+% ---------- 盒子（黑白打印：图标 + 文字标签 + 边框样式三重区分） ----------
+% 图标
+\newcommand{\icoF}{{\large\ding{110}}}% 实心方块：公式
+\newcommand{\icoR}{{\large\ding{228}}}% 箭头：套路
+\newcommand{\icoW}{\tikz[baseline=-0.12em,x=1em,y=1em]{\draw[line width=0.9pt,line join=round] (0,-0.08)--(1.0,-0.08)--(0.5,0.8)--cycle;\node[inner sep=0,font=\sffamily\bfseries\footnotesize] at (0.5,0.24){!};}}% 感叹号三角：易错
+\newcommand{\icoI}{\tikz[baseline=-0.12em,x=1em,y=1em,line width=0.6pt]{\draw (0.5,0.5) circle (0.27);\draw (0.36,0.27)--(0.36,0.06)--(0.64,0.06)--(0.64,0.27);\draw (0.4,-0.06)--(0.6,-0.06);\foreach \a in {20,90,160}\draw (0.5,0.5)++(\a:0.36)--++(\a:0.16);}}% 灯泡：直觉
+\newcommand{\icoE}{{\large\ding{46}}}% 铅笔：例题
+\tcbset{
+  bxbase/.style={enhanced,breakable,before upper={\setlength{\parskip}{0.7ex plus 0.3ex minus 0.1ex}},fonttitle=\bfseries\sffamily,left=4pt,right=4pt,top=3pt,bottom=3pt},% 框里也照常分段、留段间距
+  % 公式：黑底白字标题 + 粗实线框
+  fmlstyle/.style={bxbase,colback=white,colframe=black,colbacktitle=black,coltitle=white,boxrule=1pt,arc=1.5pt,before skip=6pt,after skip=6pt},
+  % 套路：粗左边条 + 细框，白底标题、标题下细线
+  rcpstyle/.style={bxbase,sharp corners,colback=white,colframe=black,colbacktitle=white,coltitle=black,boxrule=0.4pt,leftrule=4.5pt,titlerule=0.4pt,left=6pt},
+  % 易错：双线框，极浅灰底
+  warnstyle/.style={bxbase,colback=gray!7,colframe=black,colbacktitle=gray!7,coltitle=black,boxrule=1.3pt,arc=0pt,sharp corners,titlerule=0pt,
+    borderline={0.45pt}{2.4pt}{black},left=7pt,right=7pt,top=4pt,bottom=4pt,toptitle=2pt,lefttitle=7pt},
+  % 直觉：虚线框，无标题底色
+  ideastyle/.style={bxbase,colback=white,colbacktitle=white,coltitle=black,frame hidden,titlerule=0pt,arc=3pt,
+    borderline={0.8pt}{0pt}{black,dash pattern=on 4pt off 2.5pt}},
+  % 例题：灰底标题 + 细框
+  examstyle/.style={bxbase,colback=white,colframe=black!75,colbacktitle=gray!28,coltitle=black,boxrule=0.45pt,arc=1pt},
+}
+\newcounter{fml}
+\newtcolorbox[use counter=fml,number format=\arabic,list inside=fml,list type=subsection]{formula}[2][]{%
+  fmlstyle,title={\icoF\ 【公式 F\thetcbcounter】#2},list entry={【公式 F\thetcbcounter】#2},#1}
+\newtcolorbox[auto counter,number within=chapter,list inside=rcp,list type=subsection]{recipe}[2][]{%
+  rcpstyle,title={\icoR\ 【套路 \thetcbcounter】#2},list entry={【套路 \thetcbcounter】#2},#1}
+\newtcolorbox{warn}[1][注意]{warnstyle,title={\icoW\ 【易错】#1}}
+\newtcolorbox{idea}[1][直觉]{ideastyle,title={\icoI\ 【直觉】#1}}
+\newtcolorbox{exam}[1]{examstyle,title={\icoE\ 【例】#1}}
+
+% ---------- 重点标记 ----------
+% 用法：在任意框（formula、recipe、warn、idea、exam）正文的第一行或任意段落前写 \zhongdian{一句话描述}。
+% 版面上印一个黑底白字的 ★ 重点 标签；同时把 描述、章号、页码 写进 main.zdl，书前的重点一览用 \printzhongdian 列出。
+% 写入用 \addtocontents，页码在这一页真正输出时才确定，所以框跨页也只记一次（落在标签所在的那一页）；
+% 读的时候再按编号去重，同一个编号只列一次。
+\makeatletter
+\newcounter{hbzd}
+\newif\ifhbzd@any
+\newcommand{\hbzdtag}{\fboxsep=1.6pt\colorbox{black}{\color{white}\sffamily\bfseries\small\,\ding{72}\,重点\,}}
+\newcommand{\zhongdian}[1]{\par\noindent
+  \global\advance\c@hbzd\@ne
+  \edef\hbzd@id{\the\c@hbzd}%
+  \if@mainmatter\edef\hbzd@ch{\the\c@chapter}\else\def\hbzd@ch{}\fi
+  \raisebox{1.2\baselineskip}[0pt][0pt]{\hypertarget{hbzd.\hbzd@id}{}}%
+  \hbzdtag
+  \addtocontents{zdl}{\protect\hbzdentry{\hbzd@id}{\hbzd@ch}{\unexpanded{#1}}{\thepage}}%
+  \if@filesw\immediate\write\@auxout{\string\hbzdinsec{\thesection}}\fi
+  \par\nobreak\vspace{2pt}}
+% 目录：aux 里记下哪些节含重点，下一轮排目录时在这些节的目录行标题后面加同样的标签
+\newcommand{\hbzdinsec}[1]{\global\expandafter\let\csname hbzd@sec@#1\endcsname\@empty}
+\newcommand{\hbzdtoctag}{\ \hbzdtag}
+\def\hbzd@num{}
+\AtBeginDocument{%
+  \let\hbzd@numberline\numberline
+  \renewcommand*{\numberline}[1]{\gdef\hbzd@num{#1}\hbzd@numberline{#1}}%
+  \let\hbzd@l@section\l@section
+  \renewcommand*{\l@section}[2]{\gdef\hbzd@num{}\hbzd@l@section{#1\hbzd@toccheck}{#2}}}
+\newcommand{\hbzd@toccheck}{\ifx\hbzd@num\@empty\else
+  \ifcsname hbzd@sec@\detokenize\expandafter{\hbzd@num}\endcsname\hbzdtoctag\fi\fi}
+% 一条：#1 编号，#2 章号（书前书后为空），#3 描述，#4 页码
+\newcommand{\hbzdentry}[4]{%
+  \ifcsname hbzd@seen@#1\endcsname\else
+    \global\expandafter\let\csname hbzd@seen@#1\endcsname\@empty
+    \global\hbzd@anytrue
+    \par\noindent\hbox to 4.2em{\sffamily\ifx\relax#2\relax\else\ifnum#2=0 第零章\else 第~#2~章\fi\fi\hfil}%
+    \hangindent=4.2em\hangafter=1
+    \hyperlink{hbzd.#1}{#3}\nobreak\leaders\hbox to 0.8em{\hss.\hss}\hfill\nobreak
+    \hbox{\hyperlink{hbzd.#1}{p.\,#4}}\par
+  \fi}
+\newcommand{\printzhongdian}{\begingroup\parskip=3pt\global\hbzd@anyfalse
+  \@starttoc{zdl}%
+  \ifhbzd@any\else\par\noindent 目前还没有标记重点。\par\fi
+  \endgroup}
+\makeatother
+
+% 各章开头的课程地图位置：#1 是要涂灰的格子编号（1 到 6）
+\providecommand{\whereami}[1]{\begin{center}\begin{tikzpicture}[font=\scriptsize]
+\foreach \i in {#1} \fill[gray!30] ({2.55*\i-1.2},-0.3) rectangle ({2.55*\i+1.2},0.3);
+\foreach \i/\t in {1/① 晶体结构,2/② 能带,3/③ 有效质量·空穴,4/④ 杂质能级,5/⑤ 平衡统计,6/⑥ 非平衡·输运} \node[draw,minimum width=2.4cm,minimum height=0.6cm,inner sep=1pt] (w\i) at (2.55*\i,0) {\t};
+\foreach \i in {1,...,5} {\pgfmathtruncatemacro{\j}{\i+1}\draw[-{Stealth}] (w\i)--(w\j);}
+\end{tikzpicture}\end{center}}
+\makeatother
+% 每章首页落在 PDF 的奇数页（按实际输出的张数算，与页脚印的页码无关），方便双面打印后分章装订；需要时补一张空白页
+\newcounter{hbabspage}
+\AddToHook{shipout/after}{\stepcounter{hbabspage}}
+\renewcommand{\cleardoublepage}{\clearpage\ifodd\value{hbabspage}\hbox{}\thispagestyle{empty}\newpage\fi}
+% 本书页码引用统一写成 p.页码（与页脚印的页码相同）
+\AtBeginDocument{\NewCommandCopy\hbpageref\pageref\DeclareRobustCommand*{\pageref}[1]{p.\,\hbpageref{#1}}}
+% ---------- 排版：节标题不孤零零留在页底 ----------
+% 节标题后面常紧跟 属于 标签和一个框；框排不下时会被整个挪到下一页，标题就留在上一页底部。
+% \hbneed{高度}：量当前页真实剩余高度，不够就换页。和 \Needspace* 的区别是先把前面的竖直间距
+% 摘下来再放回去，这样标题前的 \addvspace 照常和上一个框的间距合并，不会凭空多出空白。
+% 中间放的 \penalty0 是合法断点，保证量的时候当前页没有超出（用 10000 会量到已经溢出的页）。
+\makeatletter
+\newcommand{\hbneed}[1]{\par\begingroup
+  \skip@\lastskip\ifdim\skip@>\z@\vskip-\skip@\fi
+  \penalty\z@
+  \dimen@#1\relax\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii\break\else\ifdim\skip@>\z@\vskip\skip@\fi\fi
+  \endgroup}
+\makeatother
+\AddToHook{cmd/section/before}{\hbneed{8\baselineskip}}
+\begin{document}
+\frontmatter
+\include{ch00-front}
+\mainmatter
+\setcounter{chapter}{-1}
+\include{ch00b-primer}
+\include{ch01-crystal}
+\include{ch02-band}
+\include{ch03-mass}
+\include{ch04-impurity}
+\include{ch05-stat}
+\include{ch06-noneq}
+\include{ch08-pn}
+\include{ch07-examples}
+\backmatter
+\include{ch98-glossary}
+\cleardoublepage
+\printindex
+\end{document}

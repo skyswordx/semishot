@@ -1,0 +1,911 @@
+% =====================================================================
+% 第 5 章：载流子的平衡态统计分布（课件 3-1、3-2、3-3）
+% =====================================================================
+\providecommand{\bandframe}[1][3.2]{%
+  \draw[thick] (0,1.6)--(#1,1.6) node[right,font=\scriptsize]{$\Ec$};
+  \draw[thick] (0,0)--(#1,0) node[right,font=\scriptsize]{$\Ev$};
+  \fill[gray!12] (0,1.6) rectangle (#1,2.0);
+  \fill[gray!25] (0,-0.4) rectangle (#1,0);}
+
+\chapter{平衡统计：座位数乘上座率}\label{ch:stat}
+\whereami{5}
+
+\begin{idea}[这一章在整门课里的位置]
+前四章回答的是电子可以待在哪里，也就是导带、价带和杂质能级，这一章要回答的则是\textbf{实际待了多少个}。课件开头用了一个很好懂的比方 \kj{3-1}{2}：要知道体育场里有多少观众，就数一数座位，再乘上上座率。
+\[
+\text{人数}=\text{座位数}\times\text{上座率}
+\qquad\Longleftrightarrow\qquad
+n_0=\frac1V\int_{\Ec}^{\infty} g_c(E)\,f(E)\dd E .
+\]
+右边的积分初看吓人，其实做的事和左边一样。把导带按能量切成很多薄片，每一片里有多少座位乘上这一片的上座率，就是这一片里的电子数，积分就是把所有薄片里的电子数加起来。
+
+这里的座位数就是\textbf{态密度} $g(E)$，它说的是能量在 $E$ 附近、每单位能量有多少个电子能待的状态，只由能带结构决定（\pageref{sec:dos}）。课件的 $g_c(E)$ 数的是整块晶体（体积 $V$）里的状态，所以要除以 $V$ 才得到每立方厘米的电子数 $n_0$。
+
+上座率则是\textbf{费米分布} $f(E)$，即一个能量为 $E$ 的状态有电子的几率，它只由温度和费米能级 $\EF$ 决定（\pageref{sec:fermi}）。两者相乘再积分，就得到本章最重要的两个公式 $n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$ 和 $p_0=\Nv\ee^{-(\EF-\Ev)/\kT}$（\pageref{sec:n0p0}）。现在不必看懂它们，只要记住一旦知道费米能级 $\EF$ 在哪，\textbf{电子和空穴的浓度就都能算出来}。
+
+有了这两个公式，剩下的事情都是在问 $\EF$ 在哪。本征半导体靠 $n_0=p_0$ 定出 $\EF$（\pageref{sec:Ei}），掺杂半导体靠\textbf{电中性条件}定出 $\EF$（\pageref{sec:neutral}）；温度不同时近似方法也不同，于是又分出四个温区（\pageref{sec:n-regions}）。最后，掺杂太重时玻尔兹曼近似会失效，这种情况叫简并（\pageref{sec:degenerate}）。
+\end{idea}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+课件小节 & 本书 & 课件页 \\ \midrule
+3.1 状态密度（含一维、二维） & \pageref{sec:dos}, \pageref{sec:dos-dim} & \kj{3-1}{4}～\kj{3-1}{25}\\
+3.2.1～3.2.2 费米能级、费米分布、玻尔兹曼近似 & \pageref{sec:fermi}, \pageref{sec:boltz} & \kj{3-1}{29}～\kj{3-1}{41}\\
+3.2.3 导带电子和价带空穴浓度 & \pageref{sec:n0p0} & \kj{3-1}{43}～\kj{3-1}{48}\\
+3.3 本征半导体 & \pageref{sec:np}～\pageref{sec:Ei} & \kj{3-2}{2}～\kj{3-2}{17}\\
+3.4.1 杂质能级的占据、电中性条件 & \pageref{sec:imp-occ}, \pageref{sec:neutral} & \kj{3-3}{3}～\kj{3-3}{12}\\
+3.4.2 单一杂质的四个温区 & \pageref{sec:n-regions}, \pageref{sec:EF-doping} & \kj{3-3}{14}～\kj{3-3}{34}\\
+3.4.3 补偿情形 & \pageref{sec:compensated} & \kj{3-3}{36}～\kj{3-3}{42}\\
+3.5 简并半导体 & \pageref{sec:degenerate}, \pageref{sec:degen-criterion} & \kj{3-3}{45}～\kj{3-3}{51}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>=Stealth]
+% 三栏：g(E)、f(E)、g f
+\begin{scope}
+\draw[->] (0,-1.9)--(0,2.0) node[above]{$E$};
+\draw[thick] (0,0.6)--(-0.15,0.6) node[left]{$\Ec$};
+\draw[thick] (0,-0.6)--(-0.15,-0.6) node[left]{$\Ev$};
+\draw[thick,domain=0:1.3,samples=40] plot ({sqrt(\x)*1.2},{0.6+\x});
+\draw[thick,domain=0:1.2,samples=40] plot ({sqrt(\x)*1.2},{-0.6-\x});
+\node at (1.0,-2.2){座位数 $g(E)$};
+\end{scope}
+\node at (2.15,0){$\times$};
+\begin{scope}[xshift=2.9cm]
+\draw[->] (0,-1.9)--(0,2.0) node[above]{$E$};
+\draw[dashed] (0,0.15)--(1.5,0.15) node[right]{$\EF$};
+\draw[thick,domain=-1.8:1.9,samples=60] plot ({1.2/(1+exp((\x-0.15)/0.25))},{\x});
+\draw[dotted] (1.2,-1.9)--(1.2,1.9);
+\node[above] at (1.2,1.9){1};
+\node at (0.8,-2.2){上座率 $f(E)$};
+\end{scope}
+\node at (5.0,0){$=$};
+\begin{scope}[xshift=5.7cm]
+\draw[->] (0,-1.9)--(0,2.0) node[above]{$E$};
+\draw[thick] (0,0.6)--(-0.15,0.6);
+\draw[thick] (0,-0.6)--(-0.15,-0.6);
+\fill[gray!40,domain=0:1.3,samples=40] (0,0.6) -- plot ({6.6*sqrt(\x)*exp(-\x/0.18)},{0.6+\x}) -- (0,1.9) -- cycle;
+\fill[gray!70,domain=0:1.2,samples=40] (0,-0.6) -- plot ({3.0*sqrt(\x)*exp(-\x/0.18)},{-0.6-\x}) -- (0,-1.8) -- cycle;
+\node[anchor=west] at (0.9,0.85){电子 $g_c f$，面积 $=n_0$};
+\node[anchor=west] at (0.9,-0.85){空穴 $g_v(1-f)$，面积 $=p_0$};
+\node at (1.2,-2.2){人数 $n_0$、$p_0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：本章的总图。左边是态密度，带边处为零、往带里按 $\sqrt{|E-E_{\text{边}}|}$ 增大；中间是费米分布，$\EF$ 以下几乎全满、以上几乎全空；相乘以后，电子挤在导带底附近一个约 $\kT$ 宽的薄层里，空穴挤在价带顶附近。图中 $\EF$ 画得偏上，对应 n 型，电子比空穴多。}
+
+% =====================================================================
+\section{三维态密度：在 k 空间里数座位}\label{sec:dos}\ix{态密度}\ix{态密度}
+
+\begin{idea}[先在 k 空间里数，再换算成能量]
+态密度 $g(E)=\dd Z/\dd E$ 是能量在 $E$ 到 $E+\dd E$ 之间的状态数 $\dd Z$ 除以 $\dd E$。按能量直接去数并不方便，但\textbf{在 k 空间里状态是均匀分布的}（每个状态占一样大的小方格），所以做法是先在 k 空间数，再换算成能量。
+\end{idea}
+
+为什么要绕到 k 空间去数，可以用一个比方来理解。设想一个城市的住户在地图上均匀分布，每平方公里一样多，你想知道离市中心 5 到 6 公里之间住了多少户：只要算出这一圈环形的面积，再乘上每平方公里的户数就行。
+
+k 空间就是这张地图，每个电子状态是一户人家，它们均匀分布；而电子的能量只取决于它离 k 空间原点有多远，所以某个能量区间对应的正好是 \textbf{k 空间里的一层球壳}，数出球壳里的状态数，再除以能量区间的宽度，就得到态密度。
+
+这个比方在一点上和真实情况不同：地图是二维的，k 空间是三维的，所以\textbf{要数的是球壳的体积}，而不是圆环的面积。
+
+\subsection{第一步：k 空间里每个状态占多大地方}
+这一步要回答 k 空间这张地图上，住户之间隔多远。真实的晶体有表面，表面附近的情况处理起来很麻烦。好在晶体里的原子数多到 $10^{22}$ 量级，表面那一层对整体的状态数几乎没有影响，所以可以换一种好算的假设：设想晶体在每个方向上首尾相接，电子走出右边界就从左边界回来。
+
+这样一来，波函数沿任何方向走过长度 $L$ 都必须回到原来的值，也就是\textbf{一个长度 $L$ 里要正好装下整数个波长}。
+
+考虑边长为 $L$ 的立方体晶体（体积 $V=L^3$），要求波函数以 $L$ 为周期，也就是周期性边界条件，于是 \kj{3-1}{6}
+\[
+k_x=\frac{2\pi n_x}{L},\quad k_y=\frac{2\pi n_y}{L},\quad k_z=\frac{2\pi n_z}{L},\qquad n_x,n_y,n_z=0,\pm1,\pm2,\dots
+\]
+这三个式子里的 $n_x,n_y,n_z$ 是整数，它们就是长度 $L$ 里装下的波长个数。可见允许的 $\kv$ 在 k 空间里排成边长为 $2\pi/L$ 的方格点阵，每个点占的体积是 $(2\pi/L)^3=(2\pi)^3/V$。
+
+对一块 1 厘米见方的硅来说，晶格常数只有 5.43 埃，沿一个方向就有约 $1.8\times10^{7}$ 个允许的 $k$ 值，点排得非常密，所以后面可以放心地把点数当成连续的体积来算，\textbf{用积分代替一个一个地数}。又因为每个 $\kv$ 可以放自旋相反的两个电子，所以 \kj{3-1}{7}
+\[
+\text{k 空间单位体积内的状态数}=\frac{2}{(2\pi)^3/V}=\frac{2V}{(2\pi)^3}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>=Stealth]
+\foreach \x in {-1.5,-1,...,1.5} \foreach \y in {-1.5,-1,...,1.5} \fill[gray] (\x,\y) circle (0.9pt);
+\draw[->] (-1.9,0)--(1.9,0) node[right]{$k_x$};
+\draw[->] (0,-1.9)--(0,1.9) node[above]{$k_y$};
+\draw[thick] (0,0) circle (1.05);
+\draw[thick,dashed] (0,0) circle (1.3);
+\draw[->] (0,0)--(40:1.05) node[pos=0.55,above left=-2pt]{$k$};
+\draw[<->] (-40:1.05)--(-40:1.3) node[right]{$\dd k$};
+\draw[<->] (1.0,-1.75)--(1.5,-1.75) node[midway,below]{$2\pi/L$};
+\node[align=left,anchor=west] at (2.3,0.6){一个点 = 一个 $\kv$\\ = 两个状态（自旋）};
+\node[align=left,anchor=west] at (2.3,-0.4){球壳 $k\to k+\dd k$ 里的点\\ 对应能量 $E\to E+\dd E$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{第二到四步：球壳 → 状态数 → 能量}
+在导带底附近，等能面是球（各向同性），$E(k)=\Ec+\dfrac{\hbar^2k^2}{2\men}$。这个式子说的是，电子的能量只取决于 $\kv$ 的长度 $k$，不取决于方向，$k$ 越大，能量越高。这样一来，能量从 $E$ 到 $E+\dd E$ 的那些状态，就对应 k 空间里半径从 $k$ 到 $k+\dd k$ 的一层球壳。
+
+于是整个计算的思路是：先把能量区间的宽度 $\dd E$ 换成球壳的厚度 $\dd k$，再算出球壳的体积，乘上 k 空间里每单位体积的状态数，得到状态数 $\dd Z$，最后除以 $\dd E$。下面的四步法就是把这句话逐步写成式子。
+
+\begin{recipe}[label=rcp:dos]{态密度四步法（课件的 $\dd k\to\dd\Omega^*\to\dd Z\to\dd E$）\kj{3-1}{11}}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{$\dd k\sim\dd E$}：这一步把能量的宽度换成球壳的厚度。由 $E-\Ec=\dfrac{\hbar^2k^2}{2\men}$ 得 $k=\dfrac{\sqrt{2\men(E-\Ec)}}{\hbar}$，$\dd k=\dfrac{1}{\hbar}\sqrt{\dfrac{\men}{2(E-\Ec)}}\dd E$。
+\item \textbf{$\dd\Omega^*\sim\dd k$}：这一步算球壳的体积，它等于球面积乘厚度，$\dd\Omega^*=4\pi k^2\dd k$。
+\item \textbf{$\dd Z\sim\dd\Omega^*$}：这一步把体积换成状态数，用的就是第一步得到的每单位体积的状态数，$\dd Z=\dfrac{2V}{(2\pi)^3}\dd\Omega^*$。
+\item \textbf{$\dd Z\sim\dd E$}：把 1、2 代入 3，
+$\dd Z=\dfrac{2V}{(2\pi)^3}\cdot4\pi\cdot\dfrac{2\men(E-\Ec)}{\hbar^2}\cdot\dfrac{1}{\hbar}\sqrt{\dfrac{\men}{2(E-\Ec)}}\dd E
+=\dfrac{V}{2\pi^2}\dfrac{(2\men)^{3/2}}{\hbar^3}(E-\Ec)^{1/2}\dd E$。
+再用 $\hbar=h/2\pi$ 换成课件的写法。
+\end{enumerate}
+课件还给了另一种顺序 \kj{3-1}{12}：先写出半径为 $k$ 的球里一共有多少状态 $Z(E)=\dfrac{2V}{(2\pi)^3}\cdot\dfrac43\pi k^3=\dfrac{V}{3\pi^2}\dfrac{[2\men(E-\Ec)]^{3/2}}{\hbar^3}$，再对 $E$ 求导。两种顺序结果一样，但\textbf{后一种不容易漏因子}，所以推荐考试时用它。
+\end{recipe}
+
+\begin{formula}[label=fml:dos3d]{三维态密度（抛物线能带，球形等能面）\kj{3-1}{15}}
+\[
+g_c(E)=\frac{\dd Z}{\dd E}=4\pi V\frac{(2\men)^{3/2}}{h^3}(E-\Ec)^{1/2},\qquad
+g_v(E)=4\pi V\frac{(2\mep)^{3/2}}{h^3}(\Ev-E)^{1/2}.
+\]
+式子里 $\men$ 是电子的有效质量，$h$ 是普朗克常数，$E-\Ec$ 是电子能量高出导带底多少。除以 $V$ 就是单位体积的态密度（单位 $\mathrm{J^{-1}\,m^{-3}}$ 或 $\mathrm{eV^{-1}\,cm^{-3}}$）。态密度在带边处为零，因为带边对应 $k=0$，球壳的半径为零，里面没有状态；往带里按 $\sqrt{\text{离带边的距离}}$ 增长（抛物线）；有效质量越大，态密度也越大，$g\propto m^{*3/2}$。
+
+\textbf{这个结果只在带边附近成立}，因为只有那里的 $E(k)$ 才是抛物线，好在载流子本来就只待在带边附近一个 $\kT$ 厚的薄层里。
+\end{formula}
+
+\begin{warn}[三个最常漏的因子]
+\begin{itemize}
+\item \textbf{自旋的 2}：每个 $\kv$ 放两个电子，k 空间状态密度是 $2V/(2\pi)^3$，不是 $V/(2\pi)^3$。
+\item \textbf{$h$ 与 $\hbar$}：$4\pi(2m)^{3/2}/h^3$ 和 $(2m)^{3/2}/(2\pi^2\hbar^3)$ 是同一个数；把 $h$ 和 $\hbar$ 混着代，会差 $(2\pi)^3\approx248$ 倍。
+\item \textbf{要不要 $V$}：课件公式带着 $V$，表示整块晶体的状态数；题目问每立方厘米多少状态时要除掉 $V$，单位换成 $\mathrm{cm^{-3}}$。
+\end{itemize}
+\end{warn}
+
+\subsection{硅、锗导带不是一个球：状态密度有效质量}\ix{状态密度有效质量}\ix{状态密度有效质量}
+硅的导带底有 6 个等价的旋转椭球能谷，锗有 4 个（8 个半椭球）（\pageref{sec:ellipsoid}），所以前面的球形公式不能直接用。
+
+好在回头看上面的推导，\textbf{态密度其实只取决于一件事}：能量不超过 $E$ 的状态，在 k 空间里占了多大体积。所以只要找一个球，让它包住的体积和那几个椭球加起来一样大，就可以用这个等效的球来顶替，球形公式照用。下面分三步找这个球的质量。
+
+第一步，看一个椭球有多大。一个能谷的等能面是椭球 $\dfrac{\hbar^2}{2}\Big(\dfrac{k_1^2+k_2^2}{m_t}+\dfrac{k_3^2}{m_l}\Big)=E-\Ec$。令其中两个分量为零，就能读出沿第三个方向的半轴长，例如令 $k_2=k_3=0$，得到 $k_1$ 方向的半轴正比于 $\sqrt{m_t}$。这样，它的三个半轴分别正比于 $\sqrt{m_t}$、$\sqrt{m_t}$、$\sqrt{m_l}$，而椭球的体积是 $\frac43\pi$ 乘三个半轴的积，所以体积正比于 $(m_t^2m_l)^{1/2}$。
+
+第二步，和球比较。有效质量为 $m$ 的球形能带，同一能量下的球体积正比于 $m^{3/2}$。让两个体积相等，就得到一个椭球相当于一个质量为 $(m_t^2m_l)^{1/3}$ 的球，也就是\textbf{三个方向质量的几何平均}。
+
+第三步，把能谷加起来。$s$ 个能谷的总体积要用一个球来顶替，就要求 $\mdn^{3/2}=s\,(m_t^2m_l)^{1/2}$，即
+\[
+\mdn=s^{2/3}\left(m_l m_t^2\right)^{1/3}
+\]
+（$s$ 是能谷个数）。把球形公式里的 $\men$ 换成 $\mdn$，\textbf{所有公式都可以照用}。价带顶的情况是重空穴、轻空穴两个带叠在一起，它们在同一个能量上各自提供座位。每个带的态密度都正比于自己质量的 $3/2$ 次方，把两个带的状态数相加，再把总数写成一个等效质量的 $3/2$ 次方，就得到
+\[
+\mdp=\left[(m_p)_l^{3/2}+(m_p)_h^{3/2}\right]^{2/3}.
+\]
+\begin{exam}{由能谷参数算状态密度有效质量}\label{ex:mdn}
+\textbf{题}：硅 $m_l=0.98m_0$，$m_t=0.19m_0$，$s=6$；锗 $m_l=1.64m_0$，$m_t=0.082m_0$，$s=4$。空穴：硅 $(m_p)_h=0.53m_0$、$(m_p)_l=0.16m_0$；锗 $0.36m_0$、$0.044m_0$ \kj{1-4}{22}。求 $\mdn,\mdp$。
+
+\textbf{解}：硅 $\mdn=6^{2/3}(0.98\times0.19^2)^{1/3}m_0=3.302\times0.328\,m_0=1.08m_0$；锗 $\mdn=4^{2/3}(1.64\times0.082^2)^{1/3}m_0=0.56m_0$。
+硅 $\mdp=(0.16^{1.5}+0.53^{1.5})^{2/3}m_0=(0.064+0.386)^{2/3}m_0=0.59m_0$；锗 $\mdp=(0.0092+0.216)^{2/3}m_0=0.37m_0$。
+这正是课件参数表 \kj{3-2}{13} 里的 $\mdn,\mdp$。
+\end{exam}
+
+\subsection{数状态的两道课件例题}
+\begin{exam}{课件例题：$\Ec$ 到 $\Ec+\gamma\kT$ 之间的有效状态总数 \kj{3-1}{16}}\label{ex:dos-kT}
+\textbf{题}：导出能量在 $\Ec$ 与 $\Ec+\gamma\kT$ 之间时，导带上单位体积的状态总数，$\gamma$ 是任意常数。
+
+\textbf{解}：单位体积态密度写成 $\hbar$ 的形式 $g_c(E)=\dfrac{\men\sqrt{2\men}}{\pi^2\hbar^3}\sqrt{E-\Ec}$，积分
+\[
+N=\int_{\Ec}^{\Ec+\gamma\kT}\frac{\men\sqrt{2\men}}{\pi^2\hbar^3}\sqrt{E-\Ec}\dd E
+=\frac{2}{3}\,\frac{\men\sqrt{2\men}}{\pi^2\hbar^3}\,(\gamma\kT)^{3/2}.
+\]
+代个数进去看看：取 $\gamma=1$、$\men=m_0$、$T=300\,\mathrm K$，得 $N=1.89\times10^{19}\,\mathrm{cm^{-3}}$。和后面的 $\Nc=2.51\times10^{19}\,\mathrm{cm^{-3}}$（$\men=m_0$）相比，$N/\Nc=4/(3\sqrt\pi)=0.752$。也就是说，导带底往上一个 $\kT$ 的薄层里的状态数就和 $\Nc$ 同一量级，$\Nc$ 之所以叫有效状态密度，原因就在这里（\pageref{sec:n0p0}）。
+\end{exam}
+
+\begin{exam}{课件例题：0 到 1 eV 之间的状态数 \kj{3-1}{17}}\label{ex:dos-1eV}
+\textbf{题}：取 $m=m_0$，求能量（从带边量起）在 0 和 $1\,\mathrm{eV}$ 之间的单位体积状态数。
+
+\textbf{解}：
+\[
+N=\int_0^{1\,\mathrm{eV}}\frac{4\pi(2m)^{3/2}}{h^3}\sqrt E\dd E=\frac{4\pi(2m)^{3/2}}{h^3}\cdot\frac23E^{3/2}
+=\frac{4\pi(2\times9.11\times10^{-31})^{3/2}}{(6.625\times10^{-34})^3}\cdot\frac23(1.6\times10^{-19})^{3/2}.
+\]
+得 $N=4.5\times10^{27}\,\mathrm{m^{-3}}=4.5\times10^{21}\,\mathrm{cm^{-3}}$。注意 $E$ 要先换成焦耳，这样算出的结果是 SI 单位 $\mathrm{m^{-3}}$，最后乘 $10^{-6}$ 才换成 $\mathrm{cm^{-3}}$。
+\end{exam}
+
+% =====================================================================
+\section{一维、二维的态密度}\label{sec:dos-dim}\ix{态密度}\ix{能带调控}\ix{能带调控}
+
+\begin{idea}[低维只换掉 k 空间里的壳]
+低维情形的四步法完全不变，要换掉的只有第 2、3 步：k 空间里的壳从三维的球壳变成二维的圆环、一维的两条线段，每个 $k$ 占的地方也从 $(2\pi/L)^3$ 变成 $(2\pi/L)^2$、$2\pi/L$ \kj{3-1}{20}, \kj{3-1}{21}。算下来的结果是\textbf{三维 $\propto\sqrt E$、二维是常数、一维 $\propto1/\sqrt E$}。
+\end{idea}
+
+\textbf{量子阱}是一层只有几个纳米厚的半导体薄膜，电子在厚度方向上被夹住，只能在薄膜平面里自由运动，所以是二维的；\textbf{量子线}则把电子限制在一根细线里，只能沿线运动，是一维的。
+
+三种结果的差别可以从壳的形状直接看出来。能量 $E$ 正比于 $k^2$，所以能量增加 $\dd E$ 时，$k$ 只增加 $\dd k\propto\dd E/k$，$k$ 越大，\textbf{同样的能量宽度对应的壳越薄}。三维的球壳面积正比于 $k^2$，乘上厚度 $\dd E/k$，状态数正比于 $k\propto\sqrt E$；二维的圆环周长正比于 $k$，乘上厚度 $\dd E/k$，$k$ 正好消掉，所以是常数；一维只有两段线段，长度不随 $k$ 变，乘上厚度 $\dd E/k$，就剩下 $1/k\propto1/\sqrt E$。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+维度 & k 空间里的壳 & 每个 $k$ 占的地方 & 状态数 $\dd Z$ & 态密度 $g(E)$（$E$ 从带边量起）\\ \midrule
+三维（体材料） & $4\pi k^2\dd k$ & $(2\pi)^3/V$ & $\dfrac{2V}{(2\pi)^3}4\pi k^2\dd k$ & $\dfrac{V(2m^*)^{3/2}}{2\pi^2\hbar^3}E^{1/2}$\\
+二维（量子阱、薄膜） & $2\pi k\dd k$ & $(2\pi)^2/S$ & $\dfrac{2S}{(2\pi)^2}2\pi k\dd k$ & $\dfrac{Sm^*}{\pi\hbar^2}$（常数）\\
+一维（量子线） & $2\dd k$（$\pm k$ 两段） & $2\pi/L$ & $\dfrac{2L}{2\pi}2\dd k$ & $\dfrac{L}{\pi\hbar}\sqrt{\dfrac{2m^*}{E}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=4.6cm,height=3.6cm,xlabel={$E$},ylabel={$g(E)$},xtick=\empty,ytick=\empty,title={\small 三维},axis lines=left,ymin=0,xmin=0]
+\addplot[thick,domain=0:4,samples=60]{sqrt(x)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=4.6cm,height=3.6cm,xlabel={$E$},xtick=\empty,ytick=\empty,title={\small 二维（多个子带）},axis lines=left,ymin=0,xmin=0]
+\addplot[thick,const plot] coordinates {(0,0)(0.5,1)(2,2)(3.5,3)(4,3)};
+\addplot[dotted,domain=0:4,samples=60]{0.85*sqrt(x)+0.0};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=4.6cm,height=3.6cm,xlabel={$E$},xtick=\empty,ytick=\empty,title={\small 一维},axis lines=left,ymin=0,ymax=3.2,xmin=0]
+\addplot[thick,domain=0.52:4,samples=80]{1/sqrt(x-0.5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：三种维度的态密度。二维的每个量子化子带贡献一个台阶，台阶的包络（点线）贴着三维的 $\sqrt E$ 曲线；一维在每个子带底部发散。课件 \kj{3-1}{22}～\kj{3-1}{25} 有同样的对照图。}
+
+\begin{warn}[低维的 $\pm k$ 和面积]
+一维时同一个 $|k|$ 对应 $+k$、$-k$ 两个态，球壳退化成两段长 $\dd k$ 的线段，这个 2 不要漏掉。二维结果里的 $S$ 是面积，题目问单位面积态密度时，得到的是 $m^*/(\pi\hbar^2)$，单位为 $\mathrm{J^{-1}\,m^{-2}}$。
+\end{warn}
+
+% =====================================================================
+\section{费米能级与费米分布：上座率}\label{sec:fermi}\ix{费米能级}\ix{费米分布函数}
+
+\begin{idea}[一个状态有电子的几率]
+知道了座位数，还要知道上座率，也就是一个状态上有电子的几率，它在 0 和 1 之间。电子是费米子，按泡利不相容原理，\textbf{一个状态最多放一个电子}。在热平衡时，能量为 $E$ 的状态有电子的几率是
+\[
+f(E)=\frac{1}{1+\exp\!\left(\dfrac{E-\EF}{\kT}\right)}.
+\]
+式子里 $E$ 是我们关心的那个状态的能量，$\EF$ 是费米能级，$k_0$ 是玻尔兹曼常数，$\kT$ 是温度 $T$ 下热运动的典型能量，室温时约 0.026 eV。整个式子只依赖于一个比值：这个状态比 $\EF$ 高出多少个 $\kT$。\textbf{费米能级可以看成一把能量标尺}，比它低几个 $\kT$ 的状态几乎全满，比它高几个 $\kT$ 的几乎全空，正好在 $\EF$ 上的状态则是半满。
+\end{idea}
+
+把几个数代进去就能看清楚。正好在 $\EF$ 上时，指数是 $\ee^0=1$，$f=1/(1+1)=1/2$；比 $\EF$ 高 $3\kT$ 时，$\ee^3\approx20$，$f\approx1/21$，不到 5\%；比 $\EF$ 低 $3\kT$ 时，$\ee^{-3}\approx0.05$，$f\approx1/1.05$，超过 95\%。下面公式框里的表把更多的点列了出来。
+
+\subsection[费米能级是什么]{费米能级是什么 \kj{3-1}{29}}
+在 $T=0\,\mathrm K$ 时，电子从最低的能级一层层往上填，$\EF$ 就是填到的最高那一层，它以下的状态全满，以上全空。
+
+温度不为零时，$\EF$ 的意义要从热力学去理解：它是电子系统的化学势（可以理解为往系统里多放一个电子要付出的能量），而\textbf{处在热平衡的系统只有一个统一的 $\EF$}，后面讲非平衡状态（\pageref{sec:quasi-fermi}）和器件课里的 pn 结时都要靠这一条。至于 $\EF$ 具体落在禁带的什么位置，取决于温度、导电类型和杂质含量，本章后半部分做的事情，说到底就是把它求出来。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.5cm,height=5cm,xlabel={$(E-\EF)/\text{eV}$},ylabel={$f(E)$},xmin=-0.25,xmax=0.25,ymin=0,ymax=1.05,
+  legend style={font=\scriptsize,at={(0.98,0.97)},anchor=north east,draw=none},grid=major,grid style={gray!20}]
+\addplot[very thick,const plot] coordinates {(-0.25,1)(0,0)(0.25,0)};
+\addlegendentry{$T=0$}
+\addplot[thick,dashed,domain=-0.25:0.25,samples=100]{1/(1+exp(x/0.0259))};
+\addlegendentry{$T=300\,\mathrm K$}
+\addplot[thick,dotted,domain=-0.25:0.25,samples=100]{1/(1+exp(x/0.0517))};
+\addlegendentry{$T=600\,\mathrm K$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：不同温度下的费米分布 \kj{3-1}{31}。所有曲线都过 $(\EF,\tfrac12)$，并且关于这一点中心对称；温度越高，台阶的过渡区越宽，宽度约几个 $\kT$。}
+
+\begin{formula}[label=fml:fermi]{费米分布与空穴占据几率 \kj{3-1}{33}, \kj{3-1}{34}}
+\[
+f(E)=\frac{1}{1+\ee^{(E-\EF)/\kT}},\qquad
+1-f(E)=\frac{1}{1+\ee^{(\EF-E)/\kT}}\ \ (\text{状态空着，即被空穴占据的几率}).
+\]
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$E-\EF$ & $-5\kT$ & $-3\kT$ & $-\kT$ & $0$ & $\kT$ & $3\kT$ & $5\kT$\\ \midrule
+$f(E)$ & 0.993 & 0.953 & 0.731 & 0.5 & 0.269 & 0.047 & 0.0067\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{formula}
+
+\begin{idea}[为什么分布关于 $\EF$ 对称]
+由 $f(\EF+x)+f(\EF-x)=1$ 可知，比 $\EF$ 高 $x$ 处有电子的几率，等于比 $\EF$ 低 $x$ 处空着的几率，所以\textbf{电子分布和空穴分布在 $\EF$ 两侧互为镜像}。下面例 1 能一行解出来，靠的就是这一点。
+\end{idea}
+
+\hbneed{6\baselineskip}% 排版：框标题不单独留在页底
+\begin{exam}{课件例题 1：$\EF$ 在哪 \kj{3-1}{35}}\label{ex:fermi1}
+\textbf{题}：导带边 $\Ec$ 被电子占据的几率正好等于价带边 $\Ev$ 处空着的几率，求 $\EF$。
+
+\textbf{解}：$f(\Ec)=1-f(\Ev)$，即 $\dfrac{1}{1+\ee^{(\Ec-\EF)/\kT}}=\dfrac{1}{1+\ee^{(\EF-\Ev)/\kT}}$，所以 $\Ec-\EF=\EF-\Ev$，
+\[
+\EF=\frac{\Ec+\Ev}{2},
+\]
+在禁带正中间。
+\end{exam}
+
+\begin{exam}{课件例题 2 \kj{3-1}{36}, \kj{3-1}{37}}\label{ex:fermi2}
+\textbf{(a)} 热平衡、$T>0$，能量正好在 $\EF$ 的状态占有几率：$f(\EF)=\dfrac{1}{1+\ee^0}=\dfrac12$。
+
+\textbf{(b)} $\EF$ 位于 $\Ec$，求 $\Ec+\kT$ 处有电子的几率：$f=\dfrac{1}{1+\ee^{1}}=0.269$。
+
+\textbf{(c)} 在 $\Ec+\kT$ 处，状态被占据的几率等于未被占据的几率，求 $\EF$：$f(\Ec+\kT)=1-f(\Ec+\kT)$，所以 $f=\tfrac12$，即 $\EF=\Ec+\kT$。课件 \kj{3-1}{37} 把两边通分后得到同一结论。
+\end{exam}
+
+% =====================================================================
+\section{玻尔兹曼近似}\label{sec:boltz}\ix{玻尔兹曼近似}\ix{简并半导体}
+
+\begin{idea}[离 $\EF$ 好几个 $\kT$ 时，分母里的 1 可以扔掉]
+导带里的状态离 $\EF$ 通常有好几个 $\kT$，占据几率本来就很小，所以分母里的 1 可以扔掉。比如离 $\EF$ 有 $3\kT$ 时，分母是 $1+20$，扔掉 1 只差 5\%，离得更远时差得更少：
+\[
+E-\EF\gg\kT\ \Rightarrow\ f(E)\approx\ee^{-(E-\EF)/\kT}.
+\]
+几率本来就很小时，泡利不相容原理的限制形同虚设（不会有两个电子去抢同一个状态），\textbf{费米分布退化成经典的玻尔兹曼分布} \kj{3-1}{40}。
+
+用体育场的比方说，一个座位只能坐一个人这条规矩，只有在座位快坐满时才会把人挤走；上座率只有百分之几时，几乎没有人会碰上座位已被占的情况，有没有这条规矩结果都一样。
+\end{idea}
+
+\begin{formula}[label=fml:boltz]{玻尔兹曼近似 \kj{3-1}{41}}
+\[
+f_B(E)=\ee^{-(E-\EF)/\kT}\quad(E-\EF\gg\kT),\qquad
+1-f(E)\approx\ee^{-(\EF-E)/\kT}\quad(\EF-E\gg\kT).
+\]
+这样做的相对误差是 $\dfrac{f_B-f}{f}=\ee^{-(E-\EF)/\kT}$，能量差 $2\kT$ 时为 13.5\%，差 $3\kT$ 时为 5\%，差 $5\kT$ 时只有 0.7\%。
+\end{formula}
+
+\begin{warn}[什么时候不能用]
+如果 $\EF$ 离导带底（或价带顶）不到约 $2\kT$，甚至进入了能带，就不能再用玻尔兹曼近似，而要用费米积分，这就是\textbf{简并半导体}（\pageref{sec:degenerate}）。课件把非简并的条件写成 $\Ec-\EF>2\kT$ \kj{3-3}{48}。
+\end{warn}
+
+% =====================================================================
+\section{导带电子与价带空穴浓度}\label{sec:n0p0}\ix{有效状态密度}
+
+现在把座位数和上座率合起来。推导的目标是一个只含 $\EF$ 和材料常数的简单式子，中间要做三个近似，每个近似都有它成立的理由，下面的四步里逐一交代。
+
+\begin{recipe}[label=rcp:n0deriv]{推导 $n_0$ 的四步 \kj{3-1}{43}～\kj{3-1}{45}}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{单位能量间隔的电子数} $=$ 座位数 $\times$ 上座率：$\dd N=f(E)g_c(E)\dd E$。
+\item \textbf{对整个导带积分}，再除以体积：$n_0=\dfrac1V\displaystyle\int_{\Ec}^{E_c'}f(E)g_c(E)\dd E$（$E_c'$ 是导带顶）。
+\item \textbf{三个近似}：$\Ec-\EF\gg\kT$，用玻尔兹曼分布；带边的抛物线 $g_c$ 当作整个导带都适用；积分上限 $E_c'$ 换成 $\infty$（高能处 $f$ 早已是零，多积的部分没有贡献）。第二个近似能用，是因为电子几乎全挤在导带底往上几个 $\kT$ 的薄层里，离带边远的地方 $g_c$ 画得准不准，乘上几乎为零的 $f$ 以后都无所谓。
+\item \textbf{换元积分}：这一步的目的是把单位和常数都提到积分外面，只留下一个纯数的积分。令 $x=(E-\Ec)/\kT$，也就是用 $\kT$ 作单位来量电子高出导带底多少。于是 $\sqrt{E-\Ec}=(\kT)^{1/2}x^{1/2}$，$\dd E=\kT\dd x$，两者合起来提出 $(\kT)^{3/2}$；玻尔兹曼因子也拆成两个，$\ee^{-(E-\EF)/\kT}=\ee^{-(\Ec-\EF)/\kT}\,\ee^{-x}$，前一个和积分变量无关，也提到外面。这样就得到
+\[
+n_0=\frac{4\pi(2\mdn)^{3/2}}{h^3}\ee^{-(\Ec-\EF)/\kT}(\kT)^{3/2}\int_0^\infty x^{1/2}\ee^{-x}\dd x,
+\qquad\int_0^\infty x^{1/2}\ee^{-x}\dd x=\Gamma(\tfrac32)=\frac{\sqrt\pi}{2}.
+\]
+这个积分不用学伽马函数也能算：令 $x=u^2$，它变成 $2\displaystyle\int_0^\infty u^2\ee^{-u^2}\dd u$，分部积分后化成高斯积分 $\displaystyle\int_0^\infty\ee^{-u^2}\dd u=\frac{\sqrt\pi}{2}$，结果就是 $\frac{\sqrt\pi}{2}$。记住这个数就够了，$\Gamma(\tfrac32)$ 只是它的名字。
+\end{enumerate}
+最后把积分外面的常数合并：$4\pi(2\mdn)^{3/2}(\kT)^{3/2}h^{-3}$ 乘 $\frac{\sqrt\pi}{2}$，正好可以写成 $2\left(\frac{2\pi\mdn\kT}{h^2}\right)^{3/2}$，这就是下面公式框里的 $\Nc$。价带空穴的推导完全对称，只要用 $1-f\approx\ee^{-(\EF-E)/\kT}$ 乘 $g_v$，再从 $-\infty$ 积到 $\Ev$ \kj{3-1}{46}。
+\end{recipe}
+
+\begin{formula}[label=fml:n0p0]{平衡载流子浓度（非简并）\kj{3-1}{45}, \kj{3-1}{48}}
+\[
+n_0=\Nc\exp\!\left(-\frac{\Ec-\EF}{\kT}\right),\qquad
+p_0=\Nv\exp\!\left(-\frac{\EF-\Ev}{\kT}\right),
+\]
+\[
+\Nc=2\left(\frac{2\pi\mdn\kT}{h^2}\right)^{3/2},\qquad
+\Nv=2\left(\frac{2\pi\mdp\kT}{h^2}\right)^{3/2}.
+\]
+这两个式子要这样读。$\Nc$、$\Nv$ 是两个只和材料、温度有关的常数，单位和浓度一样；指数里的 $\Ec-\EF$ 是费米能级在导带底下面多远，除以 $\kT$ 就是隔了多少个 $\kT$。$\EF$ 离导带底越远，电子就越少，而且是\textbf{按指数减少}；空穴的式子同理，看 $\EF$ 离价带顶多远。
+
+以硅为例，$\EF$ 在导带底下 0.25 eV，约 9.7 个 $\kT$，指数因子约 $6.4\times10^{-5}$，乘上 $\Nc$ 得 $n_0\approx1.8\times10^{15}\,\mathrm{cm^{-3}}$，下面的例题就是这样算的。
+
+好用的数值形式：$\Nc=2.51\times10^{19}\left(\dfrac{\mdn}{m_0}\right)^{3/2}\left(\dfrac{T}{300\,\mathrm K}\right)^{3/2}\,\mathrm{cm^{-3}}$。
+\end{formula}
+
+\begin{idea}[$\Nc$ 的意思：把整个导带压成一个能级]
+$n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$ 可以这样想象：导带里所有的状态都挤在 $\Ec$ 这一个能级上，一共 $\Nc$ 个（每立方厘米），每个状态的占据几率都是玻尔兹曼因子 $\ee^{-(\Ec-\EF)/\kT}$，两者相乘正好就是这个式子。所以 $\Nc$ 叫\textbf{导带有效状态密度}，它的量级 $10^{19}\,\mathrm{cm^{-3}}$ 正是导带底往上一个 $\kT$ 里的状态数（\pageref{ex:dos-kT}）。又因为 $\Nc\propto T^{3/2}$，温度升高时这个薄层变厚，有效座位也随之变多。
+\end{idea}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+300 K & Si & Ge & GaAs\\ \midrule
+$\mdn$，$\mdp$ & $1.08m_0$，$0.59m_0$ & $0.56m_0$，$0.37m_0$ & $0.068m_0$，$0.47m_0$\\
+$\Nc$（$\mathrm{cm^{-3}}$） & $2.8\times10^{19}$ & $1.05\times10^{19}$ & $4.5\times10^{17}$\\
+$\Nv$（$\mathrm{cm^{-3}}$） & $1.1\times10^{19}$ & $5.7\times10^{18}$ & $8.1\times10^{18}$\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize 课件参数表 \kj{3-2}{13}。用上面的数值形式核对：$2.51\times10^{19}\times1.08^{3/2}=2.82\times10^{19}$，$2.51\times10^{19}\times0.59^{3/2}=1.14\times10^{19}$。}
+\end{center}
+
+\begin{exam}{课件例题：已知 $\EF$ 求 $n_0,p_0$ \kj{3-2}{16}}\label{ex:given-EF}
+\textbf{题}：$T=300\,\mathrm K$，硅 $\Nc=2.8\times10^{19}\,\mathrm{cm^{-3}}$，$\Nv=1.04\times10^{19}\,\mathrm{cm^{-3}}$，$\Eg=1.12\,\mathrm{eV}$。费米能级比导带底低 $0.25\,\mathrm{eV}$，求 $n_0,p_0$。
+
+\textbf{解}：$\EF-\Ev=1.12-0.25=0.87\,\mathrm{eV}$。
+\begin{gather*}
+n_0=2.8\times10^{19}\exp\!\left(-\frac{0.25}{0.0259}\right)=1.8\times10^{15}\,\mathrm{cm^{-3}},\\
+p_0=1.04\times10^{19}\exp\!\left(-\frac{0.87}{0.0259}\right)=2.7\times10^{4}\,\mathrm{cm^{-3}}.
+\end{gather*}
+从结果可以看出，$\EF$ 只移动了零点几电子伏，$n_0$ 和 $p_0$ 就相差十一个数量级，因为 $\EF$ 每移动 $\kT\ln10=0.0596\,\mathrm{eV}$，浓度就变 10 倍。
+\end{exam}
+
+\begin{warn}[两个指数的符号]
+$n_0$ 的指数里是 $\Ec-\EF$，$p_0$ 的是 $\EF-\Ev$，两者都是\textbf{正数}（非简并时 $\EF$ 在禁带里），前面都带负号。写完可以这样自检：$\EF$ 往上移时，$n_0$ 应该变大，$p_0$ 应该变小。
+\end{warn}
+
+% =====================================================================
+\section{浓度积 $n_0p_0=\nit^2$}\label{sec:np}\ix{浓度积}\ix{浓度积}
+
+把两个公式相乘，两个指数相加，$-(\Ec-\EF)-(\EF-\Ev)=-(\Ec-\Ev)=-\Eg$，$\EF$ 正好消掉了：
+\begin{formula}[label=fml:np]{浓度积 \kj{3-2}{6}}
+\[
+n_0p_0=\Nc\Nv\exp\!\left(-\frac{\Eg}{\kT}\right)=\nit^2 .
+\]
+\end{formula}
+课件总结了这个乘积的四条性质 \kj{3-2}{6}。首先，它只与有效质量、禁带宽度和温度有关，也就是只取决于材料参数和温度，\textbf{与 $\EF$ 位置、掺杂浓度无关}。其次，它对本征和掺杂半导体都适用，前提是热平衡和非简并。第三，为了和非平衡情形区分，平衡浓度都带下标 0，非平衡时 $np\neq\nit^2$（\pageref{sec:quasi-fermi}）。最后，温度一定时 $n_0$ 增大，$p_0$ 就减小，两者\textbf{像跷跷板一样}：掺施主让电子变多，空穴就按 $p_0=\nit^2/n_0$ 变少。
+
+举个数，室温的硅 $\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$，掺施主让电子浓度到 $10^{15}$ 时，空穴就只剩 $2.25\times10^{5}$，比纯硅里少了约五个数量级。
+
+\begin{idea}[为什么乘积不变]
+这背后是\textbf{产生和复合的动态平衡}。电子空穴对的产生率只由温度决定，而复合率正比于 $np$，因为一个电子要碰上一个空穴才能复合。平衡时两者相等，$np$ 也就被钉死在一个只与温度有关的常数上（\pageref{sec:direct-rec}）。
+\end{idea}
+
+% =====================================================================
+\section{本征载流子浓度}\label{sec:intrinsic}\ix{本征载流子浓度}\ix{本征半导体}
+
+\begin{idea}[本征半导体里电子和空穴一样多]
+在本征半导体（不掺杂、没有缺陷）里，导带电子全部来自价带，每激发一个电子就留下一个空穴，所以 $n_0=p_0=\nit$ \kj{3-2}{7}，把它代入浓度积就得到 $\nit$。
+\end{idea}
+
+\begin{formula}[label=fml:ni]{本征载流子浓度 \kj{3-2}{7}}
+\[
+\nit=\sqrt{\Nc\Nv}\exp\!\left(-\frac{\Eg}{2\kT}\right)\propto T^{3/2}\exp\!\left(-\frac{\Eg}{2\kT}\right).
+\]
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+300 K & Ge & Si & GaAs\\ \midrule
+$\Eg$ & $0.67\,\mathrm{eV}$ & $1.12\,\mathrm{eV}$ & $1.428\,\mathrm{eV}$\\
+$\nit$ 测量值（$\mathrm{cm^{-3}}$） & $2.4\times10^{13}$ & $1.5\times10^{10}$ & $1.1\times10^{7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{formula}
+
+\begin{warn}[硅的 $\nit$ 取哪个数]
+按 $\Nc=2.8\times10^{19}$、$\Nv=1.1\times10^{19}$、$\Eg=1.12$ 代公式得 $7.1\times10^{9}$（课件表里的计算值是 $7.8\times10^9$），测量值是 $1.5\times10^{10}$ \kj{3-2}{13}。两者差两倍，主要是因为 $\Eg$ 和有效质量本身随温度变，测量也有误差。\textbf{题目给了 $\nit$ 就用题目的；没给就用 $1.5\times10^{10}\,\mathrm{cm^{-3}}$}（课件的例题都这样取）。较新的文献值是 $9.65\times10^{9}$，不必理会。
+\end{warn}
+
+\subsection[$\nit$ 随温度的变化]{$\nit$ 随温度的变化 \kj{3-2}{9}}
+$\nit$ 由指数 $\ee^{-\Eg/2\kT}$ 主导，对温度极其敏感，这一点有好几个用处。第一，$\ln(\nit T^{-3/2})$ 对 $1/T$ 作图是一条直线，斜率为 $-\Eg/(2k_0)$，可以用来测禁带宽度。之所以要先除掉 $T^{3/2}$，是因为对公式取对数后，$\ln\nit$ 等于常数加 $\frac32\ln T$ 再减 $\frac{\Eg}{2k_0}\cdot\frac1T$，把 $\frac32\ln T$ 这一项挪到左边，剩下的就是 $1/T$ 的一次函数。
+
+第二，指数的形式说明\textbf{禁带越宽，$\nit$ 越小}：Ge、Si、GaAs 的 $\Eg$ 依次增大，$\nit$ 依次差约三个数量级。
+
+第三，这又决定了器件的极限工作温度。器件靠掺杂控制载流子，一旦 $\nit$ 涨到和掺杂浓度相当，\textbf{掺杂就失去了控制作用}（进入本征区，\pageref{sec:n-regions}）。宽禁带材料（SiC、GaN）的 $\nit$ 小，能在高温下工作，所以叫高温半导体。
+
+同样的道理也回答了本征材料要多纯：要让室温载流子主要来自本征激发，\textbf{杂质浓度必须低于 $\nit$ 的量级}。课件把这个要求写成杂质含量的上限 \kj{3-2}{13}，按杂质原子占全部原子的比例来读，是 Ge 低于 $10^{-9}$、Si 低于 $10^{-12}$、GaAs 低于 $10^{-15}$。以硅为例，比例 $10^{-12}$ 就是每 $10^{12}$ 个硅原子里不到一个杂质原子，换成浓度约 $5\times10^{10}\,\mathrm{cm^{-3}}$，正好和硅的 $\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$ 同一量级。
+
+\begin{warn}[课件的纯度上限要按原子比例读]
+课件原文写的是 \textsf{Ge低于$10^{9}\,\mathrm{cm^{-3}}$，Si低于$10^{12}\,\mathrm{cm^{-3}}$，GaAs低于$10^{15}\,\mathrm{cm^{-3}}$} \kj{3-2}{13}。如果真按浓度来读，就和上面的规则对不上：GaAs 的 $\nit$ 只有 $1.1\times10^{7}$，上限却是三者中最宽的 $10^{15}$，比它的 $\nit$ 还大 8 个数量级；Si 的 $10^{12}$ 也比 $1.5\times10^{10}$ 大。
+
+换成杂质原子占全部原子的比例，三个数就都对上了：$\nit$ 除以原子密度，Ge 是 $2.4\times10^{13}/4.4\times10^{22}\approx5\times10^{-10}$，Si 是 $1.5\times10^{10}/5\times10^{22}=3\times10^{-13}$，GaAs 是 $1.1\times10^{7}/4.4\times10^{22}\approx2.5\times10^{-16}$，量级正好是 $10^{-9}$、$10^{-12}$、$10^{-15}$。
+
+所以课件的 $10^{9}$、$10^{12}$、$10^{15}$ 应理解为\textbf{比例} $10^{-9}$、$10^{-12}$、$10^{-15}$，对应的杂质浓度约为 Ge $4\times10^{13}$、Si $5\times10^{10}$、GaAs $4\times10^{7}\,\mathrm{cm^{-3}}$，都和各自的 $\nit$ 同量级。
+\end{warn}
+
+\begin{exam}{课件例题：GaAs 在 300 K 和 450 K 的 $\nit$ \kj{3-2}{15}}\label{ex:gaas-ni}
+\textbf{题}：300 K 时 GaAs 的 $\Nc=4.7\times10^{17}$、$\Nv=7.0\times10^{18}\,\mathrm{cm^{-3}}$，都正比于 $T^{3/2}$；$\Eg=1.42\,\mathrm{eV}$ 且不随温度变。求 300 K 和 450 K 的 $\nit$。
+
+\textbf{解}：300 K：$\nit^2=4.7\times10^{17}\times7.0\times10^{18}\exp(-1.42/0.0259)=5.09\times10^{12}$，$\nit=2.26\times10^{6}\,\mathrm{cm^{-3}}$。
+
+450 K：$\kT=0.0259\times\tfrac{450}{300}=0.03885\,\mathrm{eV}$，$\Nc\Nv$ 乘 $(450/300)^3$，
+$\nit^2=4.7\times10^{17}\times7.0\times10^{18}\times1.5^3\exp(-1.42/0.03885)=1.48\times10^{21}$，$\nit=3.85\times10^{10}\,\mathrm{cm^{-3}}$。
+
+可见升温 150 度，$\nit$ 增大四个多数量级，而这几乎全部来自指数项，$1.5^{3/2}=1.84$ 只贡献了不到两倍。
+
+这个结果和表里的数不一样，是因为这里用的是题目给的 $\Nc$、$\Nv$ 和 $\Eg=1.42\,\mathrm{eV}$，算出的是计算值，和上面表里 300 K 的测量值 $1.1\times10^{7}\,\mathrm{cm^{-3}}$ 差约 5 倍，原因和硅一样（见上面硅的 $\nit$ 取哪个数那个易错框）。\textbf{题目给了参数就按参数算}。
+\end{exam}
+
+% =====================================================================
+\section{本征费米能级}\label{sec:Ei}\ix{本征费米能级}
+
+本征半导体里的费米能级有一个专门的记号 $\Ei$，它是\textbf{后面衡量掺杂的基准线}。本征时 $n_0=p_0$，即 $\Nc\ee^{-(\Ec-\Ei)/\kT}=\Nv\ee^{-(\Ei-\Ev)/\kT}$，两边取对数 \kj{3-2}{12}，得到 $\ln\Nc-\frac{\Ec-\Ei}{\kT}=\ln\Nv-\frac{\Ei-\Ev}{\kT}$，把含 $\Ei$ 的项移到一边，两边乘 $\kT$ 再除以 2，就得到下面第一个等号。第二个等号用的是 $\Nv/\Nc=(\mdp/\mdn)^{3/2}$，指数上的 $3/2$ 乘到前面的 $1/2$ 上，变成 $3/4$。结果是
+\begin{formula}[label=fml:Ei]{本征费米能级 $\Ei$}
+\[
+\Ei=\frac{\Ec+\Ev}{2}+\frac{\kT}{2}\ln\frac{\Nv}{\Nc}
+=\frac{\Ec+\Ev}{2}+\frac{3\kT}{4}\ln\frac{\mdp}{\mdn}.
+\]
+用 $\Ei$ 和 $\nit$ 改写浓度（任何非简并平衡半导体都成立；做法是把 $n_0$ 的式子除以 $\EF=\Ei$ 时的同一个式子，也就是除以 $\nit$，$\Nc$ 和 $\Ec$ 就都消掉了）：
+\[
+n_0=\nit\exp\!\left(\frac{\EF-\Ei}{\kT}\right),\qquad p_0=\nit\exp\!\left(\frac{\Ei-\EF}{\kT}\right).
+\]
+\end{formula}
+
+\begin{exam}{课件例题：硅的 $\Ei$ 偏离禁带中线多少 \kj{3-2}{14}}\label{ex:Ei-si}
+\textbf{题}：硅 $\mdn=1.08m_0$，$\mdp=0.56m_0$，$T=300\,\mathrm K$，求 $\Ei$ 相对禁带中央的位置。
+
+\textbf{解}：$\Ei-E_{\text{mid}}=\dfrac34(0.0259)\ln\dfrac{0.56}{1.08}=-0.0128\,\mathrm{eV}=-12.8\,\mathrm{meV}$。
+
+$\Ei$ 在禁带中央以下 12.8 meV，和半个禁带 560 meV 相比可以忽略，所以\textbf{通常认为本征费米能级就在禁带中线}。它之所以偏下，是因为 $\mdn>\mdp$，导带的座位多，$\Ei$ 要稍往下移才能让电子和空穴一样多，而且温度越高偏得越多 \kj{3-2}{17}。
+
+还要说明一点，课件这道题取 $\mdp=0.56m_0$，和同一课件参数表（上面的表）里硅的 $0.59m_0$ 不一致，0.56 恰好是表里锗的 $\mdn$。这里保留课件的取值；用 0.59 算得 $-11.7\,\mathrm{meV}$，结论不变。
+\end{exam}
+
+\begin{idea}[$\EF-\Ei$ 是掺杂程度的刻度]
+从 $n_0=\nit\ee^{(\EF-\Ei)/\kT}$ 可以看出，$\EF$ 在 $\Ei$ 上方就是 n 型，每高出 $0.0596\,\mathrm{eV}$，电子就多 10 倍；在下方则是 p 型。所以看能带图时，只要看 \textbf{$\EF$ 离 $\Ei$ 有多远}，就知道掺得有多重。
+\end{idea}
+
+% =====================================================================
+\section{杂质能级上的电子：占据几率}\label{sec:imp-occ}\ix{杂质电离}\ix{杂质电离}\ix{杂质电离}
+
+\begin{idea}[杂质能级只能放一个电子]
+能带里的一个能级（一个 $\kv$）可以放自旋相反的两个电子，\textbf{施主能级却只能放一个电子}：放第二个电子要克服两个电子挤在同一个杂质上的很强的库仑排斥，能量高得多，所以实际上只放一个。不过这一个电子自旋朝上朝下都行。正因为多了这个二选一，占据几率的公式里多出一个系数 $1/g_D$，$g_D=2$ \kj{3-3}{8}。
+\end{idea}
+
+这个系数可以这样数出来。施主能级空着只有一种情形；有电子则有自旋朝上、朝下两种情形，每种情形相对于空着的权重都是 $\ee^{-(\ED-\EF)/\kT}$。所以有电子的几率等于 $\dfrac{2\ee^{-(\ED-\EF)/\kT}}{1+2\ee^{-(\ED-\EF)/\kT}}$，分子分母同除以 $2\ee^{-(\ED-\EF)/\kT}$，就是下面公式框里的 $f_D$。和普通能级相比，有电子的情形多了一种，所以\textbf{施主比普通能级更容易留住电子}。
+
+\begin{formula}[label=fml:impocc]{施主、受主能级的占据 \kj{3-3}{9}～\kj{3-3}{11}}
+\textbf{施主}（$g_D=2$）：能级上有电子（未电离）的几率
+\[
+f_D(E)=\frac{1}{1+\frac{1}{g_D}\ee^{(\ED-\EF)/\kT}},\qquad
+n_D=\ND f_D=\frac{\ND}{1+\frac12\ee^{(\ED-\EF)/\kT}},
+\]
+\[
+n_D^+=\ND-n_D=\frac{\ND}{1+2\ee^{(\EF-\ED)/\kT}}.
+\]
+第三个式子是用 $\ND$ 减去 $n_D$ 得来的：记 $y=\ee^{(\ED-\EF)/\kT}$，$1-\dfrac{1}{1+y/2}=\dfrac{y/2}{1+y/2}=\dfrac{1}{1+2/y}$，而 $1/y=\ee^{(\EF-\ED)/\kT}$。
+
+\textbf{受主}（$g_A=4$）：受主上的空穴可以来自重空穴带或轻空穴带，再乘上自旋的两种，一共 4 种放法。能级上有空穴（未电离）的几率
+\[
+f_A(E)=\frac{1}{1+\frac{1}{g_A}\ee^{(\EF-\EA)/\kT}},\qquad
+p_A=\frac{\NA}{1+\frac14\ee^{(\EF-\EA)/\kT}},\qquad
+p_A^-=\NA-p_A=\frac{\NA}{1+4\ee^{(\EA-\EF)/\kT}}.
+\]
+\end{formula}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\EF$ 相对 $\ED$ 的位置 & $f_D$（未电离几率） & 电离比例 $n_D^+/\ND$ & 说法\\ \midrule
+$\ED-\EF\gg\kT$（$\EF$ 远在 $\ED$ 之下） & $\to0$ & $\to1$ & 基本全部电离\\
+$\EF=\ED$ & $2/3$ & $1/3$ & 三分之一电离\\
+$\EF-\ED\gg\kT$（$\EF$ 远在 $\ED$ 之上） & $\to1$ & $\to0$ & 基本没有电离\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+在表的第一行和第二行之间可以再补一个数：$\EF$ 在 $\ED$ 下方 $3\kT$ 时，电离比例是 $1/(1+2\ee^{-3})\approx0.91$，也就是说，$\EF$ 只要比 $\ED$ 低三个 $\kT$，九成的施主就已经电离了。
+
+\begin{warn}[$\EF=\ED$ 时不是一半]
+普通能级在 $\EF$ 处半满，杂质能级在 $\EF$ 处有电子的几率却是 $\dfrac{1}{1+\frac12}=\dfrac23$ \kj{3-3}{9}；同样，受主在 $\EF=\EA$ 时有空穴的几率是 $\dfrac{1}{1+\frac14}=0.8$。另外要注意两种写法的区别：$n_D^+$ 的分母里是 $2\ee^{(\EF-\ED)/\kT}$，$n_D$ 的分母里是 $\frac12\ee^{(\ED-\EF)/\kT}$，\textbf{指数的符号和系数是一起翻转的}。
+\end{warn}
+
+% =====================================================================
+\section{电中性条件：定出 $\EF$ 的方程}\label{sec:neutral}\ix{电中性条件}
+
+\begin{idea}[正电荷总数等于负电荷总数]
+整块半导体不带电，所以正电荷总数等于负电荷总数。正电荷来自电离的施主和价带空穴，负电荷来自电离的受主和导带电子，而每一项都是 $\EF$ 的函数，于是\textbf{这一个方程就能解出 $\EF$} \kj{3-3}{5}。温度和掺杂浓度是已知的，四项里唯一的未知数就是 $\EF$；解出 $\EF$ 以后，再代回去，四种浓度就全知道了。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>=Stealth]
+\bandframe[6.0]
+\foreach \x in {0.4,1.2,...,5.6} \draw[thick] (\x-0.18,1.3)--(\x+0.18,1.3);
+\node[right] at (6.0,1.3){$\ED$};
+\foreach \x in {0.8,2.8,4.8} \draw[thick] (\x-0.18,0.3)--(\x+0.18,0.3);
+\node[right] at (6.0,0.3){$\EA$};
+% 施主 7 个：电离的 5 个画 +，未电离的 2 个画实心点
+\foreach \x in {0.4,1.2,2.0,3.6,5.2} \node at (\x,1.42){$+$};
+\foreach \x in {2.8,4.4} \fill (\x,1.42) circle (1.6pt);
+% 导带电子 2 个
+\foreach \x in {1.6,4.0} \fill (\x,1.8) circle (1.6pt);
+% 受主 3 个：全部电离，画 -
+\foreach \x in {0.8,2.8,4.8} \node at (\x,0.18){$-$};
+\node[anchor=west,align=left] at (7.0,1.8){① $n_0$ 导带电子（负）};
+\node[anchor=west,align=left] at (7.0,1.42){② $n_D^+$ 电离施主（正）\quad ③ $n_D$ 未电离施主（中性）};
+\node[anchor=west,align=left] at (7.0,0.3){⑤ $p_A^-$ 电离受主（负）\quad ⑥ $p_A$ 未电离受主（中性）};
+\node[anchor=west,align=left] at (7.0,-0.2){④ $p_0$ 价带空穴（正）};
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：六种浓度 \kj{3-3}{4}，画的是一块补偿的 n 型材料（7 个施主、3 个受主）在某个温度下的平衡态。施主短线上的 $+$ 是电离后的正电中心，实心点是还束缚着的电子；受主短线上的 $-$ 是电离后的负电中心。7 个施主电子里，3 个先落到受主上（\pageref{sec:compensation}），2 个进了导带，2 个还留在施主上。这时 $\EF$ 远在 $\EA$ 之上，受主全部电离，$p_A\approx0$；n 型材料里价带空穴也少到画不出来，$p_0\approx0$。数一数：负电荷 $n_0+p_A^-=2+3=5$，正电荷 $p_0+n_D^+=0+5=5$，正好相等。p 型材料把施主、受主的角色对调来看，那时才会看到价带空穴和带着空穴的受主。}
+
+\begin{formula}[label=fml:neutral]{电中性条件 \kj{3-3}{5}}
+\[
+n_0+p_A^-=p_0+n_D^+ ,
+\]
+即 $\Nc\ee^{-(\Ec-\EF)/\kT}+\dfrac{\NA}{1+4\ee^{(\EA-\EF)/\kT}}
+=\Nv\ee^{-(\EF-\Ev)/\kT}+\dfrac{\ND}{1+2\ee^{(\EF-\ED)/\kT}}$。
+只有一种施主时 $p_A^-=0$；只有一种受主时 $n_D^+=0$ \kj{3-3}{6}。
+\end{formula}
+
+\begin{idea}[为什么要分温区]
+这个方程里 $\EF$ 同时出现在好几个指数里，一般没有解析解，不过数值上一解就出来，本章的图就是这么画的。课件的做法是利用这样一个事实：在不同温度下，\textbf{四项里总有一两项小到可以扔掉}，剩下的方程就能解出来。哪一项能扔，也就成了下一节四个温区的分界。
+\end{idea}
+
+% =====================================================================
+\section{n 型半导体的四个温区}\label{sec:n-regions}\ix{温区}\ix{温区}\ix{强电离区}\ix{强电离区}\ix{温区}\ix{温区}
+
+\subsection{温度从零升起时发生了什么}
+这一节最容易绕晕，所以先不看公式，把整个故事讲一遍。一块 n 型硅里，导带电子有两个来源。一个是施主：每个施主只要不到两个 $\kT$ 的能量就能交出电子，门槛很低，但施主一共只有 $\ND$ 个，交完就没了。另一个是价带：价带里的电子多到 $10^{19}\,\mathrm{cm^{-3}}$ 以上，取之不尽，但要跨过整个禁带，门槛高达 1.12 eV。可以把它们想成一个\textbf{门槛很低的小筐}和一个\textbf{门槛很高的大仓库}。
+
+温度从零开始升高，事情按顺序发生。很冷的时候，只有少数施主交出了电子，电子浓度随温度很快上升，这是\textbf{弱电离区}。温度再高一些，施主几乎全部交出了电子，小筐空了，而大仓库的门槛还远远够不着，于是电子浓度停在 $\ND$ 上，在很宽的温度范围里几乎不变，这是\textbf{强电离区}，也叫饱和区，室温就在这里。
+
+温度继续升高，大仓库开始往外出电子，本征激发的电子数追上了 $\ND$，这是\textbf{过渡区}；再往上，本征激发的电子远远多于 $\ND$，掺杂的作用被淹没，这是\textbf{本征区}。
+
+以 $\ND=10^{15}\,\mathrm{cm^{-3}}$ 的硅为例，弱电离区大致在 100 K 以下，强电离区从约 100 K 一直延续到约 500 K，之后进入过渡区和本征区。这个类比在一处不够准确：电子并不是一去不回，它们一直在施主、导带、价带之间来来回回，我们算的是来回达到平衡时各处平均有多少。
+
+四个温区的公式，都是在各自的温区里把电中性条件中能忽略的项扔掉以后解出来的。只有一种施主（浓度 $\ND$，电离能 $\Delta\ED=\Ec-\ED$）时，电中性条件是 $n_0=n_D^++p_0$ \kj{3-3}{15}，左边是导带电子，右边是两种正电荷。
+
+下面的图是数值解出的真实曲线。横轴取 $1000/T$，所以\textbf{越往右温度越低}，从右往左读就是升温；纵轴取对数，是因为浓度按 $\ee^{-E/\kT}$ 这样的指数变化，取对数以后就变成直线，直线的斜率里藏着对应的能量。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=6.2cm,xlabel={$1000/T$（$\mathrm{K^{-1}}$）},ylabel={$\lg n_0$（$n_0$ 以 $\mathrm{cm^{-3}}$ 计）},
+  xmin=0,xmax=41,ymin=11.5,ymax=18,grid=major,grid style={gray!20},font=\small]
+\addplot[very thick,mark=*,mark size=1.2pt] coordinates {(40.000,11.829) (33.333,12.626) (28.571,13.202) (25.000,13.635) (20.000,14.231) (16.667,14.593) (13.333,14.861) (10.000,14.976) (8.000,14.993) (6.667,14.997) (5.000,14.999) (4.000,15.000) (3.333,15.000) (2.857,15.000) (2.500,15.000) (2.222,15.000) (2.000,15.010) (1.818,15.123) (1.667,15.445) (1.538,15.837) (1.429,16.211) (1.250,16.853) (1.111,17.371) (1.000,17.797)};
+\draw[dashed] (axis cs:0,15)--(axis cs:41,15);
+\node[font=\scriptsize,anchor=south] at (axis cs:30,15.05){$n_0=\ND=10^{15}$};
+\node[font=\scriptsize,align=center] at (axis cs:30,12.3){弱电离区\\斜率 $\approx-\Delta\ED/2k_0$\\（对 $\ln n_0$ 和 $1/T$ 而言）};
+\node[font=\scriptsize,align=center] at (axis cs:9,14.3){强电离区（饱和区）\\$n_0\approx\ND$};
+\node[font=\scriptsize,align=left,anchor=west] at (axis cs:8,17.4){本征区，斜率 $-\Eg/2k_0$};
+\draw[->] (axis cs:8,17.4)--(axis cs:1.3,17.1);
+\node[font=\scriptsize,anchor=west] at (axis cs:8,16.3){过渡区};
+\draw[->] (axis cs:8,16.3)--(axis cs:1.9,15.3);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：硅掺磷 $\ND=10^{15}\,\mathrm{cm^{-3}}$ 时 $n_0$ 随温度的变化，由电中性条件数值解出（$\Nc,\Nv\propto T^{3/2}$，$\Eg(T)$ 用 Varshni 公式）。从右往左是升温：25 K 到约 100 K 是弱电离区，约 100 K 到 500 K 是强电离区，之后进入过渡区和本征区。图上标的斜率是对 $\ln n_0$ 和 $1/T$ 而言的近似；严格的直线要画 $\ln(n_0T^{-3/4})$，而这里的纵轴是 $\lg n_0$、横轴是 $1000/T$，从图上读斜率时要乘 $\ln10$ 再乘 1000 换算回来。课件 \kj{3-3}{30}, \kj{3-3}{31} 是同一类图（书图 3-11）。}
+
+\begin{formula}[label=fml:regions]{n 型的温区一览（四个温区，外加弱电离到强电离之间的中间电离区）\kj{3-3}{28}, \kj{3-3}{29}}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}P{2.0cm}P{2.9cm}P{4.1cm}P{6.6cm}@{}}
+温区 & 近似条件 & $\EF$ & $n_0$\\ \hline
+(1) 低温弱电离区 & $p_0=0$，$n_D^+\ll\ND$ & $\dfrac{\Ec+\ED}{2}+\dfrac{\kT}{2}\ln\dfrac{\ND}{2\Nc}$ & $\left(\dfrac{\Nc\ND}{2}\right)^{1/2}\ee^{-\Delta\ED/2\kT}$\\
+(1$'$) 中间电离区 & $p_0=0$，$n_D^+$ 与 $\ND$ 可比 & 由 $n_0$ 反求 & $\tfrac{\Nc}{4}\ee^{-\Delta\ED/\kT}\Big[\sqrt{1+\tfrac{8\ND}{\Nc}\ee^{\Delta\ED/\kT}}-1\Big]$\\
+(2) 强电离区（饱和区） & $p_0=0$，$n_D^+\approx\ND$ & $\Ec+\kT\ln\dfrac{\ND}{\Nc}$ & $\ND$\\
+(3) 过渡区 & $n_D^+\approx\ND$，$p_0$ 不可忽略 & $\Ei+\kT\,\mathrm{arsinh}\dfrac{\ND}{2\nit}$ & $\dfrac{\ND}{2}+\sqrt{\dfrac{\ND^2}{4}+\nit^2}$，$p_0=\dfrac{\nit^2}{n_0}$\\
+(4) 本征激发区 & $\nit\gg\ND$ & $\to\Ei$ & $\to\nit$\\
+\end{tabular}
+\end{formula}
+
+\subsection[(1) 低温弱电离区]{(1) 低温弱电离区 \kj{3-3}{17}～\kj{3-3}{19}}
+温度很低时，只有极少数施主电离，本征激发更谈不上，所以电中性条件简化为 $n_0=n_D^+$，也就是导带里的电子全部来自电离的施主。这时绝大多数施主还留着电子，说明 $\EF$ 远在 $\ED$ 之上，$n_D^+$ 分母里的指数项远大于 1，分母里的 1 可以扔掉，$n_D^+\approx\dfrac{\ND}{2}\ee^{-(\EF-\ED)/\kT}$。
+
+左边 $n_0$ 用玻尔兹曼形式，右边用这个近似，两边相等，就得到一个只含 $\EF$ 的方程。两边取对数，$\ln\Nc-\frac{\Ec-\EF}{\kT}=\ln\frac{\ND}{2}-\frac{\EF-\ED}{\kT}$，把含 $\EF$ 的项移到一边就解出来了：
+\[
+\Nc\ee^{-(\Ec-\EF)/\kT}=\frac{\ND}{2}\ee^{-(\EF-\ED)/\kT}
+\ \Rightarrow\ 
+\EF=\frac{\Ec+\ED}{2}+\frac{\kT}{2}\ln\frac{\ND}{2\Nc}.
+\]
+把它代回 $n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$，就得到表中的 $n_0$。代回时 $\Ec-\EF=\frac{\Delta\ED}{2}-\frac{\kT}{2}\ln\frac{\ND}{2\Nc}$，指数因子拆成 $\ee^{-\Delta\ED/2\kT}$ 和 $(\ND/2\Nc)^{1/2}$ 两部分，再乘 $\Nc$，就是 $(\Nc\ND/2)^{1/2}\ee^{-\Delta\ED/2\kT}$。
+
+注意\textbf{指数里是 $\Delta\ED$ 的一半}，而不是整个 $\Delta\ED$。原因和本征激发里 $\nit$ 的指数是 $\Eg/2$ 一样：每电离一个施主，同时产生一个导带电子和一个电离施主，两者成对出现。把上面的两个近似式相乘，$\EF$ 消掉，乘积等于 $\frac{\Nc\ND}{2}\ee^{-\Delta\ED/\kT}$；而两者相等，所以每一个都等于这个乘积开平方，指数也就只剩一半。
+
+从这个表达式可以读出费米能级随温度怎样走。$T\to0$ 时 $\EF\to(\Ec+\ED)/2$，正好在\textbf{导带底和施主能级中间} \kj{3-3}{19}。这很好理解：$T\to0$ 时施主上几乎全是电子，导带里几乎没有，$\EF$ 作为满和空的分界，就落在两者中间。
+
+温度升高以后 $\EF$ 怎样走，要看它对 $T$ 的导数。把 $\EF$ 对 $T$ 求导，$\Nc\propto T^{3/2}$ 会多带出一个 $-\tfrac32$：$\dfrac{\dd\EF}{\dd T}=\dfrac{k_0}{2}\Big(\ln\dfrac{\ND}{2\Nc}-\dfrac32\Big)$。低温时 $\Nc$ 很小，括号为正，$\EF$ 先\textbf{上升}；升到 $\ln\dfrac{\ND}{2\Nc}=\dfrac32$，即 $\Nc=0.11\ND$ 时括号为零，$\EF$ 达到最高点；之后转为下降，到 $\Nc=\ND/2$ 时对数项为零，$\EF$ 回到 $(\Ec+\ED)/2$。
+
+注意不要把对数项为正（$\EF$ 在 $(\Ec+\ED)/2$ 之上）当成 $\EF$ 在上升，两者的分界一个在 $\Nc=\ND/2$，一个在 $\Nc=0.11\ND$。对 $\ND=10^{15}\,\mathrm{cm^{-3}}$ 的硅，按 $\Nc\propto T^{3/2}$ 算，这两个温度分别只有约 0.2 K 和 0.07 K，所以后面那张 $\EF$ 随温度变化的图从 25 K 画起，看到的\textbf{只有下降段}。
+
+另一方面，$\ln(n_0T^{-3/4})$ 对 $1/T$ 作图是直线，斜率为 $-\Delta\ED/(2k_0)$，这就给出了\textbf{测杂质电离能}的方法。
+
+\subsection[(1$'$) 中间电离区到 (2) 强电离区]{(1$'$) 中间电离区到 (2) 强电离区 \kj{3-3}{20}～\kj{3-3}{24}}
+温度再高一些，相当一部分施主已经电离，$\EF$ 不再远在 $\ED$ 之上，分母里的 1 就不能扔了。令 $x=\ee^{\EF/\kT}$ 换元，电中性条件变成 $x$ 的二次方程，解出来就是表中的 $n_0$。
+
+换一个等价而更直观的做法，直接拿 $n_0$ 当未知数：由 $n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$ 可知 $\ee^{(\EF-\ED)/\kT}=\frac{n_0}{\Nc}\ee^{\Delta\ED/\kT}$，代进 $n_0=n_D^+$ 并把分母乘过去，得到 $n_0+\frac{2}{\Nc}\ee^{\Delta\ED/\kT}n_0^2=\ND$，这是 $n_0$ 的一元二次方程，取正根就是表中的式子。
+
+这个完整式把弱电离和强电离都包括在内，两头的极限各对应一个温区。当 $\dfrac{8\ND}{\Nc}\ee^{\Delta\ED/\kT}\ll1$ 时，用 $\sqrt{1+y}\approx1+y/2$ 展开得 $n_0\approx\ND$，也就进入了\textbf{强电离区}，这时施主全部电离，$n_0$ 不再随温度变化，这正是器件需要的工作区 \kj{3-3}{23}。反过来，当这个量远大于 1 时，根号里的 1 和后面减去的 1 都可以忽略，式子就退回到弱电离区的 $(\Nc\ND/2)^{1/2}\ee^{-\Delta\ED/2\kT}$，和前面的结果对得上。
+
+\begin{formula}[label=fml:strong]{强电离区（室温最常用）}
+\[
+n_0=\ND,\qquad p_0=\frac{\nit^2}{\ND},\qquad \EF=\Ec+\kT\ln\frac{\ND}{\Nc}=\Ei+\kT\ln\frac{\ND}{\nit}.
+\]
+判断是否进入强电离区，要看\textbf{还剩多少施主没有电离}。把强电离区的 $\EF$ 代进 $n_D$ 的公式，并利用这时 $n_D$ 很小、分母约等于后一项，就得到未电离施主所占的比例 $D_-=\dfrac{n_D}{\ND}\approx\dfrac{2\ND}{\Nc}\exp\!\left(\dfrac{\Delta\ED}{\kT}\right)$，一般 $D_-\le10\%$ 就算强电离。
+\end{formula}
+
+\subsection[(3) 过渡区]{(3) 过渡区 \kj{3-3}{25}, \kj{3-3}{26}}
+温度继续升高，施主早已全部电离，本征激发却开始可以和 $\ND$ 相比了。这时电中性条件是 $n_0=\ND+p_0$，配合 $n_0p_0=\nit^2$ 解二次方程，就得到表中的 $n_0$。举个数，$\ND$ 正好等于 $\nit$ 时，$n_0\approx1.62\ND$，$p_0\approx0.62\ND$，电子里有近四成来自本征激发，\textbf{掺杂已经不能单独决定载流子浓度了}。
+
+若要写成 $\EF$ 的形式，可以把 $n_0-p_0=\ND$ 改写为 $2\nit\sinh\dfrac{\EF-\Ei}{\kT}=\ND$，于是 $\EF=\Ei+\kT\,\mathrm{arsinh}\dfrac{\ND}{2\nit}$，这就是课件里的双曲正弦形式。这里的双曲正弦只是一个缩写，$\sinh u=(\ee^u-\ee^{-u})/2$，而 $n_0=\nit\ee^{u}$、$p_0=\nit\ee^{-u}$（$u=(\EF-\Ei)/\kT$），两者相减正好是 $2\nit\sinh u$；$\mathrm{arsinh}$ 是它的反函数。
+
+\subsection[(4) 本征激发区]{(4) 本征激发区 \kj{3-3}{27}}
+到了高温，$\nit\gg\ND$，杂质提供的那一点电子可以忽略，半导体的行为和本征的一样，$n_0\approx p_0\approx\nit$，$\EF\to\Ei$。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=6.2cm,xlabel={$T$（K）},ylabel={能量（eV，以 $\Ev$ 为零）},xmin=0,xmax=900,ymin=0.35,ymax=1.2,
+  legend style={font=\scriptsize,at={(0.02,0.03)},anchor=south west,draw=none,fill=white},grid=major,grid style={gray!20},font=\small]
+\addplot[thick] coordinates {(25,1.1696) (30,1.1694) (35,1.1691) (40,1.1689) (50,1.1683) (60,1.1676) (75,1.1663) (100,1.1636) (125,1.1603) (150,1.1565) (200,1.1474) (250,1.1366) (300,1.1245) (350,1.1112) (400,1.0969) (450,1.0818) (500,1.0659) (550,1.0494) (600,1.0322) (650,1.0146) (700,0.9965) (800,0.9592) (900,0.9206)};
+\addlegendentry{$\Ec$}
+\addplot[thick,densely dotted] coordinates {(25,1.1256) (30,1.1254) (35,1.1251) (40,1.1249) (50,1.1243) (60,1.1236) (75,1.1223) (100,1.1196) (125,1.1163) (150,1.1125) (200,1.1034) (250,1.0926) (300,1.0805) (350,1.0672) (400,1.0529) (450,1.0378) (500,1.0219) (550,1.0054) (600,0.9882) (650,0.9706) (700,0.9525) (800,0.9152) (900,0.8766)};
+\addlegendentry{$\ED$}
+\addplot[very thick,dashed] coordinates {(25,1.1398) (30,1.1377) (35,1.1355) (40,1.1332) (50,1.1281) (60,1.1222) (75,1.1115) (100,1.0890) (125,1.0640) (150,1.0375) (200,0.9813) (250,0.9219) (300,0.8598) (350,0.7954) (400,0.7291) (450,0.6612) (500,0.5927) (550,0.5344) (600,0.5020) (650,0.4840) (700,0.4703) (800,0.4459) (900,0.4220)};
+\addlegendentry{$\EF$}
+\addplot[thin,dashdotted] coordinates {(25,0.5837) (30,0.5834) (35,0.5831) (40,0.5827) (50,0.5820) (60,0.5812) (75,0.5799) (100,0.5775) (125,0.5748) (150,0.5718) (200,0.5651) (250,0.5576) (300,0.5495) (350,0.5407) (400,0.5314) (450,0.5217) (500,0.5116) (550,0.5012) (600,0.4905) (650,0.4796) (700,0.4684) (800,0.4455) (900,0.4219)};
+\addlegendentry{$\Ei$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：同一块硅（$\ND=10^{15}\,\mathrm{cm^{-3}}$，$\Delta\ED=0.044\,\mathrm{eV}$）的 $\EF$ 随温度变化。低温时 $\EF$ 在 $\Ec$ 与 $\ED$ 之间；进入强电离区后 $\EF$ 掉到 $\ED$ 以下，按 $\Ec+\kT\ln(\ND/\Nc)$ 随温度近似线性下降；约 550 K 以后贴到 $\Ei$ 上。课件 \kj{3-3}{29} 的示意图画的就是这条曲线。}
+
+\begin{recipe}[label=rcp:ntype]{已知 $\ND$（和温度）求 $n_0,p_0,\EF$}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{判温区}：室温、浅施主、$\ND\ll\Nc$ 时几乎总是强电离区；严谨一点算 $D_-=\dfrac{2\ND}{\Nc}\ee^{\Delta\ED/\kT}$ 是否小于 10\%，再看 $\ND$ 是否远大于 $\nit$。
+\item \textbf{强电离区}：$n_0=\ND$，$p_0=\nit^2/\ND$，$\EF=\Ec-\kT\ln(\Nc/\ND)$ 或 $\EF=\Ei+\kT\ln(\ND/\nit)$。
+\item \textbf{$\ND$ 与 $\nit$ 可比}（高温、窄禁带）：用过渡区公式 $n_0=\ND/2+\sqrt{\ND^2/4+\nit^2}$。
+\item \textbf{很低温}：弱电离区公式；不确定时用中间电离区的完整式，它对弱电离和强电离都成立。
+\item \textbf{自检}：$n_0p_0=\nit^2$；$\EF$ 在 $\Ei$ 上方；$\EF$ 离 $\Ec$ 是否大于 $2\kT$（否则简并，\pageref{sec:degen-criterion}）。
+\end{enumerate}
+p 型完全对称：把 $\ND,\Nc,\Delta\ED,g_D=2$ 换成 $\NA,\Nv,\Delta\EA,g_A=4$，$\EF=\Ev+\kT\ln(\Nv/\NA)$。
+\end{recipe}
+
+\begin{exam}{室温下掺磷硅}\label{ex:nsi-300}
+\textbf{题}：硅掺磷 $\ND=10^{15}\,\mathrm{cm^{-3}}$，$\Delta\ED=0.044\,\mathrm{eV}$，$T=300\,\mathrm K$，$\Nc=2.8\times10^{19}$，$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$。求 $n_0,p_0,\EF$，并核对是否强电离。
+
+\textbf{解}：未电离比例 $D_-=\dfrac{2\times10^{15}}{2.8\times10^{19}}\ee^{0.044/0.0259}=3.9\times10^{-4}$，远小于 10\%，强电离；$\ND\gg\nit$，本征激发可以忽略。
+\[
+n_0=\ND=10^{15}\,\mathrm{cm^{-3}},\qquad p_0=\frac{(1.5\times10^{10})^2}{10^{15}}=2.25\times10^{5}\,\mathrm{cm^{-3}},
+\]
+\[
+\Ec-\EF=0.0259\ln\frac{2.8\times10^{19}}{10^{15}}=0.265\,\mathrm{eV},\qquad \EF-\Ei=0.0259\ln\frac{10^{15}}{1.5\times10^{10}}=0.288\,\mathrm{eV}.
+\]
+最后自检一下：$\EF$ 在 $\ED$（$\Ec$ 下 0.044 eV）下方 0.22 eV，约 $8.5\kT$，施主上几乎没有电子，和 $D_-$ 很小是一致的。
+\end{exam}
+
+\begin{exam}{强电离区能维持到多高温度}\label{ex:upper-T}
+\textbf{题}：同上硅片，以 $\nit(T)=\ND$ 作为强电离区（饱和区）的上限，估算这个温度。
+
+\textbf{解}：$\nit(T)=\sqrt{\Nc\Nv}\big|_{300}\left(\tfrac{T}{300}\right)^{3/2}\exp\!\left(-\dfrac{\Eg(T)}{2k_0T}\right)$，取 $\Nc=2.8\times10^{19}$、$\Nv=1.04\times10^{19}$，$\Eg(T)$ 用 Varshni 公式（\pageref{sec:eg-T}），令它等于 $10^{15}$，用二分法数值求解，得 $T\approx566\,\mathrm K$；若把 $\Eg$ 固定为 1.12 eV，结果会偏高几十度。也就是说，$10^{15}$ 掺杂的硅器件大约在 $290^\circ\mathrm C$ 以上就失去了掺杂控制，这和上面两张图是一致的。
+\end{exam}
+
+\begin{warn}[重掺杂时室温不一定强电离]
+由 $D_-\propto\ND$ 可知，\textbf{掺杂越重越难全部电离}：硅中 $\ND=10^{17}$ 时 $D_-\approx3.9\%$，到 $\ND=10^{18}$ 时按公式已经是 39\%，强电离的假设不再成立（这时 $\EF$ 已接近 $\ED$，公式本身也只是估计：它把分母里的 1 扔掉了，又假设 $n_0=\ND$。不扔 1 得 28\%，自洽地解电中性方程约 23\% 没电离，见\pageref{ex7:incomplete}）。掺得再重，就要考虑简并了（\pageref{sec:degenerate}）。
+\end{warn}
+
+% =====================================================================
+\section{费米能级与掺杂浓度、温度}\label{sec:EF-doping}\ix{费米能级}\ix{多子、少子}\ix{多子、少子}
+
+在强电离区（室温）里，$\EF$ 的位置直接反映了导电类型和掺杂水平 \kj{3-3}{32}, \kj{3-3}{33}：
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+硅，300 K & $10^{14}$ & $10^{15}$ & $10^{16}$ & $10^{17}$ & $10^{18}\,\mathrm{cm^{-3}}$\\ \midrule
+n 型：$\Ec-\EF$（eV） & 0.325 & 0.265 & 0.206 & 0.146 & 0.086\\
+n 型：$\EF-\Ei$（eV） & 0.228 & 0.288 & 0.347 & 0.407 & 0.467\\
+p 型：$\EF-\Ev$（eV） & 0.299 & 0.240 & 0.180 & 0.120 & 0.061\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize 取 $\Nc=2.8\times10^{19}$、$\Nv=1.04\times10^{19}$、$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$；$10^{18}$ 一列只是按公式外推（见上一个易错框）。用 $\Nc$ 和用 $\nit$ 两条路算出的 $\EF$ 会差约 $20\,\mathrm{meV}$（例如 n 型同一列的两行相加是 $0.553\,\mathrm{eV}$，而由 $\Nc,\Nv$ 算出的 $\Ec-\Ei$ 是 $0.573\,\mathrm{eV}$），因为 $\nit$ 取的是测量值，和 $\Nc$、$\Nv$ 不完全自洽，量级上不影响结论。掺杂每增大 10 倍，$\EF$ 向带边移动 $0.0596\,\mathrm{eV}$。}
+\end{center}
+如果把各种材料按费米能级的位置从左到右排开，依次是强 n 型（$\EF$ 靠近 $\Ec$）、弱 n 型、本征（$\EF\approx\Ei$）、弱 p 型和强 p 型（$\EF$ 靠近 $\Ev$）。
+
+n 型中电子是\textbf{多数载流子}（多子），空穴是\textbf{少数载流子}（少子）；p 型中正好反过来，空穴是多子，电子是少子。少子浓度 $=\nit^2/$多子浓度，数值非常小，但第 6 章会看到，器件里的很多过程恰恰是由它决定的。温度升高时，任何掺杂的 $\EF$ 都会向 $\Ei$ 靠拢，只是掺杂越重，靠拢得越晚 \kj{3-3}{34}。
+
+% =====================================================================
+\section{补偿半导体}\label{sec:compensated}\ix{补偿}
+
+\begin{idea}[补偿时换成有效施主浓度]
+同时有施主和受主（设 $\ND>\NA$）时，施主的电子会先去填受主（\pageref{sec:compensation}），剩下的 $\ND-\NA$ 个才能进导带。所以在强电离区和过渡区，只要\textbf{把单一杂质公式里的 $\ND$ 换成有效施主浓度 $\ND-\NA$} 就行 \kj{3-3}{40}, \kj{3-3}{41}。
+\end{idea}
+
+这时的电中性条件是 $n_0+\NA=p_0+n_D^+$ \kj{3-3}{36}，其中用到受主能级在 $\EF$ 之下很远、全部被电子填满，即 $p_A^-=\NA$。按温区分开来看：
+\begin{center}\small\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}P{3.4cm}P{4.6cm}P{6.6cm}@{}}
+\toprule
+温区（$\ND>\NA$） & 条件 & 结果\\ \midrule
+极低温 & $\NA\gg n_0$ & $\EF=\ED+\kT\ln\dfrac{\ND-\NA}{2\NA}$，$n_0=\dfrac{(\ND-\NA)\Nc}{2\NA}\ee^{-\Delta\ED/\kT}$\\
+低温，$n_0\gg\NA$ & 受主的作用可忽略 & 与单一杂质的弱电离区相同 \kj{3-3}{38}\\
+强电离区 & $\ND-\NA\gg\nit$ & $n_0=\ND-\NA$，$\EF=\Ec+\kT\ln\dfrac{\ND-\NA}{\Nc}$\\
+过渡区 & $\nit$ 与 $\ND-\NA$ 可比 & $n_0=\dfrac{\ND-\NA}{2}+\sqrt{\dfrac{(\ND-\NA)^2}{4}+\nit^2}$\\
+本征区 & $\nit\gg\ND-\NA$ & $n_0\approx p_0\approx\nit$\\
+\bottomrule
+\end{tabular}
+\end{center}
+极低温那一行值得多看一眼。受主从施主能级上拉走了 $\NA$ 个电子，施主能级本身就部分空着，所以 \textbf{$\EF$ 被钉在 $\ED$ 附近} \kj{3-3}{37}，而不像单一杂质那样落在 $\Ec$ 与 $\ED$ 中间。
+
+这一行的 $\EF$ 可以这样得到。极低温时导带电子少到可以忽略，电离施主的个数就等于受主拿走的个数，$n_D^+=\NA$，留在施主上的电子是 $n_D=\ND-\NA$。由占据几率的公式，两者之比 $n_D/n_D^+$ 正好是 $2\ee^{(\EF-\ED)/\kT}$，令它等于 $(\ND-\NA)/\NA$，取对数就是表中的 $\EF$。举个数，$\ND=3\times10^{15}$、$\NA=10^{15}$ 时，$(\ND-\NA)/(2\NA)=1$，对数为零，$\EF$ 正好落在 $\ED$ 上，而且不随温度变。
+
+\begin{exam}{补偿硅的载流子浓度}\label{ex:comp-si}
+\textbf{题}：硅中 $\ND=3\times10^{15}$、$\NA=10^{15}\,\mathrm{cm^{-3}}$，300 K，求 $n_0,p_0,\EF$。
+
+\textbf{解}：$\ND>\NA$，n 型；有效施主 $\ND-\NA=2\times10^{15}\gg\nit$，强电离。
+$n_0=2\times10^{15}\,\mathrm{cm^{-3}}$，$p_0=\nit^2/n_0=1.13\times10^{5}\,\mathrm{cm^{-3}}$，
+$\Ec-\EF=0.0259\ln\dfrac{2.8\times10^{19}}{2\times10^{15}}=0.247\,\mathrm{eV}$（$\EF-\Ei=0.306\,\mathrm{eV}$）。
+\end{exam}
+
+\begin{warn}[补偿以后迁移率不按有效浓度算]
+载流子数目按 $\ND-\NA$ 算，但电离杂质的总数是 $\ND+\NA$，而电离杂质散射（\pageref{sec:drift}）是按总数算的。所以高度补偿的材料载流子少，\textbf{迁移率也低}，不能当成高纯材料，课件 \kj{2-1}{19} 提醒并非高纯半导体，说的就是这件事。
+\end{warn}
+
+% =====================================================================
+\section{简并半导体}\label{sec:degenerate}\ix{简并半导体}\ix{简并半导体}
+
+\begin{idea}[费米能级跑进了导带]
+掺杂极重（$\ND$ 接近或超过 $\Nc$）时，强电离区公式 $\EF=\Ec+\kT\ln(\ND/\Nc)$ 给出 $\EF\ge\Ec$，也就是说费米能级跑进了导带。这时导带底的状态占据几率不再很小，泡利不相容原理开始起作用，\textbf{玻尔兹曼近似随之失效}，必须改用完整的费米分布。
+
+还用体育场来比，前排的座位已经坐了一大半，后来的人只能往后排坐，一个座位一个人的规矩开始实实在在地起作用。这种情况叫\textbf{载流子简并化} \kj{3-3}{46}。
+\end{idea}
+
+\begin{formula}[label=fml:degen]{简并时的电子浓度 \kj{3-3}{47}}
+\[
+n_0=\Nc\,\frac{2}{\sqrt\pi}\,F_{1/2}\!\left(\frac{\EF-\Ec}{\kT}\right),\qquad
+F_{1/2}(\xi)=\int_0^\infty\frac{x^{1/2}}{1+\ee^{x-\xi}}\dd x .
+\]
+$F_{1/2}$ 是费米积分，没有初等原函数，只能查表 \kj{3-3}{48}。$\xi\ll-1$ 时 $F_{1/2}(\xi)\approx\frac{\sqrt\pi}{2}\ee^{\xi}$，公式就退回到 $n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$。要注意，$n_0p_0=\nit^2$ 在简并时\textbf{不成立}。
+\end{formula}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$\xi=(\EF-\Ec)/\kT$ & $-4$ & $-3$ & $-2$ & $-1$ & 0 & 1 & 2 & 3 & 4\\ \midrule
+$F_{1/2}(\xi)$ & 0.016 & 0.043 & 0.115 & 0.291 & 0.678 & 1.396 & 2.502 & 3.977 & 5.771\\
+玻尔兹曼近似的相对误差 & 0.014 & 0.026 & 0.043 & 0.12 & 0.307 & 0.726 & 1.617 & 3.476 & 7.384\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize 课件 \kj{3-3}{48} 的表；$F_{1/2}$ 一行与数值积分一致（见 tests/test\_stat.py）。相对误差一行在 $\xi\ge-1$ 处也一致，在 $\xi=-4,-3,-2$ 处数值积分得 0.0065、0.017、0.047，课件印的是 0.014、0.026、0.043，不影响结论。}
+\end{center}
+
+\section{简并判据与临界浓度}\label{sec:degen-criterion}\ix{简并半导体}\ix{简并半导体}
+
+\begin{formula}[label=fml:degencrit]{简并判据 \kj{3-3}{48}, \kj{3-3}{49}}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+$\Ec-\EF>2\kT$ & 非简并 & 玻尔兹曼近似可用\\
+$0<\Ec-\EF\le2\kT$ & 弱简并 & 玻尔兹曼近似误差约 5\% 到 30\%\\
+$\EF\ge\Ec$ & 简并 & 必须用费米积分\\
+\end{tabular}
+\end{center}
+p 型对称，看的是 $\EF-\Ev$。这里的误差是整个 $n_0$ 的误差（上表 $\xi=-2$ 处约 5\%），比单个状态的 $f$ 在 $2\kT$ 处的误差 13.5\%（\pageref{fml:boltz}）小，因为导带里大多数电子离 $\EF$ 比 $\Ec$ 更远，那里的误差更小。
+\end{formula}
+
+\subsection[临界浓度的估算]{临界浓度的估算 \kj{3-3}{49}}
+掺多少施主，$\EF$ 才会进入导带？这可以用弱电离区的 $\EF$ 公式来估算，思路是先写出在某个温度下刚好简并需要的掺杂量，再找出它在所有温度里最小的那个值，那就是\textbf{临界浓度}。
+
+前面看到 $\EF$ 随温度先升后降，最高点在 $\Nc=0.11\ND$ 处（\pageref{sec:n-regions}），只要这个最高点还没碰到 $\Ec$，任何温度下都不会简并。于是令弱电离区的 $\EF$ 恰好等于 $\Ec$：
+\[
+\frac{\Ec+\ED}{2}+\frac{\kT}{2}\ln\frac{\ND}{2\Nc}=\Ec
+\ \Rightarrow\ \ND=2\Nc(T)\,\ee^{\Delta\ED/\kT},
+\]
+$\ND=2\Nc(T)\ee^{\Delta\ED/\kT}$ 表示在温度 $T$ 下掺这么多施主，刚好让 $\EF$ 碰到 $\Ec$。它随温度先降后升，掺杂只要超过其中最小的那个值，就总有某个温度会碰到，所以\textbf{临界浓度取它对 $T$ 的最小值}（$\Nc\propto T^{3/2}$）。求最小值时对 $T^{3/2}\ee^{\Delta\ED/k_0T}$ 的对数求导，得 $\frac{3}{2T}-\frac{\Delta\ED}{k_0T^2}=0$，即 $k_0T^*=\tfrac23\Delta\ED$，此时 $\ND=2\ee^{3/2}\Nc(T^*)$。
+
+可以验证，最小值处正好 $\Nc(T^*)=\ND/(2\ee^{3/2})=0.11\ND$，就是前面那个最高点，所以两种说法是一回事。代入 $\Nc$ 的数值形式，
+\[
+\ND^{\text{临界}}\approx2.9\times10^{22}\left(\frac{\mdn}{m_0}\right)^{3/2}\left(\frac{\Delta\ED}{1\,\mathrm{eV}}\right)^{3/2}\mathrm{cm^{-3}}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\Delta\ED$ & $\mdn$ & $\ND^{\text{临界}}$\\ \midrule
+Si & $0.044\,\mathrm{eV}$ & $1.08m_0$ & $3\times10^{20}\,\mathrm{cm^{-3}}$\\
+Ge & $0.012\,\mathrm{eV}$ & $0.56m_0$ & $1.6\times10^{19}\,\mathrm{cm^{-3}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection[临界浓度的正式计算]{临界浓度的正式计算 \kj{3-3}{50}}
+更正式的做法是在室温下直接令 $\EF=\Ec$，并在电中性条件 $n_0=n_D^+$ 里用简并的 $n_0$：
+\[
+\Nc\frac{2}{\sqrt\pi}F_{1/2}(0)=\frac{\ND}{1+2\ee^{(\Ec-\ED)/\kT}}
+\ \Rightarrow\ \ND=0.765\,\Nc\left(1+2\ee^{\Delta\ED/\kT}\right).
+\]
+硅、300 K：$1+2\ee^{0.044/0.0259}=11.9$，$\ND=0.765\times2.8\times10^{19}\times11.9=2.6\times10^{20}\,\mathrm{cm^{-3}}$，和上面的估算在同一量级。课件由此得出的结论是 \kj{3-3}{50}：简并时 $\ND$ 接近或超过 $\Nc$，约在 $10^{19}\,\mathrm{cm^{-3}}$ 以上，属于重掺杂；临界浓度与 $\Delta\ED$、$\mdn$ 有关，\textbf{电离能越小、有效质量越小，就越容易简并}（锗比硅容易）；临界浓度还与温度有关。
+
+\subsection[简并时杂质不能充分电离]{简并时杂质不能充分电离 \kj{3-3}{51}}
+非简并时，室温下 $\EF$ 在 $\ED$ 之下，$n_D^+\approx\ND$。简并时情况反过来，$\EF\ge\Ec>\ED$，施主能级落在 $\EF$ 之下，\textbf{大部分施主都没有电离}：在上面的硅例子里，$\EF=\Ec$ 时电离比例只有 $1/11.9=8.4\%$。
+\begin{warn}[重掺杂的真实情况]
+这些结论建立在杂质能级是孤立能级的假设上。实际上 $10^{18}\,\mathrm{cm^{-3}}$ 以上时杂质之间的距离和施主电子的轨道半径（硅中约 25 \AA，\pageref{sec:hydrogenic}）可比，杂质能级展宽成\textbf{杂质带}并和导带连在一起，电离能趋于零，禁带也会变窄。课件在类氢模型处指出重掺杂时公式不成立 \kj{2-1}{17}，就是这个原因。考试按课件的模型算即可。
+\end{warn}
+
+% =====================================================================
+\section*{本章小结：一条公式链}\addcontentsline{toc}{section}{本章小结：一条公式链}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,node distance=6mm,
+  bx/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=3.6cm}]
+\node[bx] (g) {态密度 $g(E)\propto m^{*3/2}\sqrt{E-\Ec}$\\\scriptsize\pageref{sec:dos}};
+\node[bx,right=of g] (f) {费米分布 $f(E)$\\ 玻尔兹曼 $\ee^{-(E-\EF)/\kT}$\\\scriptsize\pageref{sec:fermi}};
+\node[bx,right=of f] (n) {$n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$\\$p_0=\Nv\ee^{-(\EF-\Ev)/\kT}$\\\scriptsize\pageref{sec:n0p0}};
+\node[bx,below=of n] (ni) {$n_0p_0=\nit^2$\\$\nit=\sqrt{\Nc\Nv}\ee^{-\Eg/2\kT}$\\\scriptsize\pageref{sec:np}};
+\node[bx,left=of ni] (neu) {电中性条件\\$n_0+p_A^-=p_0+n_D^+$\\\scriptsize\pageref{sec:neutral}};
+\node[bx,left=of neu] (reg) {四个温区、补偿、简并\\ 求出 $\EF$ 和 $n_0,p_0$\\\scriptsize\pageref{sec:n-regions}};
+\draw[->,thick] (g)--(f); \draw[->,thick] (f)--(n); \draw[->,thick] (n)--(ni);
+\draw[->,thick] (ni)--(neu); \draw[->,thick] (neu)--(reg);
+\end{tikzpicture}
+\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}P{5.2cm}P{9.6cm}@{}}
+\toprule
+必须会 & 要点\\ \midrule
+态密度四步法 & k 空间每个 $\kv$ 占 $(2\pi)^3/V$、放两个电子，球壳体积换成能量\\
+费米分布 & $\EF$ 处 $\tfrac12$，$\pm\kT$ 处 0.269 和 0.731；$E-\EF\gg\kT$ 时用玻尔兹曼\\
+$\Nc,\Nv$ & 把整个能带压成带边上的 $\Nc$ 个座位，$\propto(m^*T)^{3/2}$，硅约 $10^{19}$\\
+$n_0p_0=\nit^2$ & 与 $\EF$、掺杂无关，只要平衡、非简并\\
+$\Ei$ & 禁带中线附近，偏 $\frac34\kT\ln(\mdp/\mdn)$\\
+杂质占据 & $g_D=2$、$g_A=4$；$\EF=\ED$ 时三分之一电离\\
+四个温区 & 弱电离、强电离（$n_0=\ND$）、过渡、本征；室温一般是强电离\\
+补偿 & $\ND\to\ND-\NA$\\
+简并 & $\Ec-\EF<2\kT$ 就不能用玻尔兹曼；硅临界约 $3\times10^{20}$\\
+\bottomrule
+\end{tabular}
+\end{center}

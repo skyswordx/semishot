@@ -1,0 +1,694 @@
+% =====================================================================
+% 第 2 章：能带（课件 1-2）
+% =====================================================================
+\chapter{能带：能级为什么会变成带}\label{ch:band}
+\whereami{2}
+
+\begin{idea}[这一章要会的五件事]
+\begin{enumerate}
+\item 定性的图像：原子靠近时，每个原子能级分裂成 $N$ 个挨得极近的能级，合起来就是一条能带，外层电子的带宽，内层的带窄（\pageref{sec:split}）。
+\item 硅的状态账：3s、3p 一共 $8N$ 个状态，杂化后分成上下两组，各 $4N$ 个，$4N$ 个价电子正好填满下面一组（价带），上面一组（导带）全空（\pageref{sec:si-band}）。
+\item 材料的分类：导体、半导体、绝缘体的区别只在于有没有半满的带，以及禁带有多宽（\pageref{sec:classify}）。
+\item 定量的计算：会用五步法解薛定谔方程（自由电子、势阱），知道周期势下解的形式是布洛赫波，并会用克龙尼克-潘纳模型的图解法求禁带宽度（\pageref{sec:qm-steps}到\pageref{sec:kp}）。
+\item 几条结论：禁带出现在布里渊区边界，每条能带有 $N$ 个 $k$ 值、能装 $2N$ 个电子（这里的 $N$ 是原胞数，第 1、2 点里的 $N$ 是原子数），以及直接带隙和间接带隙的区别（\pageref{sec:bz}、\pageref{sec:direct}）。
+\end{enumerate}
+上面出现的布洛赫波、克龙尼克-潘纳模型、布里渊区、直接带隙这些名字，\textbf{现在看不懂没有关系}，它们在各自的节里都会从头讲起。零基础的读者可以先看每节的【直觉】框和图。第 4 点里的行列式推导第一遍可以跳过，记住结论和图解法就够用了。
+\end{idea}
+
+% =====================================================================
+\section{原子能级分裂成能带}\label{sec:split}\ix{能带}\ix{能级分裂}\ix{共有化运动}
+
+\begin{idea}[从分立能级到能带]
+在孤立原子里，电子只能待在几个分立的能级上。等 $N$ 个原子挤成晶体，相邻原子的电子云互相重叠、互相影响，\textbf{每一个原子能级都分裂成 $N$ 个能量略有差别的能级}。由于 $N\sim10^{22}$，这 $N$ 个能级挤在一两个 eV 的范围里，看上去就是一条连续的带。
+\end{idea}
+
+\subsection{能级为什么会分裂：做体操和耦合单摆}
+课件用了一个比喻 \kj{1-2}{5}：一亿人在操场上做体操，每个人原本做的是同一套规定动作（同一个原子能级）。站得近了难免互相碰到，于是每人只好把动作稍微改一点，而且尽量改得少（能量最低原理），结果一亿人的动作变成了一亿种略有不同的动作，排成一个很密的谱。
+
+换回物理的说法，规定动作就是绕核运动，互相碰到就是电子之间、电子与邻近原子核之间的电磁相互作用。再加上泡利不相容原理不允许两个电子处在完全相同的状态，\textbf{能级就只能分裂，不能重合}。
+
+还有一个更贴近物理的例子。两个一模一样的单摆，各自摆动时频率相同；用一根软弹簧把它们连起来，就会出现两种一起摆的方式：同向摆时弹簧的长度不变、不受力，频率和原来一样，反向摆时弹簧来回被拉压，频率变高。\textbf{原来的一个频率就这样分成了两个}。连起来的摆越多，分出的频率越多，$N$ 个摆就有 $N$ 个频率，挤在一段有限的范围里。
+
+原子能级的分裂和这个过程很像，相互作用越强（弹簧越硬，或者原子靠得越近），\textbf{分出来的那一段就越宽}。这个比方不准的地方在于单摆是经典的振动，没有泡利原理，也不需要考虑每个状态能放几个电子。
+
+\subsection{分裂图上的三条规律}
+下面的图把这个过程画了出来。横轴是原子间距，往右是原子离得很远，往左是原子越挤越近。在最右边，$N$ 个原子的 2s 能级能量完全相同，叠在同一条线上，这叫 $N$ 重简并；越往左，这条线就散开成一个越来越宽的扇面，\textbf{每个扇面就是一条能带}。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->] (0,0)--(8.6,0) node[below left]{原子间距 $r$};
+\draw[->] (0,0)--(0,5.2) node[left]{电子能量 $E$};
+\fill[gray!35] (1,1.15) -- (2.6,1.0) -- (1,0.85) -- cycle;
+\draw[thick] (2.6,1.0)--(8,1.0) node[right]{1s};
+\draw (1,1.15)--(2.6,1.0)--(1,0.85);
+\fill[gray!20] (1,3.8) -- (5,2.8) -- (1,1.8) -- cycle;
+\draw[thick] (5,2.8)--(8,2.8) node[right]{2s};
+\draw (1,3.8)--(5,2.8)--(1,1.8);
+\foreach \y in {2.2,2.45,2.7,2.95,3.2,3.45} \draw[gray!70,very thin] (1.6,\y)--(2.2,\y);
+\draw[dashed] (2.2,0)--(2.2,4.6) node[above]{平衡间距 $r_0$};
+\node[align=center,font=\scriptsize] at (6.4,4.2) {右边：原子相距很远\\能级分立，$N$ 重简并};
+\node[align=center,font=\scriptsize] at (2.9,1.6) {左边：靠近后分裂};
+\draw[<->] (2.35,2.14)--(2.35,3.46); \node[right,font=\scriptsize] at (2.4,2.8){2s 能带};
+\end{tikzpicture}
+\end{center}
+
+\noindent 从图里可以读出三条规律 \kj{1-2}{7}\kj{1-2}{9}。
+
+第一条是外层的带宽，内层的带窄。外层（价电子）的轨道伸得远，和邻居重叠得多，分裂得也就厉害，所以能带宽；内层（如 1s）被裹在里面，几乎不受邻居影响，能带很窄。也正因为如此，外层电子能在整个晶体里跑来跑去，这叫\textbf{共有化运动}，而内层电子基本还是绕着自己的核转。
+
+第二条是\textbf{一个原子能级变成一条能带}，带里含 $N$ 个能级。$N$ 个原子的 s 能级分裂成 $N$ 个能级，每个能级可以放自旋相反的两个电子，所以 s 带能装 $2N$ 个电子。p 能级本来就有 3 个轨道，分裂出的 p 带有 $3N$ 个能级，能装 $6N$ 个电子。课件 \kj{1-2}{8} 画的是 6 个原子的情形，1s、2s 各分裂成 6 个能级、12 个状态。
+
+第三条关于电子怎样填这些带。能带被电子占满叫\textbf{满带}，部分占满叫\textbf{半满带}，没有电子叫\textbf{空带}，材料能不能导电就取决于这三种带的区别（\pageref{sec:classify}）。
+
+\begin{exam}{能级有多密：准连续的估算（课件讨论题）\kj{1-2}{10}\kj{1-2}{16}}\label{ex:spacing}
+\textbf{题}：(1) 一个系统有 $10^{20}$ 个单电子原子，允带宽度 $1\,\mathrm{eV}$，每个电子各占一个能级、能级等距，相邻能级相差多少？如果每个能级放两个电子呢？(2) 电子速度 $10^{7}\,\mathrm{cm/s}$，速度增加 $1\,\mathrm{cm/s}$，动能增加多少？
+
+\textbf{解}：(1) $10^{20}$ 个能级平分 $1\,\mathrm{eV}$：$\Delta E=1\,\mathrm{eV}/10^{20}=10^{-20}\,\mathrm{eV}$。每个能级放两个电子时只需要 $5\times10^{19}$ 个能级，间距 $2\times10^{-20}\,\mathrm{eV}$，同一个数量级。严格地说，能级数由原子数决定，仍是 $10^{20}$ 个，和每个能级放几个电子无关（上面的第二条规律）；第二问只是按题意换一种数法，说明不论怎样数，间距都在 $10^{-20}\,\mathrm{eV}$ 量级。
+
+(2) 动能 $E_k=\frac12 m_0v^2$，$\dd E_k=m_0v\dd v$。换成国际单位 $v=10^{5}\,\mathrm{m/s}$，$\dd v=0.01\,\mathrm{m/s}$：
+\[
+\dd E_k=9.11\times10^{-31}\times10^{5}\times0.01=9.11\times10^{-28}\,\mathrm{J}=5.7\times10^{-9}\,\mathrm{eV}.
+\]
+两问放在一起看，速度只变 $1\,\mathrm{cm/s}$（千万分之一），对应的能量变化却仍比能级间距大 $5\times10^{11}$ 倍。电子在能带里加速时根本感觉不到能级是分立的，所以能带可以当作\textbf{准连续}来处理。
+\end{exam}
+
+\subsection{共价键的成键态和反键态}
+课件 \kj{1-2}{11} 还从化学的角度看了这件事。先看最简单的两个原子。每个原子的价电子各有一个波函数，两个原子靠近后，电子的新波函数可以近似写成这两个波函数相加，或者相减，这就是两种叠加方式：同号叠加（相加）时两个波在两核之间互相加强，两核之间的电子多，电子同时被两个核吸引，能量降低，叫\textbf{成键态}；异号叠加（相减）时两个波在两核之间互相抵消，两核之间的电子少，能量升高，叫\textbf{反键态}。所以两个原子的一个能级分成了一高一低两个，这就是前面能级分裂在 $N=2$ 时的样子。
+
+到了共价晶体里，大量成键态连成一条带，也就是价带，大量反键态连成另一条带，也就是导带，\textbf{两者之间就是禁带}。下一节讲硅的那张图，说的也是同一回事。
+
+% =====================================================================
+\section{硅的能带怎样形成}\label{sec:si-band}\ix{能带}\ix{价带}\ix{导带}
+
+\begin{idea}[硅的外层状态怎样分成两组]
+硅原子有 14 个电子，其中内层 10 个（$n=1,2$）组成很窄的满带，不参与导电，外层 4 个价电子在 $n=3$ 壳层（3s 两个状态、3p 六个状态）。$N$ 个硅原子的 3s、3p 一共有 $8N$ 个状态，原子靠近以后，它们重新组合成\textbf{上下两组，各 $4N$ 个状态}，中间隔着禁带，而 $4N$ 个价电子正好填满下面那组。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->] (0,0)--(9.6,0) node[below left]{原子间距 $r$};
+\draw[->] (0,0)--(0,5.4) node[left]{$E$};
+\draw[thick] (6,2.2)--(9,2.2) node[right,align=left,font=\scriptsize]{3s：$2N$ 状态\\\quad $2N$ 电子};
+\draw[thick] (6,3.3)--(9,3.3) node[right,align=left,font=\scriptsize]{3p：$6N$ 状态\\\quad $2N$ 电子};
+\fill[gray!15] (4.2,2.9)--(6,2.2)--(4.2,1.6)--cycle;
+\fill[gray!15] (4.2,4.2)--(6,3.3)--(4.2,2.5)--cycle;
+\draw (6,2.2)--(4.2,2.9); \draw (6,2.2)--(4.2,1.6);
+\draw (6,3.3)--(4.2,4.2); \draw (6,3.3)--(4.2,2.5);
+\node[font=\scriptsize,align=center] at (5.0,4.75){交叠，重新组合};
+\fill[gray!10] (1.0,3.6) rectangle (3.0,4.8);
+\fill[gray!40] (1.0,0.6) rectangle (3.0,2.0);
+\draw (1.0,3.6)--(3.0,3.6); \draw (1.0,2.0)--(3.0,2.0);
+\draw (3.0,3.6)--(4.2,2.9); \draw (3.0,2.0)--(4.2,2.5);
+\draw (3.0,4.8)--(4.2,4.2); \draw (3.0,0.6)--(4.2,1.6);
+\node[font=\scriptsize,align=center] at (2.0,4.2){导带\\$4N$ 状态，0 电子};
+\node[font=\scriptsize,align=center] at (2.0,1.3){价带\\$4N$ 状态，$4N$ 电子};
+\draw[<->] (0.7,2.0)--(0.7,3.6) node[midway,left]{$\Eg$};
+\draw[dashed] (2.0,0)--(2.0,0.55); \node[below,font=\scriptsize] at (2.0,0){$r_0$};
+\end{tikzpicture}
+\end{center}
+
+先说清楚状态数是怎么数的。\textbf{一个状态就是一个能放一个电子的位置}。s 能级只有一个轨道，每个轨道能放自旋相反的两个电子，所以 3s 有 2 个状态；p 能级有三个轨道，所以 3p 有 6 个状态。硅原子的 4 个价电子是 3s 上 2 个、3p 上 2 个。$N$ 个原子合起来，3s 有 $2N$ 个状态、3p 有 $6N$ 个状态，一共 $8N$ 个，而价电子一共 $4N$ 个。
+
+为什么 $8N$ 个状态偏偏分成 $4N$ 和 $4N$ 两半？可以从共价键去数。每个硅原子伸出 4 根键，每根键由两个原子共用，所以 $N$ 个原子一共有 $2N$ 根键。每根键像上面两个原子的例子那样，有一个成键态和一个反键态，各能放 2 个电子。于是全部成键态合起来有 $2N\times2=4N$ 个状态，全部反键态也是 $4N$ 个，\textbf{前者连成价带，后者连成导带}。
+
+\noindent 状态数和电子数的账要算清楚 \kj{1-2}{14}\kj{1-2}{15}：
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & 状态数 & 电子数（$T=0$） & 结果\\ \midrule
+孤立原子的 3s & $2N$ & $2N$ & 满\\
+孤立原子的 3p & $6N$ & $2N$ & 只填了三分之一\\
+平衡间距下的下带（价带） & $4N$ & $4N$ & \textbf{全满}\\
+平衡间距下的上带（导带） & $4N$ & $0$ & \textbf{全空}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warn}[硅为什么不是金属]
+只看孤立原子的话，3p 只填了三分之一，硅好像应该像金属那样导电。关键在于 3s 和 3p 交叠后\textbf{重新分组}了：并不是 s 带一组、p 带一组，而是各取一部分，组成 $4N+4N$ 的两组（化学上叫 sp$^3$ 杂化）。这样分组以后，下带正好全满，上带正好全空，所以 $T=0$ 时硅是绝缘体，到了室温靠少量热激发导电，才成为半导体。
+
+硅的禁带宽度 $\Eg=1.12\,\mathrm{eV}$。课件 \kj{1-2}{14} 说 $1.1\,\mathrm{eV}$ 对应可见光波段，严格来说，它对应的光子波长 $\lambda=1.24/\Eg\ \mu\mathrm m\approx1.1\,\mu\mathrm m$，\textbf{落在近红外}。这个换算式来自光子能量和波长的关系，能量等于普朗克常数乘光速再除以波长，代入常数以后，能量用 eV、波长用 $\mu\mathrm m$ 时就是这个形式；可见光的波长大约在 0.4 到 0.76 微米之间，1.1 微米已经在它的长波一侧之外了。
+\end{warn}
+
+% =====================================================================
+\section{导体、半导体、绝缘体}\label{sec:classify}\ix{导体、半导体、绝缘体}\ix{导体、半导体、绝缘体}\ix{导体、半导体、绝缘体}\ix{禁带宽度}\ix{禁带宽度}
+
+\begin{idea}[只有不满的带才导电]
+\textbf{满带不导电，空带也不导电，只有不满的带才导电。}金属有一条半满的带，而绝缘体和半导体在 $T=0$ 时都是价带全满、导带全空，两者的区别只在禁带宽度：禁带窄的（约 $1\,\mathrm{eV}$）在室温下能热激发出不少电子，宽的（几 eV 以上）几乎激发不出来。
+\end{idea}
+
+\subsection{满带为什么不导电}
+满带为什么不导电？加上电场以后，满带里每个电子的状态 $k$ 确实都在变，但满带里所有的 $k$ 都被占着，变来变去整体还是满的，\textbf{正负速度的电子始终一样多，总电流也就为零}（第 3 章会用这一点引出空穴，\pageref{sec:hole}）。
+
+这里的 $k$ 是标记电子状态的波矢，第零章已经见过，本章后面还会细讲，现在把它理解成\textbf{电子状态的编号}、正负号代表往右还是往左走就够了。
+
+可以拿一圈坐满了人的环形座位来想。每个座位上贴着一个箭头，有的朝左、有的朝右，坐在哪个座位上的人就往箭头的方向走，朝左和朝右的座位一样多。电场的作用相当于让所有人同时往旁边挪一个座位，挪到头的人绕回另一头。挪完以后座位仍然全满，朝左和朝右的座位依旧各占一半，所以往左走的和往右走的人始终一样多，\textbf{整体没有净的流动}。
+
+这个比方里速度属于座位而不属于人，这一点和能带一致，电子的速度由它所在的状态 $k$ 决定；比方不准的地方是真实电子的 $k$ 是连续地变的，并不是一格一格地跳。结论是相同的：\textbf{一条带只有不满}，电场才能让往一个方向走的电子多过往另一个方向走的，才会有电流。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \X/\name/\gap in {0/导体（金属）/0,5/半导体/0.9,10/绝缘体/2.2}{
+  \node at (\X+1.5,4.6){\name};
+  \fill[gray!45] (\X,0) rectangle (\X+3,1.2);
+  \draw (\X,0) rectangle (\X+3,1.2);
+  \draw (\X,1.2+\gap) rectangle (\X+3,2.6+\gap);
+}
+\fill[gray!45] (0,1.2) rectangle (3,1.8);
+\draw[dashed] (0,1.8)--(3,1.8) node[right,font=\scriptsize]{$\EF$};
+\node[font=\scriptsize] at (1.5,2.2){半满带};
+\draw[<->] (8.2,1.2)--(8.2,2.1) node[midway,right,font=\scriptsize]{$\Eg\sim1\,\mathrm{eV}$};
+\foreach \x in {5.5,6.6,7.4} \fill (\x,2.3) circle (2pt);
+\foreach \x in {5.8,7.0} \draw[fill=white] (\x,1.0) circle (2.2pt);
+\node[font=\scriptsize] at (6.5,3.25){导带};\node[font=\scriptsize] at (6.5,0.5){价带};
+\draw[<->] (13.2,1.2)--(13.2,3.4) node[midway,right,font=\scriptsize]{$\Eg\gtrsim5\,\mathrm{eV}$};
+\node[font=\scriptsize] at (11.5,4.0){空};\node[font=\scriptsize] at (11.5,0.5){满};
+\end{tikzpicture}
+\end{center}
+
+\subsection{导带、价带和禁带的定义}
+\begin{formula}[label=fml:band-defs]{导带、价带、禁带、带隙的定义 \kj{1-2}{19}}
+\begin{itemize}
+\item \textbf{价带}：$T=0\,\mathrm K$ 时被电子填满的能量最高的能带。它的最高点叫价带顶 $\Ev$。
+\item \textbf{导带}：$T=0\,\mathrm K$ 时没有电子的能量最低的能带。它的最低点叫导带底 $\Ec$。
+\item \textbf{禁带}：导带底与价带顶之间、不存在电子状态的能量范围。
+\item \textbf{禁带宽度（带隙）}：$\Eg=\Ec-\Ev$。室温下 Si $1.12\,\mathrm{eV}$，Ge $0.67\,\mathrm{eV}$，GaAs $1.43\,\mathrm{eV}$，金刚石 $6\sim7\,\mathrm{eV}$（绝缘体）。金刚石的这个数取自课件 \kj{1-2}{18}，常用的手册数据是约 $5.5\,\mathrm{eV}$（$5.47\,\mathrm{eV}$，间接带隙），考试照题目给的数。
+\end{itemize}
+\end{formula}
+
+\begin{idea}[半导体和金属的两个根本差别]
+第一个差别是\textbf{载流子的种类}。半导体里，导带的电子和价带的空位（空穴）都能导电，金属里只有电子导电 \kj{1-2}{18}。第二个差别是\textbf{电阻随温度的变化方向正好相反}：良导体的电阻随温度降低而迅速减小，半导体的电阻却在温度趋于绝对零度时变得非常大（A.\,H.\ Wilson 的说法，\kj{1-2}{74}）。这是因为半导体的载流子来自热激发，温度一降，载流子就没有了。
+\end{idea}
+
+\subsection{从价电子数判断（课件 1.2.5）}
+课件 \kj{1-2}{73}\kj{1-2}{74} 给了几条判断规则，背后的道理都是每条带能装 $2N$ 个电子（\pageref{sec:bz}）。
+
+如果价电子刚好填满一条或几条带，其余的带全空，材料就是绝缘体（或半导体），所以\textbf{每个原胞的价电子数必须是偶数}，才可能是绝缘体。
+
+不过\textbf{偶数并不保证一定绝缘}：两条带要是在能量上交叠，电子会分到两条带里，两条都填不满，材料就成了金属，二价的碱土金属就是这样。碱金属、贵金属每个原胞只有 1 个价电子，带只填了一半，必定是金属。金刚石、硅、锗则是每个原胞 2 个四价原子，共 8 个价电子，而且能带不交叠，所以纯净晶体在绝对零度时是绝缘体。还有一类情况是几乎所有带都满，只有一两条带几乎空或几乎满，这样的材料是半导体或半金属。
+
+% =====================================================================
+\section{定量化：解薛定谔方程的五步法}\label{sec:qm-steps}\ix{薛定谔方程}
+
+\begin{idea}[为什么要解方程]
+前面讲的都是定性的图像。要想知道能带具体在哪个能量、有多宽、禁带又有多宽，就得解电子的运动方程，也就是薛定谔方程。课件按势能从简单到复杂解了四种情形 \kj{1-2}{23}：自由电子（$V=0$）、无限深势阱、孤立原子（库仑势）和周期排列的原子（周期势）。四种情形用的是\textbf{同一套五步法}，不同的只是势能 $V(x)$。
+\end{idea}
+
+一维定态薛定谔方程（不随时间变的部分）是
+\[
+-\frac{\hbar^2}{2m_0}\frac{\dd^2\psi(x)}{\dd x^2}+V(x)\psi(x)=E\psi(x),
+\]
+其中 $\psi(x)$ 是波函数，$|\psi|^2$ 是在 $x$ 处找到电子的概率密度，$V(x)$ 是势能，$E$ 是电子能量，$\hbar=h/2\pi$。这个方程每一项的含义，第零章（\pageref{ch:primer}）已经讲过，这里用一句话复习：\textbf{它是电子版的能量守恒}，左边第一项代表动能（波函数弯得越厉害，也就是波长越短，动能越大），第二项是势能，两者加起来等于总能量 $E$。解这个方程，就是在给定的 $V(x)$ 下，找出哪些形状的波函数和哪些能量 $E$ 能让等式在每个 $x$ 处都成立。
+
+\begin{recipe}[label=rcp:qm-steps]{解薛定谔方程五步法 \kj{1-2}{36}}
+\begin{enumerate}[label=\arabic*.]
+\item 写出完整的薛定谔方程，分离出时间部分 $\ee^{-iEt/\hbar}$（本课程只用定态方程，这一步记住波函数还要乘一个随时间转的相位 $\ee^{-iEt/\hbar}$ 即可）。
+\item 写出与时间无关的方程，把势能 $V(x)$ 按区域写清楚。
+\item 在每个区域里解出含待定系数的通解。
+\item 代入约束条件：边界条件（$\psi$ 连续、$\dd\psi/\dd x$ 连续、无穷高势垒处 $\psi=0$）、周期条件。
+\item 让方程有非零解，得到能量 $E$ 允许取哪些值，也就是 $E$-$k$ 关系。
+\end{enumerate}
+\end{recipe}
+
+五步里最容易让人摸不着头脑的是最后两步，而整个方法的关键恰恰在这两步。第 3 步得到的通解里带着几个待定系数，任何能量 $E$ 都能写出这样一个通解，所以\textbf{单靠方程本身看不出能量有什么限制}。
+
+限制来自第 4 步：电子所处的环境对波函数提出了要求，比如碰到无穷高的墙时波函数必须为零，在相邻区域的交界处波函数要平滑地接上。这些要求一旦写成方程，系数全取 0 总能满足它们，可那意味着 $\psi$ 处处为零，也就是哪里都没有电子，没有意义。第 5 步要求系数不全为零，这个要求只有在 $E$ 取某些特定值时才能做到，\textbf{能量就这样被限制住了}。下面的无限深势阱是这个过程最简单的例子。
+
+% =====================================================================
+\section{自由电子}\label{sec:free-e}\ix{自由电子}\ix{波矢}
+
+先看最简单的情形：电子在空无一物的空间里，哪里都没有力，势能 $V=0$。$V=0$ 时方程变成 $-\frac{\hbar^2}{2m_0}\psi''=E\psi$，解是平面波 \kj{1-2}{24}：
+\[
+\psi(x)=A\ee^{ikx},\qquad k=\frac{\sqrt{2m_0E}}{\hbar}.
+\]
+
+这里的 $\ee^{ikx}$ 是复指数，按欧拉公式它等于 $\cos kx+i\sin kx$，实部和虚部都是波长为 $2\pi/k$ 的余弦、正弦波，所以 $k$ 越大，波长越短。用复指数而不用正弦，是因为\textbf{它求导最简单}：对 $x$ 求一次导就乘一个 $ik$，求两次导就乘 $(ik)^2=-k^2$。把它代进方程验证一下，左边是 $-\frac{\hbar^2}{2m_0}(-k^2)\psi=\frac{\hbar^2k^2}{2m_0}\psi$，要等于右边的 $E\psi$，就得到 $E=\hbar^2k^2/2m_0$，反过来解出 $k$ 就是上面那个式子。
+
+\begin{formula}[label=fml:free-e]{自由电子的 $E$-$k$ 关系 \kj{1-2}{25}\kj{1-2}{26}}
+\[
+p=\hbar k,\qquad E=\frac{\hbar^2k^2}{2m_0},\qquad v=\frac{p}{m_0}=\frac{\hbar k}{m_0},\qquad |\bm k|=\frac{2\pi}{\lambda}.
+\]
+$k$ 可以取任意实数，所以\textbf{动量和能量都是连续的}。在三维情形，状态由 $(k_x,k_y,k_z)$ 三个量子数决定，一个 $\bm k$ 只对应一个 $E$，一个 $E$ 却对应一整个球面上的 $\bm k$。
+\end{formula}
+
+这几个式子要连起来读。$p=\hbar k$ 说波矢就是动量（差一个常数 $\hbar$），$E=\hbar^2k^2/2m_0$ 是中学的动能公式 $E=p^2/2m_0$ 换了个写法，$v=\hbar k/m_0$ 则是 $v=p/m_0$。所以\textbf{自由电子没有任何新东西}，只是把动量换成了波矢的语言。代一个数感受一下大小，波长 $\lambda=1\,\mathrm{nm}$ 的自由电子，$k=2\pi/\lambda$，能量 $E=h^2/(2m_0\lambda^2)\approx1.5\,\mathrm{eV}$，和半导体的禁带宽度是同一个量级。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.2cm,height=4.4cm,axis lines=middle,xlabel={$k$},ylabel={$E$},xtick=\empty,ytick=\empty,
+  xmin=-2.3,xmax=2.5,ymin=0,ymax=4.6,xlabel style={anchor=west},ylabel style={anchor=south}]
+\addplot[thick,domain=-2.1:2.1,samples=60]{x^2};
+\node[font=\scriptsize] at (axis cs:1.25,3.9){$E=\hbar^2k^2/2m_0$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{warn}[$k$ 的两种约定]
+课件里的 $k$ 有两种写法。本节和课件 \kj{1-2}{24} 用的是 $|\bm k|=2\pi/\lambda$，平面波写成 $\ee^{ikx}$；课件 \kj{1-2}{41}\kj{1-2}{42} 则沿用刘恩科教材的写法 $\ee^{i2\pi kx}$，这时 $|\bm k|=1/\lambda$（所以课件说它代表一个波长为 $1/k$ 的平面波），相应地 $p=hk$、$E=h^2k^2/2m_0$，布里渊区边界在 $k=n/2a$，周期是 $1/a$。两种写法在物理上没有区别，只差一个 $2\pi$。\textbf{本书统一用 $2\pi/\lambda$}，边界在 $k=n\pi/a$，周期为 $2\pi/a$。做题时先看清题目用的是哪一种，再决定公式里带不带 $2\pi$。
+\end{warn}
+
+% =====================================================================
+\section{无限深势阱：被关起来的电子能量分立}\label{sec:well}\ix{无限深势阱}
+
+\begin{idea}[边界条件带来量子化]
+电子被关在宽 $a$ 的盒子里时，波函数在两壁必须为零，这就像两端固定的琴弦只能振出整数个半波长。于是 $k$ 只能取 $n\pi/a$，能量也只能取一串分立的值。\textbf{边界条件导致量子化}，本章所有的分立能级和能带，根源都在这里。
+\end{idea}
+
+\subsection{按五步法解一维势阱}
+下面按五步法来解 \kj{1-2}{27}\kj{1-2}{28}：
+\begin{enumerate}[label=\arabic*.]
+\item 势能：$V(x)=0$（$0<x<a$），$V=\infty$（$x\le0$ 或 $x\ge a$）。阱外电子不可能出现，$\psi=0$。
+\item 阱内方程：$\dfrac{\dd^2\psi}{\dd x^2}+k^2\psi=0$，其中 $k^2=\dfrac{2m_0E}{\hbar^2}$。
+\item 通解：$\psi(x)=A\cos kx+B\sin kx$。
+\item 边界条件 $\psi(0)=\psi(a)=0$：由 $\psi(0)=0$ 得 $A=0$；由 $\psi(a)=B\sin ka=0$，而 $B$ 和 $k$ 都不能为 0（否则阱里没有电子），只能 $\sin ka=0$，即 $ka=n\pi$，$n=1,2,3,\dots$
+\item 写出解和能量。
+\end{enumerate}
+
+\begin{formula}[label=fml:well]{一维无限深势阱 \kj{1-2}{28}\kj{1-2}{30}}
+\[
+k_n=\frac{n\pi}{a},\qquad
+\psi_n(x)=B\sin\frac{n\pi x}{a},\qquad
+E_n=\frac{\hbar^2k_n^2}{2m_0}=\frac{n^2\pi^2\hbar^2}{2m_0a^2}=\frac{n^2h^2}{8m_0a^2},\quad n=1,2,3,\dots
+\]
+三维长方体盒子（边长 $a,b,c$）：$k_x=\dfrac{n_x\pi}{a}$，$k_y=\dfrac{n_y\pi}{b}$，$k_z=\dfrac{n_z\pi}{c}$，$E=\dfrac{\hbar^2}{2m_0}(k_x^2+k_y^2+k_z^2)$。
+\end{formula}
+
+读这组式子时抓住两点。第一，$n$ 只能取正整数，$n=1$ 是最低的能级，它不等于零，\textbf{被关住的电子不可能完全静止}。第二，能量和 $n^2$ 成正比、和 $a^2$ 成反比：第二个能级是第一个的 4 倍，第三个是 9 倍，而盒子越小，所有能级都越高、间隔也越大。下面的例题会给出具体的数。
+
+\begin{warn}[课件 \kj{1-2}{30} 的三维表达式]
+课件写成 $k_x=n_x/2a$ 等形式，用的是上一节易错框里 $k=1/\lambda$ 的约定。它和本节在 $k=2\pi/\lambda$ 约定下得到的 $n\pi/a$ 是同一回事，乘以 $2\pi$ 就对上了。
+\end{warn}
+
+\begin{exam}{补充：1 nm 势阱里的电子}\label{ex:well1nm}
+\textbf{题}：电子关在 $a=1\,\mathrm{nm}$ 的一维无限深势阱里，求最低两个能级。
+
+\textbf{解}：$E_1=\dfrac{h^2}{8m_0a^2}=\dfrac{(6.626\times10^{-34})^2}{8\times9.11\times10^{-31}\times(10^{-9})^2}=6.02\times10^{-20}\,\mathrm J=0.376\,\mathrm{eV}$，$E_2=4E_1=1.50\,\mathrm{eV}$。
+
+这个结果说明，盒子尺寸到了纳米量级，\textbf{能级间距就和半导体的禁带宽度在同一量级}，量子点、纳米晶体能调节发光颜色，原因就在这里（\pageref{sec:band-tune}）。换成宏观尺寸 $a=1\,\mathrm{cm}$，$E_1$ 要小 $10^{14}$ 倍，能级已经是准连续的了。
+\end{exam}
+
+\subsection{孤立原子（以氢原子为例）}
+电子受原子核的库仑吸引，势能 $V(r)=-\dfrac{q^2}{4\pi\varepsilon_0r}$ 只和到核的距离有关，这叫\textbf{中心势场}。用球坐标分离变量，可以解出 \kj{1-2}{32}\kj{1-2}{34}
+\[
+E_n=-\frac{m_0q^4}{8\varepsilon_0^2h^2}\cdot\frac{1}{n^2}=-\frac{13.6\,\mathrm{eV}}{n^2},\qquad n=1,2,3,\dots
+\]
+这里的能级同样是分立的，由主量子数 $n$、角量子数 $l$、磁量子数 $m$ 和自旋决定。第 4 章还要用到这条公式：施主杂质的电离能，就是把其中的 $m_0$ 换成有效质量、把真空换成半导体介质得到的（\pageref{sec:hydrogenic}）。
+
+\begin{idea}[两个极端和真实晶体]
+课件 \kj{1-2}{31} 把两个极端放在一起比较。自由电子（没有原子）的能量是连续的，孤立原子（只有一个原子）的能级是分立的。真实晶体介于两者之间，电子既受自己原子核的束缚，又能在原子之间跑。因此可以从两头出发去逼近它：从自由电子出发、把周期势当作小扰动的叫\textbf{近自由电子模型}，从孤立原子出发、把邻居的影响当作小扰动的叫\textbf{紧束缚模型} \kj{1-2}{45}。
+
+两条路得到的是同一个结论，能量分成允带和禁带。近自由电子模型适合简单金属（Na、K、Al）的价带，紧束缚模型则适合窄的内壳层能带（如过渡金属的 3d 带）。
+\end{idea}
+
+% =====================================================================
+\section{周期势与布洛赫定理}\label{sec:bloch}\ix{布洛赫定理}\ix{布洛赫定理}\ix{能带论的近似}\ix{布洛赫定理}
+
+\begin{idea}[周期势里的波函数长什么样]
+晶体里的势能是周期的，$V(x+na)=V(x)$。布洛赫定理告诉我们，在这样的周期势里，电子的波函数一定是\textbf{平面波乘上一个和晶格同周期的调幅函数}。平面波部分说明电子能在整个晶体里跑（共有化运动），调幅部分则说明它在每个原子附近的分布都一样。
+\end{idea}
+
+\subsection{单电子近似}
+晶体里有 $10^{23}$ 个电子和原子核，不可能放在一起解，所以要做\textbf{单电子近似} \kj{1-2}{38}：只看一个电子，把原子核看成排在格点上不动，再把其余所有电子的作用平均成一个势场。这样得到的总势场和晶格同周期：
+\[
+V(x)=V(x+na),\qquad a\ \text{为晶格常数},\ n\ \text{为整数}.
+\]
+
+\subsection{布洛赫定理与共有化运动}
+\begin{formula}[label=fml:bloch]{布洛赫定理 \kj{1-2}{41}}
+周期势 $V(x)=V(x+na)$ 中的薛定谔方程，其解具有形式
+\[
+\psi_k(x)=u_k(x)\,\ee^{ikx},\qquad u_k(x)=u_k(x+na).
+\]
+$\psi_k$ 叫\textbf{布洛赫函数}（布洛赫波）。它也可以等价地写成 $\psi_k(x+na)=\ee^{ikna}\psi_k(x)$，意思是平移一个晶格周期，波函数只多出一个相位因子。
+\end{formula}
+
+这个结论可以这样体会。晶体里每个原胞都一模一样，电子在第一个原胞里某处出现的概率，和它在第二个、第三个原胞里对应位置出现的\textbf{概率不应当有任何区别}，也就是 $|\psi(x+na)|^2=|\psi(x)|^2$。两个复数的模相等，它们之间最多只差一个模为 1 的因子，也就是一个相位因子 $\ee^{i\theta}$。
+
+布洛赫定理进一步说明，这个相位随平移距离均匀增长，写成 $\ee^{ikna}$，$k$ 就是用来标记这个增长快慢的量。这只是帮助理解的说法，不是严格证明，但它抓住了要点：概率分布有晶格的周期，波函数本身却可以带着一个\textbf{一路转下去的相位}，这个相位就是 $\ee^{ikx}$ 那一部分。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=3.6cm,axis lines=middle,xtick=\empty,ytick=\empty,xmin=0,xmax=8.3,ymin=-1.9,ymax=1.9,
+  xlabel={$x$},xlabel style={anchor=west}]
+\addplot[thin,dashed,domain=0:8,samples=200]{cos(deg(0.9*x))};
+\addplot[thick,domain=0:8,samples=500]{(1+0.6*cos(deg(2*pi*x)))*cos(deg(0.9*x))};
+\foreach \i in {0,...,8} {\edef\tmp{\noexpand\fill (axis cs:\i,0) circle (1.4pt);}\tmp}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 实线是布洛赫波的实部，虚线是作为包络的平面波 $\cos kx$，黑点是原子位置（周期 $a$）。实线在每个原子附近的起伏形状都一样，这正是 $u_k(x)$ 起的作用。}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}P{3cm}P{5.6cm}P{5.6cm}@{}}
+\toprule
+ & 自由电子 & 晶体中的电子 \\ \midrule
+波函数 & $A\ee^{ikx}$ & $u_k(x)\ee^{ikx}$ \\
+振幅 & 常数 $A$ & 周期函数 $u_k(x)$ \\
+概率密度 $|\psi|^2$ & $A^2$，处处相同：自由运动 & $|u_k|^2$，随晶格周期变化 \\
+共同点 & \multicolumn{2}{P{11.2cm}}{都是沿 $k$ 方向传播的平面波；$k$ 标志不同的共有化运动状态 \kj{1-2}{42}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 既然在晶体中找到电子的概率在每个原胞里都一样，电子就不属于某一个原子，而是在整个晶体里运动，这就是\textbf{共有化运动} \kj{1-2}{43}。外层电子的共有化运动强，接近自由电子；内层电子的共有化运动弱，接近紧束缚的情形。
+
+\begin{warn}[周期性不是能带的必要条件]
+课件 \kj{1-2}{47} 特别指出，能带论虽然是从周期势推出来的，但\textbf{非晶固体也有能带}。能带来自原子之间的相互作用，也就是能级分裂，并不取决于原子排列是否严格周期。周期性带来的，是布洛赫波、波矢 $k$、布里渊区这些便于计算的工具。
+\end{warn}
+
+% =====================================================================
+\section{克龙尼克-潘纳模型：算出禁带}\label{sec:kp}\ix{克龙尼克-潘纳模型}
+
+\begin{idea}[这一节在做什么]
+这一节把真实的周期势简化成一排方形势垒（每个原子核处有一个高 $V_0$、宽 $b$ 的势垒，势垒之间是宽 $a$ 的平地），代入布洛赫波，再按五步法求解，最后得到一个\textbf{能量 $E$ 和波矢 $k$ 必须满足的方程}。方程左边是 $E$ 的函数，取值范围很大，右边却是 $\cos ka$，只能在 $-1$ 到 $1$ 之间。于是，凡是让左边落到这个范围之外的能量都没有解，这些能量就构成了禁带。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,font=\small]
+\draw[->] (-4.6,0)--(6.8,0) node[right]{$x$};
+\draw[->] (0,-0.2)--(0,2.6) node[above]{$V(x)$};
+\foreach \s in {-3.6,0,3.6} {
+  \draw[thick] (\s-0.8,0)--(\s-0.8,1.8)--(\s,1.8)--(\s,0);
+}
+\draw[thick] (0,0)--(2.8,0); \draw[thick] (3.6,0)--(6.4,0); \draw[thick] (-3.6,0)--(-0.8,0);
+\node at (1.4,0.4){I};\node at (-0.4,1.2){II};\node at (5.0,0.4){I};\node at (3.2,1.2){II};
+\draw[dashed] (-4.4,1.8)--(-4.6,1.8) node[left]{$V_0$};
+\draw[<->] (0,-0.35)--(2.8,-0.35) node[midway,below]{$a$};
+\draw[<->] (-0.8,-0.35)--(0,-0.35) node[midway,below]{$b$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{有解条件的推导（第一遍可以只看结论）}
+按课件 \kj{1-2}{50}到\kj{1-2}{57} 的七步：
+\begin{enumerate}[label=Step~\arabic*.,leftmargin=4.2em]
+\item \textbf{通解形式}：势能周期为 $a+b$，由布洛赫定理 $\psi(x)=u(x)\ee^{ikx}$，$u(x)$ 周期为 $a+b$。
+\item \textbf{分区写方程}：区域 I（$0<x<a$）$V=0$；区域 II（$-b<x<0$）$V=V_0$。
+\item \textbf{分区求解}：只讨论电子被束缚在晶体内、$E<V_0$ 的情形 \kj{1-2}{55}。令
+\[
+\alpha^2=\frac{2m_0E}{\hbar^2},\qquad \beta^2=\frac{2m_0(E-V_0)}{\hbar^2},\quad \beta=i\gamma,\ \ \gamma^2=\frac{2m_0(V_0-E)}{\hbar^2}.
+\]
+区域 I 里是 $\ee^{\pm i\alpha x}$ 的组合，区域 II 里是 $\ee^{\pm\gamma x}$ 的组合（势垒里波函数指数衰减），共四个待定系数 $A,B,C,D$。这里为什么冒出一个 $\gamma$：在势垒里能量 $E$ 比势能 $V_0$ 低，$\beta^2$ 是负数，$\beta$ 只能是虚数，干脆把它写成 $i\gamma$，$\gamma$ 是实数。于是 $\ee^{\pm i\beta x}$ 变成 $\ee^{\mp\gamma x}$，波函数不再来回振荡，而是按指数增长或衰减。物理上，这说明\textbf{电子能稍微钻进势垒，但越往里越少}，这是量子力学里电子能穿过薄势垒的原因。
+\item \textbf{约束条件}：$x=0$ 处 $u$ 和 $u'$ 连续（边界条件，两个方程）；$u(a)=u(-b)$、$u'(a)=u'(-b)$（周期条件，两个方程）。
+\item \textbf{有解条件}：四个齐次线性方程，系数不全为零的条件是系数行列式为零。为什么是行列式，可以用两个未知数的情形来想：$a_1x+b_1y=0$ 和 $a_2x+b_2y=0$ 是平面上两条过原点的直线，一般只在原点相交，也就是只有 $x=y=0$ 这个没有意义的解；只有两条线重合，即 $a_1b_2-a_2b_1=0$ 时，才有不为零的解，而 $a_1b_2-a_2b_1$ 正是系数行列式。四个未知数的道理一样。展开得
+\[
+\frac{\gamma^2-\alpha^2}{2\alpha\gamma}\sin\alpha a\,\sinh\gamma b+\cos\alpha a\,\cosh\gamma b=\cos k(a+b).
+\]
+\item \textbf{理想化}：上一步的式子太复杂，这一步按原子核的特点把它简化。原子核很小，势垒宽度 $b\to0$；核的作用很强，势垒高度 $V_0\to\infty$；两者乘积 $V_0b$ 保持有限 \kj{1-2}{56}。此时 $\gamma b\to0$，因为 $\gamma\propto\sqrt{V_0}$，$\gamma b\propto\sqrt{V_0b}\cdot\sqrt b$，$V_0b$ 有限而 $b\to0$；同时 $\gamma^2b\propto V_0b$ 保持有限，这正是 $P'$ 的来源。于是 $\sinh\gamma b\approx\gamma b$，$\cosh\gamma b\to1$，$\gamma^2-\alpha^2\approx\gamma^2$，$a+b\to a$，得到下面的方程。
+\item \textbf{求 $E$-$k$ 关系}：图解法，见下面。
+\end{enumerate}
+
+\begin{formula}[label=fml:kp]{克龙尼克-潘纳模型的有解条件 \kj{1-2}{56}}
+\[
+P'\,\frac{\sin\alpha a}{\alpha a}+\cos\alpha a=\cos ka,\qquad
+P'=\frac{m_0V_0ba}{\hbar^2},\qquad \alpha^2=\frac{2m_0E}{\hbar^2}.
+\]
+其中 $P'$ 是无量纲的量，衡量势垒有多强，$\alpha a$ 代表能量（$E=\hbar^2\alpha^2/2m_0$），$k$ 是布洛赫波矢。要注意，这个式子并不是波动方程的解，而是波动方程\textbf{有解的条件}，只有满足它的 $(E,k)$ 组合才是允许的状态。
+\end{formula}
+
+\subsection{图解法：哪些能量允许}
+把左边记作 $f(\alpha a)=P'\dfrac{\sin\alpha a}{\alpha a}+\cos\alpha a$。由于右边的 $\cos ka$ 只能在 $-1$ 到 $1$ 之间，\textbf{只有 $|f(\alpha a)|\le1$ 的 $\alpha a$ 才是允许的}。别忘了 $\alpha a$ 就代表能量，$E=(\alpha a)^2\cdot\hbar^2/2m_0a^2$，所以挑出允许的 $\alpha a$，就是挑出允许的能量。拿 $P'=8$ 试两个点：$\alpha a=2$ 时 $f\approx3.22$，比 1 大，找不到实数 $k$ 让 $\cos ka$ 等于它，这个能量不允许；$\alpha a=3$ 时 $f\approx-0.61$，落在 $-1$ 到 $1$ 之间，能解出 $k$，这个能量允许。把每个 $\alpha a$ 都这样试一遍，就得到下图。下图取的是课件例题用的 $P'=8$ \kj{1-2}{58}\kj{1-2}{59}：
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=14cm,height=6.4cm,axis lines=middle,axis on top,
+  xmin=0,xmax=13.3,ymin=-2.6,ymax=4.2,
+  xtick={3.14159,6.28319,9.42478,12.56637},xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$},
+  ytick={-1,1},xlabel={$\alpha a$},ylabel={$f(\alpha a)$},
+  xlabel style={anchor=west},ylabel style={anchor=south}]
+\fill[gray!25] (axis cs:2.529,-1) rectangle (axis cs:3.14159,1);
+\fill[gray!25] (axis cs:5.141,-1) rectangle (axis cs:6.28319,1);
+\fill[gray!25] (axis cs:7.870,-1) rectangle (axis cs:9.42478,1);
+\fill[gray!25] (axis cs:10.708,-1) rectangle (axis cs:12.56637,1);
+\draw[line width=2.2pt] (axis cs:2.529,0)--(axis cs:3.14159,0);
+\draw[line width=2.2pt] (axis cs:5.141,0)--(axis cs:6.28319,0);
+\draw[line width=2.2pt] (axis cs:7.870,0)--(axis cs:9.42478,0);
+\draw[line width=2.2pt] (axis cs:10.708,0)--(axis cs:12.56637,0);
+\addplot[dashed,domain=0:13.3]{1};
+\addplot[dashed,domain=0:13.3]{-1};
+\addplot[thick,domain=0.05:13.2,samples=600]{8*sin(deg(x))/x+cos(deg(x))};
+\node[font=\scriptsize] at (axis cs:1.2,3.6){$P'=8$};
+\node[font=\scriptsize,align=center] at (axis cs:4.15,-2.0){禁带\\$f<-1$};
+\node[font=\scriptsize,align=center] at (axis cs:2.85,1.6){第一\\允带};
+\node[font=\scriptsize] at (axis cs:5.7,1.45){第二允带};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 灰色矩形和横轴上的粗线段是允许的 $\alpha a$ 范围（允带），即 $[2.529,\pi]$、$[5.141,2\pi]$、$[7.870,3\pi]$、$[10.708,4\pi]$。两段之间 $|f|>1$，没有实数 $k$ 能满足方程，是禁带。}
+
+\noindent 读这张图时要抓住几点 \kj{1-2}{59}\kj{1-2}{60}。先看允带的右端，它们都落在 $\alpha a=n\pi$ 处，因为那里 $\sin\alpha a=0$，$f=\cos n\pi=\pm1$，对应 $ka=n\pi$。由此可知，\textbf{禁带出现在 $ka=n\pi$，即 $k=n\pi/a$ 处}，这正是布里渊区边界（\pageref{sec:bz}）。允带的左端则在 $f=+1$（$ka=0$）或 $f=-1$（$ka=\pm\pi$）处，位置要靠数值求解。
+
+再从整体上看，能量越高，\textbf{允带越宽、禁带越窄}，原因是 $\dfrac{\sin\alpha a}{\alpha a}$ 随 $\alpha a$ 增大而衰减，到了高能处 $f\approx\cos\alpha a$，电子的行为就接近自由电子了。
+
+\subsection{$P'$ 的两个极限}
+\begin{idea}[$P'$ 的两个极限，正好是前面的两个模型]
+如果 $P'\to0$，也就是没有势垒，方程变成 $\cos\alpha a=\cos ka$，于是 $\alpha=k$，$E=\hbar^2k^2/2m_0$，又回到了自由电子，没有禁带。反过来，如果 $P'\to\infty$，势垒无穷强，方程要求 $\sin\alpha a/\alpha a\to0$，即 $\alpha a=n\pi$，$E=\dfrac{n^2\pi^2\hbar^2}{2m_0a^2}$，这就是无限深势阱的分立能级，允带缩成了一条线。在两个极限之间，$P'$ 越大，电子被束缚得越紧，\textbf{允带越窄，禁带越宽}。这和\pageref{sec:split}的定性结论一致：束缚强的内层电子，能带窄。
+\end{idea}
+
+\noindent 把几种 $P'$ 的允带画在同一条 $\alpha a$ 轴上，这个变化就一目了然：
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=1cm]
+\draw[densely dashed,thin] (3.14159,0.45)--(3.14159,-2.85) node[below]{$\pi$};
+\draw[densely dashed,thin] (6.28319,0.45)--(6.28319,-2.85) node[below]{$2\pi$};
+\draw[densely dashed,thin] (9.42478,0.45)--(9.42478,-2.85) node[below]{$3\pi$};
+\draw[densely dashed,thin] (12.56637,0.45)--(12.56637,-2.85) node[below]{$4\pi$};
+\draw[thin] (0,0.00)--(12.56637,0.00);
+\node[anchor=east,font=\small] at (-0.15,0.00){$P^{\prime}=0$};
+\filldraw[fill=gray!45,draw=black,thin] (0,-0.20) rectangle (12.56637,0.20);
+\draw[thin] (0,-0.80)--(12.56637,-0.80);
+\node[anchor=east,font=\small] at (-0.15,-0.80){$P^{\prime}=2$};
+\filldraw[fill=gray!45,draw=black,thin] (1.721,-1.00) rectangle (3.14159,-0.60);
+\filldraw[fill=gray!45,draw=black,thin] (4.058,-1.00) rectangle (6.28319,-0.60);
+\filldraw[fill=gray!45,draw=black,thin] (6.851,-1.00) rectangle (9.42478,-0.60);
+\filldraw[fill=gray!45,draw=black,thin] (9.826,-1.00) rectangle (12.56637,-0.60);
+\draw[thin] (0,-1.60)--(12.56637,-1.60);
+\node[anchor=east,font=\small] at (-0.15,-1.60){$P^{\prime}=8$};
+\filldraw[fill=gray!45,draw=black,thin] (2.529,-1.80) rectangle (3.14159,-1.40);
+\filldraw[fill=gray!45,draw=black,thin] (5.141,-1.80) rectangle (6.28319,-1.40);
+\filldraw[fill=gray!45,draw=black,thin] (7.870,-1.80) rectangle (9.42478,-1.40);
+\filldraw[fill=gray!45,draw=black,thin] (10.708,-1.80) rectangle (12.56637,-1.40);
+\draw[thin] (0,-2.40)--(12.56637,-2.40);
+\node[anchor=east,font=\small] at (-0.15,-2.40){$P^{\prime}=50$};
+\filldraw[fill=gray!45,draw=black,thin] (3.021,-2.60) rectangle (3.14159,-2.20);
+\filldraw[fill=gray!45,draw=black,thin] (6.043,-2.60) rectangle (6.28319,-2.20);
+\filldraw[fill=gray!45,draw=black,thin] (9.066,-2.60) rectangle (9.42478,-2.20);
+\filldraw[fill=gray!45,draw=black,thin] (12.092,-2.60) rectangle (12.56637,-2.20);
+\node[below] at (0,-2.85){$0$};
+\node[anchor=west,font=\small] at (12.81637,-3.1){$\alpha a$};
+\node[anchor=west,font=\scriptsize,align=left] at (12.81637,0){自由电子\\处处允许};
+\node[anchor=west,font=\scriptsize,align=left] at (12.81637,-2.4){接近无限深\\势阱的能级};
+\end{tikzpicture}
+\end{center}
+{\small\noindent 每一行是一个 $P'$ 下允许的 $\alpha a$（灰色条），竖虚线是 $\alpha a=n\pi$。从上往下看，$P'=0$ 时整条轴都是允带；$P'$ 增大时，每条允带的右端始终停在 $n\pi$，左端向右收缩，到 $P'=50$ 时几乎缩成 $n\pi$ 处的一条线。$P'=8$ 这一行就是上一张图里的四段允带。}
+
+\needspace{7cm}
+\noindent 换成 $E$-$k$ 图来看也是同样的过程：
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=p0,width=5.6cm,height=5.4cm,axis lines=left,xmin=0,xmax=2.15,ymin=0,ymax=44,xtick={1,2},xticklabels={$\pi$,$2\pi$},ytick=\empty,xlabel={$ka$},title style={font=\small},xlabel style={font=\small},title={自由电子：$P^{\prime}=0$},ylabel={$E$},ylabel style={font=\small}]
+\addplot[thick,domain=0:2,samples=60] ({x},{(pi*x)^2});
+\end{axis}
+\begin{axis}[name=p1,width=5.6cm,height=5.4cm,axis lines=left,xmin=0,xmax=2.15,ymin=0,ymax=44,xtick={1,2},xticklabels={$\pi$,$2\pi$},ytick=\empty,xlabel={$ka$},title style={font=\small},xlabel style={font=\small},title={$P^{\prime}=8$},at={(p0.east)},anchor=west,xshift=0.35cm]
+\addplot[thin,dashed,domain=0:2,samples=60] ({x},{(pi*x)^2});
+\addplot[thick] coordinates {(0.000,6.40) (0.042,6.41) (0.083,6.44) (0.125,6.50) (0.167,6.57) (0.208,6.67) (0.250,6.79) (0.292,6.93) (0.333,7.09) (0.375,7.26) (0.417,7.45) (0.458,7.65) (0.500,7.86) (0.542,8.09) (0.583,8.31) (0.625,8.54) (0.667,8.77) (0.708,8.99) (0.750,9.20) (0.792,9.39) (0.833,9.55) (0.875,9.69) (0.917,9.79) (0.958,9.85) (1.000,9.87)};
+\addplot[thick] coordinates {(1.000,26.43) (1.042,26.48) (1.083,26.62) (1.125,26.85) (1.167,27.18) (1.208,27.58) (1.250,28.06) (1.292,28.61) (1.333,29.22) (1.375,29.88) (1.417,30.59) (1.458,31.33) (1.500,32.11) (1.542,32.92) (1.583,33.73) (1.625,34.55) (1.667,35.37) (1.708,36.16) (1.750,36.91) (1.792,37.61) (1.833,38.23) (1.875,38.75) (1.917,39.15) (1.958,39.39) (2.000,39.48)};
+\end{axis}
+\begin{axis}[name=p2,width=5.6cm,height=5.4cm,axis lines=left,xmin=0,xmax=2.15,ymin=0,ymax=44,xtick={1,2},xticklabels={$\pi$,$2\pi$},ytick=\empty,xlabel={$ka$},title style={font=\small},xlabel style={font=\small},title={$P^{\prime}=50$},at={(p1.east)},anchor=west,xshift=0.35cm]
+\addplot[thin,dashed,domain=0:2,samples=60] ({x},{(pi*x)^2});
+\addplot[thick] coordinates {(0.000,9.13) (0.042,9.13) (0.083,9.14) (0.125,9.15) (0.167,9.17) (0.208,9.20) (0.250,9.23) (0.292,9.26) (0.333,9.30) (0.375,9.35) (0.417,9.39) (0.458,9.44) (0.500,9.49) (0.542,9.54) (0.583,9.58) (0.625,9.63) (0.667,9.68) (0.708,9.72) (0.750,9.76) (0.792,9.79) (0.833,9.82) (0.875,9.84) (0.917,9.86) (0.958,9.87) (1.000,9.87)};
+\addplot[thick] coordinates {(1.000,36.51) (1.042,36.53) (1.083,36.56) (1.125,36.62) (1.167,36.70) (1.208,36.81) (1.250,36.93) (1.292,37.07) (1.333,37.22) (1.375,37.39) (1.417,37.57) (1.458,37.76) (1.500,37.95) (1.542,38.15) (1.583,38.34) (1.625,38.52) (1.667,38.70) (1.708,38.87) (1.750,39.02) (1.792,39.15) (1.833,39.27) (1.875,39.36) (1.917,39.42) (1.958,39.46) (2.000,39.48)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 三张都是扩展区图，$E$ 以 $\hbar^2/2m_0a^2$ 为单位，数值等于 $(\alpha a)^2$。左边是自由电子的抛物线，没有禁带；中间 $P'=8$ 时能带在 $ka=\pi$ 处断开，断开的地方就是禁带；右边 $P'=50$ 时每条带几乎是一条水平线，贴近无限深势阱的能级 $n^2\pi^2$。中间和右边的虚线是自由电子抛物线，用来对照。}
+
+\subsection{求 $ka=n\pi$ 处的禁带宽度}
+\begin{recipe}[label=rcp:kp-gap]{用 KP 模型求 $ka=n\pi$ 处的禁带宽度 \kj{1-2}{63}}
+\begin{enumerate}
+\item[①] 代入：令 $\cos ka=\cos n\pi=(-1)^n$，得方程 $P'\dfrac{\sin\alpha a}{\alpha a}+\cos\alpha a=(-1)^n$。
+\item[②] 下边沿：$\alpha_1a=n\pi$ 一定满足方程（因为 $\sin n\pi=0$，$\cos n\pi=(-1)^n$），对应 $E_1=\dfrac{\hbar^2\alpha_1^2}{2m_0}=\dfrac{n^2\pi^2\hbar^2}{2m_0a^2}$。这是第 $n$ 条允带的\textbf{顶}。注意它不一定是方程最小的根，$n\ge2$ 时更小的根是更低允带的边，不要按最小根去找。
+\item[③] 上边沿：在 $n\pi<\alpha a<(n+1)\pi$ 里数值求下一个根 $\alpha_2a$（二分法或查图），$E_2=\dfrac{\hbar^2\alpha_2^2}{2m_0}$。这是第 $n+1$ 条允带的\textbf{底}。
+\item[④] 禁带宽度 $\Eg=E_2-E_1=\dfrac{\hbar^2}{2m_0a^2}\big[(\alpha_2a)^2-(\alpha_1a)^2\big]$，最后换成 eV。
+\end{enumerate}
+\end{recipe}
+
+\begin{exam}{课件例题：$P'=8$，$a=4.5\,\textup{\AA}$，求 $ka=\pi$ 处的禁带宽度 \kj{1-2}{63}}\label{ex:kp-gap}
+\textbf{解}：① $ka=\pi$，$\cos ka=-1$，方程为
+\[
+8\,\frac{\sin\alpha a}{\alpha a}+\cos\alpha a=-1.
+\]
+② 下边沿 $\alpha_1a=\pi$：
+\[
+E_1=\frac{\pi^2\hbar^2}{2m_0a^2}=\frac{\pi^2(1.054\times10^{-34})^2}{2(9.11\times10^{-31})(4.5\times10^{-10})^2}=2.972\times10^{-19}\,\mathrm J.
+\]
+③ 在 $\pi<\alpha a<2\pi$ 里数值求解，得 $\alpha_2a=5.141$：
+\[
+E_2=\frac{(5.141)^2\hbar^2}{2m_0a^2}=\frac{(5.141)^2(1.054\times10^{-34})^2}{2(9.11\times10^{-31})(4.5\times10^{-10})^2}=7.958\times10^{-19}\,\mathrm J.
+\]
+④ $\Eg=E_2-E_1=4.986\times10^{-19}\,\mathrm J$，除以 $1.6\times10^{-19}$ 得 $\Eg=3.12\,\mathrm{eV}$。
+
+\textbf{怎样求 $\alpha_2a=5.141$}：令 $g(x)=8\sin x/x+\cos x+1$。$x$ 刚过 $\pi$ 时 $\sin x<0$，所以 $g<0$；而 $g(2\pi)=2>0$，因此在 $(\pi,2\pi)$ 里二分即可，也可以从上图读出 $f=-1$ 的第二个交点。用同样的办法还能顺带算出第一允带底 $\alpha a=2.529$（$f=+1$）。以 $\hbar^2/2m_0a^2=0.188\,\mathrm{eV}$ 为单位乘上 $(\alpha a)^2$，可知第一允带为 $1.20\sim1.86\,\mathrm{eV}$，第二允带为 $4.97\sim7.42\,\mathrm{eV}$。
+\end{exam}
+
+\begin{warn}[KP 例题的三个易错点]
+\begin{itemize}
+\item $\alpha a=\pi$ 是第一允带的\textbf{顶}，不是禁带里的点；禁带从 $E_1$ 开始往上，到 $E_2$ 结束。
+\item $\alpha$ 不是 $k$。$\alpha$ 由能量决定（$\alpha^2=2m_0E/\hbar^2$），$k$ 是布洛赫波矢，二者只在自由电子时相等。
+\item 课件最后一步除以 $1.6\times10^{-19}$ 得 $3.12\,\mathrm{eV}$；用 $1.602\times10^{-19}$ 是 $3.11\,\mathrm{eV}$，都对。
+\end{itemize}
+\end{warn}
+
+\subsection{从图解到 $E$-$k$ 图}
+对每个允许的 $\alpha a$，由 $\cos ka=f(\alpha a)$ 求出 $k$，就可以画出 $E$ 对 $k$ 的图。在第 $n$ 条允带里，$|ka|$ 从 $(n-1)\pi$ 走到 $n\pi$：
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm,height=7.4cm,axis lines=left,
+  xmin=0,xmax=2.3,ymin=0,ymax=42,
+  xtick={1,2},xticklabels={$\pi$,$2\pi$},xlabel={$ka$},ylabel={$E$（单位 $\hbar^2/2m_0a^2$）}]
+\fill[gray!15] (axis cs:0,9.8696) rectangle (axis cs:2.3,26.43);
+\addplot[thick,domain=2.529:3.14159,samples=80] ({rad(acos(8*sin(deg(x))/x+cos(deg(x))))/pi},{x^2});
+\addplot[thick,domain=5.141:6.28319,samples=80] ({2-rad(acos(8*sin(deg(x))/x+cos(deg(x))))/pi},{x^2});
+\addplot[thin,dashed,domain=0:2.05,samples=60] ({x},{(pi*x)^2});
+\node[font=\scriptsize] at (axis cs:0.5,18){禁带};
+\node[font=\scriptsize] at (axis cs:0.45,4.5){第一允带};
+\node[font=\scriptsize] at (axis cs:1.75,22){第二允带};
+\node[font=\scriptsize,align=left] at (axis cs:1.25,37){虚线：自由电子 $E=(ka)^2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 这是 $P'=8$ 时的扩展区图，实线是 KP 模型的能带，虚线是自由电子抛物线。能量在 $ka=\pi$ 处跳了一段，跳过的这段就是禁带；离开边界以后，能带和抛物线的趋势相同。更高的允带依此类推。}
+
+% =====================================================================
+\section{布里渊区与每条带的状态数}\label{sec:bz}\ix{布里渊区}\ix{布里渊区}\ix{布里渊区}
+
+\begin{idea}[布里渊区是怎样切出来的]
+禁带出现在 $k=n\pi/a$ 处，这些 $k$ 值把 $k$ 轴切成一段一段，每一段叫一个\textbf{布里渊区}。
+
+接下来要说明一件乍看奇怪的事：$k$ 和 $k+2\pi/a$ 是同一个状态。上一节的扩展区图里 $E$ 随 $k$ 一路上升，看不出周期，可是同一个布洛赫波 $\psi=u_k(x)\ee^{ikx}$ 也可以写成 $\big[u_k(x)\ee^{-i2\pi x/a}\big]\ee^{i(k+2\pi/a)x}$。这一步只是在 $u_k$ 后面乘了一个 $\ee^{-i2\pi x/a}$，又在平面波上乘回一个 $\ee^{i2\pi x/a}$，两者相乘等于 1，\textbf{波函数本身一点没变}。而 $\ee^{-i2\pi x/a}$ 每隔 $a$ 正好重复一次，乘到 $u_k$ 上以后，方括号里的因子仍以 $a$ 为周期，同样可以当作调幅函数。所以 $k$ 和 $k+2\pi/a$ 描述的是同一个状态，只是 $u$ 的写法不同。
+
+这有点像钟面上的角度，$370^\circ$ 和 $10^\circ$ 指的是同一个位置；不同的是钟面上只有一根指针，而同一个 $k$ 上叠着好几条能带，\textbf{要用带的编号区分开}。
+
+既然如此，每个状态都可以把 $k$ 挪进 $-\pi/a<k\le\pi/a$（\textbf{第一布里渊区}）来标。扩展区图里第二允带那一段平移 $2\pi/a$ 以后，就成了简约区图里的第二条带。按这种标法，每条带的 $E_n(k)$ 都以 $2\pi/a$ 为周期，只看第一布里渊区就够了，把所有能带都平移到这个范围里画出来，就是\textbf{简约布里渊区图}。
+\end{idea}
+
+\begin{formula}[label=fml:bz]{能带的四条性质 \kj{1-2}{67}到\kj{1-2}{69}（$k=2\pi/\lambda$ 约定）}
+\begin{enumerate}
+\item \textbf{禁带位置}：在 $k=\dfrac{n\pi}{a}$（$n=\pm1,\pm2,\dots$）处能量不连续，形成一系列允带和禁带。禁带出现在布里渊区边界。第一布里渊区 $-\dfrac{\pi}{a}<k\le\dfrac{\pi}{a}$，第二布里渊区 $-\dfrac{2\pi}{a}<k\le-\dfrac{\pi}{a}$ 和 $\dfrac{\pi}{a}<k\le\dfrac{2\pi}{a}$，依此类推。
+\item \textbf{周期性}：同一能带内 $E(k)=E\!\left(k+\dfrac{2\pi}{a}m\right)$，$k$ 和 $k+2\pi m/a$ 代表同一个状态。所以只取第一布里渊区的 $k$ 就能描述所有状态，这时 $E$ 是 $k$ 的多值函数，用 $E_n(k)$ 标明第几条带。
+\item \textbf{$k$ 的取值}：有限晶体（$N$ 个原胞，周期性边界条件）里 $k$ 只能取 $k=\dfrac{2\pi m}{Na}$，$m$ 为整数。三维：$k_x=\dfrac{2\pi m_x}{N_1a_1}$，$k_y=\dfrac{2\pi m_y}{N_2a_2}$，$k_z=\dfrac{2\pi m_z}{N_3a_3}$，$N=N_1N_2N_3$ 为原胞数。
+\item \textbf{每条带的状态数}：第一布里渊区长 $2\pi/a$，$k$ 的间隔 $2\pi/Na$，所以\textbf{每条能带有 $N$ 个 $k$ 值、$N$ 个能级，计入自旋可容纳 $2N$ 个电子}。$N$ 极大，能级准连续。注意这里的 $N$ 数的是原胞，\pageref{sec:split}和\pageref{sec:si-band}里的 $N$ 数的是原子。硅一个原胞有 2 个原子（\pageref{fml:diamond}），$N$ 个原胞的价带由 4 条带组成，共 $4\times2N=8N$ 个状态，而原子数是 $2N$，所以价带的状态数正好是原子数的 4 倍，也就是\pageref{sec:si-band}里按原子数说的 $4N$。
+\end{enumerate}
+\end{formula}
+
+\subsection{周期性边界条件与每条带的状态数}
+第 3 条里的\textbf{周期性边界条件}需要解释一下。真实的晶体有端面，端面附近的情况很麻烦，为了避开它，假想把 $N$ 个原胞长的一维晶体首尾接成一个环，走完一圈回到原地时波函数必须接得上，即 $\psi(x+Na)=\psi(x)$。按布洛赫定理，平移 $Na$ 会多出相位 $\ee^{ikNa}$，它必须等于 1，所以 $kNa$ 只能是 $2\pi$ 的整数倍，这就得到 $k=2\pi m/Na$。晶体很大时，首尾相接对内部几乎没有影响，所以这个假想是可以接受的。
+
+有了 $k$ 的间隔，第 4 条就是一道除法：第一布里渊区长 $2\pi/a$，除以间隔 $2\pi/Na$，正好是 $N$。举个数，一条 $1\,\mathrm{mm}$ 长、原子间距 $0.5\,\mathrm{nm}$ 的原子链有 $2\times10^{6}$ 个原胞，一条带里就有这么多个 $k$ 值，挤在一个布里渊区里，\textbf{难怪可以当作连续的}。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=6.6cm,axis lines=left,
+  xmin=-1.05,xmax=1.05,ymin=0,ymax=42,
+  xtick={-1,0,1},xticklabels={$-\pi/a$,$0$,$\pi/a$},xlabel={$k$},ylabel={$E$（单位 $\hbar^2/2m_0a^2$）}]
+\fill[gray!15] (axis cs:-1.05,9.8696) rectangle (axis cs:1.05,26.43);
+\addplot[thick,domain=2.529:3.14159,samples=80] ({rad(acos(8*sin(deg(x))/x+cos(deg(x))))/pi},{x^2});
+\addplot[thick,domain=2.529:3.14159,samples=80] ({-rad(acos(8*sin(deg(x))/x+cos(deg(x))))/pi},{x^2});
+\addplot[thick,domain=5.141:6.28319,samples=80] ({rad(acos(8*sin(deg(x))/x+cos(deg(x))))/pi},{x^2});
+\addplot[thick,domain=5.141:6.28319,samples=80] ({-rad(acos(8*sin(deg(x))/x+cos(deg(x))))/pi},{x^2});
+\node[font=\scriptsize] at (axis cs:0,18){禁带};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 把上一节的扩展区图按 $2\pi/a$ 平移进第一布里渊区，就是简约布里渊区图 \kj{1-2}{61}。第二允带原来在 $\pi<ka<2\pi$，平移 $-2\pi/a$ 后落在 $-\pi<ka<0$，再加上对称的一支，结果是在 $k=0$ 处取最高值，在边界取最低值。半导体的导带、价带图都是这样画的（\pageref{sec:si-ge}）。}
+
+\subsection{布拉格反射：禁带为什么在区边界}
+\begin{idea}[为什么禁带偏偏在布里渊区边界：布拉格反射]
+$k=n\pi/a$ 就是 $2a=n\lambda$（把 $k=2\pi/\lambda$ 代进去，两边整理即得），正好满足晶格的\textbf{布拉格反射条件} \kj{1-2}{66}。布拉格条件的意思是：电子波被相邻两个原子反射回来时，经后一个原子反射的那一路要多走一个来回，也就是多走 $2a$；多走的路程正好是整数个波长时，各个原子反射回来的波步调一致，互相加强，电子波就被整体弹了回去。
+
+这时电子波被一排排原子反射回来，向右和向左的波叠加成驻波。驻波有两种：$\psi(+)\propto\cos(\pi x/a)$ 把电子堆在原子核上，势能低；$\psi(-)\propto\sin(\pi x/a)$ 把电子堆在原子之间，势能高。于是同一个 $k$ 对应两个不同的能量，\textbf{两者之差就是禁带宽度}。离边界远的 $k$ 不满足反射条件，电子就像自由电子一样传播。
+\end{idea}
+
+\begin{warn}[课件里布里渊区的写法]
+课件 \kj{1-2}{67} 写成 $k=n/2a$、周期 $1/a$，用的是 $k=1/\lambda$ 的约定（见\pageref{sec:free-e}的易错框）。换到 $k=2\pi/\lambda$ 时都要乘 $2\pi$，$n/2a$ 变成 $n\pi/a$，$1/a$ 变成 $2\pi/a$。可是课件 \kj{1-2}{61} 的图又以 $2\pi$ 为周期平移 $ka$，那用的是 $k=2\pi/\lambda$ 约定。所以看到 $k$，\textbf{先确认它用的是哪种约定}。
+\end{warn}
+
+% =====================================================================
+\section{能带论的三个近似}\label{sec:band-assume}\ix{能带论的近似}\ix{能带论的近似}
+
+能带论建立在三个近似之上 \kj{1-2}{70}，哪个近似失效，就会出现一类能带论解释不了的材料：
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}P{2.6cm}P{6.4cm}P{5.4cm}@{}}
+\toprule
+近似 & 内容 & 不成立时 \\ \midrule
+绝热近似 & 原子核比电子重得多、动得慢，算电子时把核看成固定不动 & 电子与晶格振动强耦合的体系 \\
+单电子近似 & 每个电子在其余电子的平均势场里独立运动；一个电子占了某个能级，别的电子加进来不受影响 & 电子关联很强：Mott 绝缘体（能带论预言是金属，实际绝缘）；高温超导等 \\
+周期势近似 & 晶体结构完全一致，势场严格周期 & 结构无序：Anderson 绝缘体（无序使电子局域化） \\
+\bottomrule
+\end{tabular}
+\end{center}
+对这门课里的硅、锗、砷化镓来说，三个近似都成立得很好，所以能带论在它们身上非常成功。
+
+% =====================================================================
+\section{直接带隙与间接带隙}\label{sec:direct}\ix{直接带隙}\ix{间接带隙}\ix{声子}
+
+\begin{idea}[导带底和价带顶是否对齐]
+区分两者，只要看导带最低点和价带最高点是不是在同一个 $k$ 上。在同一个 $k$（通常都在 $k=0$）的是\textbf{直接带隙}，如 GaAs；不在同一个 $k$ 的是\textbf{间接带隙}，如 Si、Ge。直接带隙材料发光效率高，适合做 LED 和激光器，硅的发光则很差。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A,width=6.4cm,height=6cm,axis lines=middle,xtick=\empty,ytick=\empty,xmin=-1.15,xmax=1.15,ymin=-2.4,ymax=3.4,
+  xlabel={$k$},ylabel={$E$},title={\small 直接带隙（GaAs）},xlabel style={anchor=west}]
+\addplot[thick,domain=-1:1,samples=50]{1+1.8*x^2};
+\addplot[thick,domain=-1:1,samples=50]{-0.2-1.4*x^2};
+\draw[-{Stealth},thick] (axis cs:0,-0.15)--(axis cs:0,0.95);
+\node[font=\scriptsize,anchor=west] at (axis cs:0.05,0.45){光子};
+\end{axis}
+\begin{axis}[at={(A.east)},anchor=west,xshift=1.2cm,width=6.4cm,height=6cm,axis lines=middle,xtick=\empty,ytick=\empty,xmin=-1.15,xmax=1.15,ymin=-2.4,ymax=3.4,
+  xlabel={$k$},ylabel={$E$},title={\small 间接带隙（Si）},xlabel style={anchor=west}]
+\addplot[thick,domain=-1:1,samples=80]{1.1+2.2*(abs(x)-0.75)^2};
+\addplot[thick,domain=-1:1,samples=50]{-0.2-1.4*x^2};
+\draw[-{Stealth},thick] (axis cs:0,-0.15)--(axis cs:0,1.0);
+\draw[-{Stealth},thick,dashed] (axis cs:0,1.0)--(axis cs:0.72,1.12);
+\node[font=\scriptsize,anchor=east] at (axis cs:-0.02,0.45){光子};
+\node[font=\scriptsize,anchor=south] at (axis cs:0.4,1.2){声子};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\noindent 道理在于跃迁要同时满足\textbf{能量守恒和动量守恒} \kj{1-2}{76}。光子的能量约为 $\Eg\sim1\,\mathrm{eV}$，它的动量 $h/\lambda$（$\lambda\sim1\,\mu\mathrm m$）却比布里渊区的尺度 $h/a$（$a\sim0.5\,\mathrm{nm}$）小三个数量级（两者之比就是 $a/\lambda$，约 $0.5\,\mathrm{nm}/1\,\mu\mathrm m=5\times10^{-4}$），所以可以认为光子只给能量、几乎不给动量，光吸收和光发射在 $E$-$k$ 图上都是\textbf{竖直跃迁}。
+
+对直接带隙材料，导带底的正上方就是价带顶，竖直跃迁一步就能完成，概率大。间接带隙就不同了，导带底和价带顶差了一大截 $\Delta k$，必须再有\textbf{声子}（晶格振动的能量子，能量小、动量大）参与，把动量补上。三个粒子同时参与，概率要小得多，所以硅的发光效率低，硅里的电子和空穴主要通过别的途径复合（第 6 章，\pageref{sec:rec-mech}）。
+
+硅、锗、砷化镓真实能带图的细节放在第 3 章（\pageref{sec:si-ge}、\pageref{sec:iii-v}）。
+
+% =====================================================================
+\section{能带可以调：应力、尺寸、超晶格}\label{sec:band-tune}\ix{能带调控}\ix{能带调控}\ix{能带调控}
+
+课件 \kj{1-2}{78}到\kj{1-2}{80} 给了三种改变能带的办法，每一种都对应前面讲过的一条原理。
+
+第一种是加应力。能带由原子间距决定（\pageref{sec:split}的图），拉伸晶格改变了原子间距，各个能谷移动的多少又不一样，能带的形状就跟着变了。锗本来是间接带隙（$L$ 谷比 $\Gamma$ 谷低约 $0.14\,\mathrm{eV}$；能谷指导带能量的一个极小值所在处，$\Gamma$ 是布里渊区中心 $k=0$，$L$ 是布里渊区边界上的一个点，第 3 章\pageref{sec:si-ge}会细讲），施加张应变并重掺 n 型以后，可以变成准直接带隙，用来做硅基光源。
+
+第二种是改变尺寸。材料小到纳米量级（量子点、纳米晶体、多孔硅）时，电子被关在小盒子里，准连续的能带重新变成分立能级，\textbf{有效带隙变大}。背后的原理就是势阱能级 $E_n\propto1/a^2$（\pageref{ex:well1nm}）。
+
+第三种是做超晶格，利用的是周期决定布里渊区这一点（\pageref{sec:bz}）。把两种材料按 ABAB、AABB、AABAAB 等周期交替生长，就人为造出了一个比晶格常数大得多的新周期，\textbf{布里渊区随之变小，能带被折叠}，重新分裂成子带（微带）。
+
+具体地说，布里渊区的宽度是 $2\pi$ 除以周期，周期变成原来的几倍，布里渊区就缩成原来的几分之一；原来一条带上超出新区边界的部分，要按上面讲的平移规则搬回新区里，就像把一根长纸条按段折起来，原来的一条带于是变成几条，各段在新的区边界处又会断开，出现新的小禁带。
+
+% =====================================================================
+\section*{本章小结}\addcontentsline{toc}{section}{本章小结}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}P{3.8cm}P{9.4cm}r@{}}
+\toprule
+要会的事 & 要点 & 页码\\ \midrule
+能带怎么来 & 原子能级分裂成 $N$ 个能级，准连续；外层宽、内层窄 & \pageref{sec:split}\\
+硅的 $4N+4N$ & 3s3p 共 $8N$ 状态，杂化成两组各 $4N$；价带满、导带空 & \pageref{sec:si-band}\\
+导体、半导体、绝缘体 & 有无半满带；禁带宽窄；半导体有两种载流子 & \pageref{fml:band-defs}\\
+五步法 & 分离时间部分、写定态方程和分区势能、求通解、代边界条件和周期条件、由非零解条件得 $E$-$k$ 关系 & \pageref{rcp:qm-steps}\\
+自由电子、势阱 & $E=\hbar^2k^2/2m_0$；$E_n=n^2h^2/8m_0a^2$ & \pageref{fml:free-e}, \pageref{fml:well}\\
+布洛赫定理 & $\psi_k=u_k(x)\ee^{ikx}$，$u_k$ 与晶格同周期 & \pageref{fml:bloch}\\
+KP 模型 & $P'\frac{\sin\alpha a}{\alpha a}+\cos\alpha a=\cos ka$；$|f|\le1$ 为允带 & \pageref{fml:kp}, \pageref{rcp:kp-gap}\\
+布里渊区 & 禁带在 $k=n\pi/a$；每带 $N$ 个 $k$、$2N$ 个电子 & \pageref{fml:bz}\\
+直接、间接带隙 & 导带底与价带顶是否同一 $k$；间接跃迁要声子 & \pageref{sec:direct}\\
+\bottomrule
+\end{tabular}
+\end{center}

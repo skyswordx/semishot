@@ -1,0 +1,388 @@
+% =====================================================================
+% 第 4 章：半导体中的杂质和缺陷能级（课件 2-1）
+% =====================================================================
+\providecommand{\bandframe}[1][3.2]{%
+  \draw[thick] (0,1.6)--(#1,1.6) node[right,font=\scriptsize]{$\Ec$};
+  \draw[thick] (0,0)--(#1,0) node[right,font=\scriptsize]{$\Ev$};
+  \fill[gray!12] (0,1.6) rectangle (#1,2.0);
+  \fill[gray!25] (0,-0.4) rectangle (#1,0);}
+
+\chapter{杂质和缺陷能级：在禁带里放一个台阶}\label{ch:impurity}
+\whereami{4}
+
+\begin{idea}[这一章在整门课里的位置]
+纯净的硅在室温下每立方厘米只有约 $10^{10}$ 个能导电的电子，而硅原子有 $5\times10^{22}$ 个，所以导电性几乎为零。可是只要往里面掺进百万分之一的磷，电子浓度就一下子变成 $10^{16}$ 量级，电导率提高约一百万倍，\textbf{半导体器件正是靠掺杂才做得出来}。
+
+围绕这件事，这一章回答三个问题。第一，掺进去的原子坐在晶格的什么位置（\pageref{sec:sub-int}）。第二，为什么 V 族原子给出电子、III 族原子给出空穴，它们在能带图上又该画在哪里（\pageref{sec:donor}、\pageref{sec:acceptor}）。第三，把电子从杂质上拿走要花多少能量（\pageref{sec:hydrogenic}），以及两种杂质同时存在时谁抵消谁（\pageref{sec:compensation}）。
+
+本章只讲杂质能级在哪、有几种。至于杂质上的电子在某个温度下有多少跑进导带，要等到第 5 章用统计的方法来算（\pageref{sec:imp-occ}起）。
+\end{idea}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+课件小节 & 本书 & 课件页 \\ \midrule
+2.1.1 替位式和间隙式 & \pageref{sec:sub-int} & \kj{2-1}{2}, \kj{2-1}{3}\\
+2.1.2 施主 & \pageref{sec:donor} & \kj{2-1}{4}～\kj{2-1}{6}\\
+2.1.3 受主 & \pageref{sec:acceptor} & \kj{2-1}{7}～\kj{2-1}{10}\\
+2.1.4 浅能级电离能（类氢模型） & \pageref{sec:hydrogenic} & \kj{2-1}{12}～\kj{2-1}{17}\\
+2.1.5 补偿 & \pageref{sec:compensation} & \kj{2-1}{18}～\kj{2-1}{21}\\
+2.1.6 深能级 & \pageref{sec:deep} & \kj{2-1}{22}, \kj{2-1}{23}\\
+2.2 GaAs 中的杂质 & \pageref{sec:gaas-imp} & \kj{2-1}{24}～\kj{2-1}{26}\\
+2.3 点缺陷、位错 & \pageref{sec:defects} & \kj{2-1}{27}～\kj{2-1}{32}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{杂质坐在哪里：替位式和间隙式}\label{sec:sub-int}\ix{杂质的位置与类型}\ix{杂质的位置与类型}
+
+\begin{idea}[金刚石结构里留着大量空隙]
+金刚石结构里的空隙很多。晶胞是晶体里不断重复的那个小立方体（第 1 章），把原子当成相切的硬球来算，一个晶胞里的 8 个原子只占晶胞体积的 34\%，剩下 66\% 都是空隙 \kj{2-1}{3}。所以杂质原子进来以后有两种待法，要么\textbf{顶替}一个硅原子（替位式），要么\textbf{挤进}空隙（间隙式）。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,font=\scriptsize]
+\foreach \x in {0,...,5} \foreach \y in {0,...,3} {
+  \fill[gray!55] (\x,\y) circle (0.2);
+  \ifnum\x<5 \draw[gray!60] (\x+0.2,\y)--(\x+0.8,\y); \fi
+  \ifnum\y<3 \draw[gray!60] (\x,\y+0.2)--(\x,\y+0.8); \fi}
+\fill[white] (1,2) circle (0.24); \draw[very thick] (1,2) circle (0.24) node[above=5pt,fill=white,inner sep=1pt]{B：替位式};
+\fill[black] (3.5,0.5) circle (0.12) node[below=6pt,fill=white,inner sep=1pt]{A：间隙式};
+\end{tikzpicture}
+\end{center}
+
+半径比较小、能塞进空隙的杂质原子会成为\textbf{间隙式杂质}，锂离子 $\mathrm{Li^+}$（半径 0.068 nm）在硅、锗、砷化镓中就是这样。替位式杂质则要求杂质原子的大小、价电子结构和被取代的原子相近，III 族、V 族元素在硅中就属于这一类，本课重点讲的施主、受主都是替位式。
+
+掺了多少杂质用\textbf{杂质浓度}来描述，也就是单位体积里的杂质原子数，单位是 $\mathrm{cm^{-3}}$，其中施主浓度记作 $\ND$，受主浓度记作 $\NA$。
+
+\begin{idea}[数量级感觉]
+硅的原子密度是 $5\times10^{22}\,\mathrm{cm^{-3}}$（\pageref{sec:density}），而常见的掺杂浓度在 $10^{14}\sim10^{18}\,\mathrm{cm^{-3}}$ 之间，相当于每五亿个到每五万个硅原子里才换掉一个。杂质这样稀，彼此相距很远，所以下面可以把它们\textbf{一个一个地单独讨论}。
+\end{idea}
+
+% =====================================================================
+\section{施主：多出一个电子的 V 族原子}\label{sec:donor}\ix{施主}\ix{施主}\ix{n 型、p 型}
+
+\begin{idea}[磷为什么能给出电子]
+磷（P）有 5 个价电子，顶替硅以后，其中 4 个拿去和邻居成键，还\textbf{多出 1 个}。这个电子只被 $\mathrm{P^+}$ 很弱地拉着，给它一点点能量（约 0.044 eV）就会跑进导带成为导电电子，原地留下一个不能动的正电中心。
+
+这点能量有多小，可以和室温下原子热运动的典型能量 $\kT\approx0.026\ \mathrm{eV}$ 比一比：它还不到两个 $\kT$，而把价带里的电子激发到导带要 1.12 eV，是它的二十多倍。能这样给出电子的杂质叫\textbf{施主}（donor），掺了施主的半导体叫 n 型。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+% 晶格图像
+\begin{scope}[scale=0.85]
+\foreach \x/\y in {0/1,2/1,1/2,1/0} \node[circle,draw,minimum size=0.55cm,inner sep=0] at (\x,\y) {Si};
+\node[circle,draw,very thick,minimum size=0.6cm,inner sep=0] (P) at (1,1) {P};
+\foreach \a in {0,90,180,270} {\draw[double] (P.\a) -- ++(\a:0.2);}
+\draw[dashed] (1,1) circle (1.35);
+\fill (1.95,1.95) circle (1.5pt) node[above right]{多出的电子};
+\node at (1,-0.9) {晶格图像：$\mathrm{P^+}$ + 一个弱束缚电子};
+\end{scope}
+% 能带图像
+\begin{scope}[xshift=4.3cm,yshift=-0.2cm]
+\bandframe
+\foreach \x in {0.4,1.0,1.6,2.2,2.8} \draw[very thick] (\x-0.18,1.35)--(\x+0.18,1.35);
+\node[left,font=\scriptsize] at (0,1.35) {$\ED$};
+\fill (1.0,1.45) circle (1.6pt);
+\draw[->] (1.6,1.42)--(1.6,1.72); \fill (1.6,1.8) circle (1.6pt); \node at (1.6,1.22) {$+$};
+\draw[<->] (3.35,1.35)--(3.35,1.6) node[midway,right]{$\Delta\ED$};
+\draw[<->] (-0.5,0)--(-0.5,1.6) node[midway,left]{$\Eg$};
+\node[align=center] at (1.6,-0.85) {能带图像：施主能级 $\ED$ 是\\导带底下面的一排短线};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{能带图上怎么画}
+施主上的这个电子比价带里成键的电子自由得多，所以能量比 $\Ev$ 高得多；但它毕竟还受 $\mathrm{P^+}$ 的库仑吸引，能量又比导带里自由运动的电子略低。于是它的能级 $\ED$ \textbf{落在禁带里、紧挨导带底} \kj{2-1}{4}。把电子从施主送到导带底所需的最少能量叫\textbf{施主电离能}，$\Delta\ED = \Ec - \ED$，硅中的 P 约为 0.044 eV，远小于 $\Eg=1.12$ eV。
+
+杂质能级要画成一段段短线，而不是一条连续的线。回忆第 2 章，能带之所以是一条连续的带，是因为原子挨得很近，电子可以从一个原子传到下一个原子，为整块晶体所共有，这叫共有化运动。
+
+杂质却很稀，彼此相距远，电子不能在杂质之间这样传来传去，也就形不成能带 \kj{2-1}{6}，\textbf{每个杂质只有自己那一个孤立的能级}，所以画成短线，短线之间的空白表示那里没有这个能级。
+
+施主有两种状态。$T=0$ K 时电子都待在施主上，这是\textbf{束缚态}，施主是中性的；$T>0$ 时有一部分电子被热激发进导带，成为\textbf{离化态}，施主带正电。让施主电离的原因可以是热激发，也可以是远红外光照（光子能量小、波长长）。按光子能量和波长的换算，0.044 eV 对应约 28 微米的波长，远在可见光之外。
+
+\begin{formula}[label=fml:donor]{施主的电荷状态}
+\begin{tabular}{@{}lll@{}}
+未电离（电子在施主上） & 中性 & 浓度记 $n_D$\\
+已电离（电子进了导带） & 带正电 $+q$ & 浓度记 $n_D^+$，$n_D+n_D^+=\ND$\\
+\end{tabular}
+\par 每电离一个施主，导带就多一个电子，\textbf{价带却不会多出空穴}，这是杂质电离和本征激发的根本区别。本征激发是价带里的电子直接跳进导带，它走了就在价带留下一个空位，所以电子和空穴总是成对出现；施主电离时电子来自施主自己，留下的正电荷固定在磷原子上，不是能跑的空穴。
+\end{formula}
+
+% =====================================================================
+\section{受主：缺一个电子的 III 族原子}\label{sec:acceptor}\ix{受主}\ix{受主}\ix{n 型、p 型}
+
+\begin{idea}[硼为什么能给出空穴]
+硼（B）只有 3 个价电子，和 4 个硅邻居成键时还\textbf{缺 1 个}，留下一个空位。附近价键上的电子只要很少的能量（约 0.045 eV）就能跳过来把它填上，于是 B 变成不能动的负电中心，价带里则多出一个能到处跑的空穴。能接受电子、给出空穴的杂质叫\textbf{受主}（acceptor），掺了受主的半导体叫 p 型。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\begin{scope}
+\bandframe
+\foreach \x in {0.4,1.0,1.6,2.2,2.8} \draw[very thick] (\x-0.18,0.25)--(\x+0.18,0.25);
+\node[left] at (0,0.25) {$\EA$};
+\draw[->] (1.6,-0.15)--(1.6,0.18); \node at (1.6,0.42) {$-$};
+\draw[fill=white] (1.6,-0.22) circle (1.8pt);
+\draw[<->] (3.35,0)--(3.35,0.25) node[midway,right]{$\Delta\EA$};
+\node[align=center] at (1.6,-0.95) {电子从价带跳上 $\EA$（箭头），\\价带留下空穴（空心圆）};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\draw[->] (0,-0.4)--(0,2.0) node[above]{电子能量};
+\draw[->] (1.2,2.0)--(1.2,-0.4) node[below]{空穴能量};
+\node[align=left,anchor=west] at (1.5,0.8) {空穴在能带图里\\越往\textbf{下}能量越\textbf{高}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{受主能级与受主电离}
+受主能级 $\EA$ 位于\textbf{禁带里、紧挨价带顶}。它比价带顶只高一点，所以价带电子只要爬一小步就能上去，这一小步就是\textbf{受主电离能} $\Delta\EA=\EA-\Ev$，硅中的 B 约为 0.045 eV。
+
+受主电离、价带电子跳上受主能级、受主把空穴放进价带，这三种说法\textbf{讲的是同一件事}，只是分别从受主、从电子、从空穴的角度去描述。受主未电离时是中性的（浓度 $p_A$），电离后带负电（浓度 $p_A^-$），两者之和 $p_A+p_A^-=\NA$。
+
+\subsection{空穴为什么越往下能量越高}
+至于\textbf{为什么空穴越往下能量越高} \kj{2-1}{8}，可以这样理解：价带越深处的电子能量越低，要把它拿走，也就是在深处造出一个空穴，外界要做的功就越多，而这份功是记在空穴头上的。所以空穴从受主能级落到价带，在图上是往下走，按空穴自己的能量算却是往上爬了 $\Delta\EA$。
+
+一个身边的类比是水里的气泡。把装满电子的价带想象成一池水，空穴就是水里的一个气泡：气泡自己总往上浮，要把它往深处压就得花力气，所以压得越深，气泡的能量越高，这和空穴在能带图里越往下能量越高是一个方向。
+
+\textbf{这个类比只用来记方向}：气泡上浮靠的是浮力，空穴的行为则来自它周围那一大群价带电子的集体运动，两者的物理原因并不相同。
+
+\subsection{按载流子给半导体分类}
+\begin{formula}[label=fml:dopetype]{按提供的载流子给半导体分类 \kj{2-1}{9}}
+\begin{tabular}{@{}llll@{}}
+\toprule
+类型 & 杂质 & 电离后杂质 & 多出的载流子\\ \midrule
+n 型 & 施主（Si 中的 P、As、Sb） & 正电中心 & 导带电子\\
+p 型 & 受主（Si 中的 B、Al、Ga、In） & 负电中心 & 价带空穴\\
+本征 & 无（或杂质可以忽略） & 无 & 电子、空穴成对\\
+\bottomrule
+\end{tabular}
+\end{formula}
+
+\begin{warn}[电离掉的杂质离子不导电]
+电离以后留下的 $\mathrm{P^+}$、$\mathrm{B^-}$ 固定在晶格上，\textbf{不是载流子}，真正导电的只有导带电子和价带空穴。所以后面写电中性条件时，杂质离子要算进电荷，却不算进载流子（\pageref{sec:neutral}）。
+\end{warn}
+
+% =====================================================================
+\section{浅能级电离能：把杂质当成泡在硅里的氢原子}\label{sec:hydrogenic}\ix{类氢模型}\ix{类氢模型}
+
+\begin{idea}[施主就像一个泡在硅里的氢原子]
+施主由一个正电荷 $+q$ 和一个绕着它转的电子组成，结构和氢原子一模一样，只差两点。一是电子在硅里跑，质量要换成\textbf{有效质量}（\pageref{sec:mass-def}），这里用的是电导有效质量，记作 $m_{\mathrm c}$；二是正负电荷之间隔着硅，库仑力要被硅的\textbf{相对介电常数} $\varepsilon_r$ 削弱。把氢原子的公式做这两个替换，就得到电离能和轨道半径。
+\end{idea}
+
+\subsection{从氢原子到施主：两处替换}
+先回忆氢原子本身。把氢原子里的电子拿走需要 13.6 eV，这就是氢原子的电离能；电子离核的典型距离是玻尔半径，约 0.53 埃（1 埃 $=10^{-10}$ m）。
+
+施主上的电子之所以好拿得多，是上面那两处替换共同造成的。第一处，硅的原子会被电场极化，在正负电荷之间形成一层反向的电荷，把 $\mathrm{P^+}$ 的吸引削弱成原来的 $1/\varepsilon_r$，硅的 $\varepsilon_r$ 约为 12。第二处，电子在晶体里的有效质量比自由电子小，而按量子力学，质量越小的粒子波函数铺得越开，轨道越大，束缚能也越小，所以电离能正比于 $m_{\mathrm c}$。
+
+再看 $\varepsilon_r$：吸引变弱，电子的轨道就变大；轨道变大，电子离核更远，被抓得就更松，\textbf{同一个 $\varepsilon_r$ 起了两次作用}，所以它在电离能里以平方出现。下面的公式把这个推理写成了式子。
+
+\begin{formula}[label=fml:hydrogenic]{类氢模型 \kj{2-1}{12}, \kj{2-1}{13}}
+氢原子：$E_0=\dfrac{m_0q^4}{8\varepsilon_0^2h^2}=13.6\ \mathrm{eV}$，玻尔半径 $a_B=\dfrac{h^2\varepsilon_0}{\pi q^2m_0}=0.53\ \text{\AA}$。\\
+做替换 $m_0\to m_{\mathrm c}$，$\varepsilon_0\to\varepsilon_r\varepsilon_0$，得到
+\[
+\Delta\ED=\frac{m_{\mathrm c}q^4}{8\varepsilon_r^2\varepsilon_0^2h^2}=\frac{m_{\mathrm c}}{m_0}\,\frac{13.6\ \mathrm{eV}}{\varepsilon_r^2},
+\qquad
+a^*=\frac{h^2\varepsilon_r\varepsilon_0}{\pi q^2m_{\mathrm c}}=0.53\ \text{\AA}\times\frac{m_0}{m_{\mathrm c}}\varepsilon_r .
+\]
+受主只要把 $m_{\mathrm c}$ 换成空穴的有效质量，就得到 $\Delta\EA$。
+\end{formula}
+
+读这两个式子时只要看等号最右边的形式。电离能等于氢原子的 13.6 eV 先乘有效质量之比 $m_{\mathrm c}/m_0$，再除以 $\varepsilon_r^2$；半径等于氢原子的 0.53 埃先乘 $\varepsilon_r$，再除以有效质量之比。硅的 $\varepsilon_r^2$ 约为 144，单这一项就把 13.6 eV 压到 0.09 eV 左右，再乘上小于 1 的有效质量比，就落到了几十 meV，下面的例题把数算出来。
+
+\subsection{代入硅的数值}
+\begin{exam}{硅中施主的电离能和轨道半径 \kj{2-1}{13}, \kj{2-1}{14}}\label{ex:hydrogenic-si}
+取电导有效质量 $m_{\mathrm c}=0.26m_0$，$\varepsilon_r=12$（这是课件的取值，手册附表取 11.7）。\\
+\textbf{半径}：$a^*=0.53\times\dfrac{1}{0.26}\times12=24.5\ \text{\AA}$，约为 4.5 个晶格常数（$a=5.43$ \AA），也就是说轨道里圈着上千个硅原子（球的体积约 $6\times10^{4}\,\text{\AA}^3$，硅每立方埃约 0.05 个原子）。\\
+\textbf{电离能}：$\Delta\ED=0.26\times13.6/12^2=0.025\ \mathrm{eV}$（若取 $\varepsilon_r=11.7$，得 0.026 eV）。\\
+锗的算法相同，$m_{\mathrm c}=0.12m_0$，$\varepsilon_r=16$，于是 $\Delta\ED=0.12\times13.6/16^2=0.0064\ \mathrm{eV}$，$a^*=70.7$ \AA。\\
+这些估算值和实测值（下表）在同一个数量级，都只有一两个 $\kT$（室温 $\kT=0.026\ \mathrm{eV}$），热激发很容易够到。
+
+光凭这一点还推不出几乎全部电离，因为按 $\ee^{-\Delta E/\kT}$ 估计，被激发的几率也就一两成。\textbf{真正让电子回不来的是座位数}：导带里可去的状态约 $10^{19}\,\mathrm{cm^{-3}}$，比施主（$10^{15}\sim10^{17}\,\mathrm{cm^{-3}}$）多得多，电子上去以后很少再落回施主，所以\textbf{室温下浅杂质几乎全部电离}。定量的判据见\pageref{fml:strong}。
+\end{exam}
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{\qquad}lcccc@{}}
+\toprule
+V 族施主 & P & As & Sb & III 族受主 & B & Al & Ga & In\\ \midrule
+Si & 0.044 & 0.049 & 0.039 & Si & 0.045 & 0.057 & 0.065 & 0.16\\
+Ge & 0.0126 & 0.0127 & 0.0096 & Ge & 0.01 & 0.01 & 0.011 & 0.011\\
+\bottomrule
+\end{tabular}\par\smallskip
+硅、锗中浅杂质的电离能（eV）\kj{2-1}{15}
+\end{center}
+
+\subsection{课件的三个追问}
+\begin{recipe}[label=rcp:hydrogenic]{课件的三个追问怎么答 \kj{2-1}{16}, \kj{2-1}{17}}
+① \textbf{有效质量变大或 $\varepsilon_r$ 变大，电离能怎样变？} $\Delta\ED\propto m_{\mathrm c}/\varepsilon_r^2$：有效质量大，电离能大；$\varepsilon_r$ 大，屏蔽强，电离能小（按平方变小）。半径反过来：$a^*\propto\varepsilon_r/m_{\mathrm c}$。\\
+② \textbf{公式里没有杂质原子的参数，说明什么？} 多出来的电子轨道半径有几十埃，大部分时间远离杂质原子核，主要感受到的是半导体的周期势（由 $m_{\mathrm c}$、$\varepsilon_r$ 概括），所以电离能和杂质是 P 还是 As 关系不大。这就是表里同一种晶体中不同杂质电离能很接近的原因。\\
+③ \textbf{什么时候不成立？} 重掺杂时不成立：杂质之间的距离和 $a^*$ 可比，杂质改变了周期势，轨道彼此交叠，杂质能级展宽成杂质带。另外，深能级杂质（\pageref{sec:deep}）的电子轨道紧贴原子核，类氢模型同样不适用。
+\end{recipe}
+
+\begin{warn}[两种有效质量别混用]
+课件算电离能时用的是电导有效质量 $m_{\mathrm c}=0.26m_0$，算有效状态密度 $\Nc$ 时用的却是状态密度有效质量 $\mdn=1.08m_0$（\pageref{sec:n0p0}）。本书从这里到第 8 章都用两个不同的记号把它们分开：$m_{\mathrm c}$ 只出现在类氢模型和迁移率里，$\mdn$、$\mdp$ 只出现在态密度、$\Nc$、$\Nv$ 和 $\Ei$ 里。\textbf{题目给了哪个就用哪个}；没给时，电离能题用 0.26，浓度题用 1.08。
+\end{warn}
+
+% =====================================================================
+\section{杂质的补偿：施主和受主互相抵消}\label{sec:compensation}\ix{补偿}\ix{补偿}
+
+\begin{idea}[两种杂质同时存在时先互相抵消]
+同时掺了施主和受主时，施主多出来的电子并不跑进导带，而是\textbf{先去填受主缺的那个键}，因为受主能级 $\EA$ 比导带低得多，掉到那里能量最低 \kj{2-1}{18}。所以两者先一对一地抵消，剩下多出来的那一方才提供载流子。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\bandframe[4]
+\foreach \x in {0.5,1.2,1.9,2.6,3.3} \draw[very thick] (\x-0.18,1.35)--(\x+0.18,1.35);
+\foreach \x in {0.85,2.25} \draw[very thick] (\x-0.18,0.25)--(\x+0.18,0.25);
+\node[left] at (0,1.35) {$\ED$}; \node[left] at (0,0.25) {$\EA$};
+\draw[->,thick] (1.2,1.3) to[bend right=20] (0.85,0.32);
+\draw[->,thick] (2.6,1.3) to[bend left=20] (2.25,0.32);
+\draw[->] (3.3,1.42)--(3.3,1.72); \fill (3.3,1.8) circle (1.6pt);
+\draw[->] (1.9,1.42)--(1.9,1.72); \fill (1.9,1.8) circle (1.6pt);
+\draw[->] (0.5,1.42)--(0.5,1.72); \fill (0.5,1.8) circle (1.6pt);
+\node[align=left,anchor=west] at (4.6,0.8) {$\ND=5$，$\NA=2$：\\两个施主电子先落到受主上，\\其余 3 个才进导带，\\$n_0\approx\ND-\NA=3$};
+\end{tikzpicture}
+\end{center}
+
+下面的公式框里要用到一个第 5 章才正式讲的量 $\nit$，叫\textbf{本征载流子浓度}。它是完全不掺杂的半导体里，靠热激发从价带跳到导带的电子浓度，室温的硅约为 $1.5\times10^{10}\,\mathrm{cm^{-3}}$（\pageref{sec:intrinsic}）。表里的条件 $\ND-\NA\gg\nit$ 说的是：补偿以后剩下的杂质电子，要比纯硅自己热激发出来的电子多得多，这时载流子才主要由杂质决定。
+
+\begin{formula}[label=fml:compensation]{补偿后的有效掺杂（杂质全部电离时）\kj{2-1}{19}, \kj{2-1}{20}}
+\begin{tabular}{@{}lll@{}}
+$\ND>\NA$，且 $\ND-\NA\gg\nit$ & n 型 & $n_0\approx\ND-\NA$（有效施主浓度）\\
+$\NA>\ND$，且 $\NA-\ND\gg\nit$ & p 型 & $p_0\approx\NA-\ND$（有效受主浓度）\\
+$\NA\approx\ND$ & 高度补偿 & 杂质几乎不提供载流子，看起来像高纯材料
+\end{tabular}
+\end{formula}
+
+\begin{warn}[高度补偿不等于高纯]
+$\ND\approx\NA$ 的材料载流子很少、电阻率很高，看上去像本征，里面却有很多杂质，这些杂质离子照样会散射载流子，使迁移率变低，也可能形成复合中心。所以课件特意提醒，这种材料\textbf{并非高纯半导体} \kj{2-1}{19}。
+
+还要注意，这里的 $n_0\approx\ND-\NA$ 只在\textbf{杂质全部电离、本征激发可以忽略}时成立，低温或高温下要用第 5 章的完整式（\pageref{sec:compensated}）。
+\end{warn}
+
+\begin{exam}{补偿后的类型判断}\label{ex:compensation}
+硅中同时掺 $\ND=3\times10^{16}$、$\NA=1\times10^{16}\,\mathrm{cm^{-3}}$，室温。\\
+因为 $\ND>\NA$，材料是 n 型，有效施主浓度为 $\ND-\NA=2\times10^{16}\,\mathrm{cm^{-3}}$。室温下杂质全部电离，而且 $\nit=1.5\times10^{10}\ll2\times10^{16}$，所以 $n_0\approx2\times10^{16}$，$p_0=\nit^2/n_0\approx1.1\times10^{4}\,\mathrm{cm^{-3}}$。这里求空穴用的 $p_0=\nit^2/n_0$ 来自第 5 章的浓度积（\pageref{sec:np}），意思是电子多了，空穴就按比例变少，两者的乘积保持不变。\\
+下面求费米能级的两步，第一次读可以先跳过，学完第 5 章再回来看。费米能级要用到第 5 章的强电离公式（\pageref{fml:strong}），取 $\Nc=2.8\times10^{19}\,\mathrm{cm^{-3}}$，得 $\Ec-\EF=0.0259\ln\dfrac{2.8\times10^{19}}{2\times10^{16}}=0.188\,\mathrm{eV}$，$\EF-\Ei=0.0259\ln\dfrac{2\times10^{16}}{1.5\times10^{10}}=0.365\,\mathrm{eV}$。
+如果再往里加 $2\times10^{16}$ 的受主，$\NA=3\times10^{16}=\ND$，材料就成了高度补偿，$n_0\approx p_0\approx\nit$。
+\end{exam}
+
+\begin{idea}[补偿是做器件的基本手段]
+做 pn 结和晶体管时，常常在已经是 n 型的区域里再扩散更浓的受主，把它\textbf{翻成} p 型。导电类型之所以能这样一层层地改，靠的就是补偿。
+\end{idea}
+
+% =====================================================================
+\section{深能级杂质：离带边远、能多次电离}\label{sec:deep}\ix{深能级}\ix{复合中心}
+
+\begin{idea}[深能级不管导电，管复合]
+非 III、V 族的杂质（例如金、铜、铁）在硅、锗中给出的能级，\textbf{电离能}很大，可以和 $\Eg$ 相比，所以叫深能级。它们几乎不提供载流子，却是电子和空穴相遇复合的中转站，会大大缩短非平衡载流子的寿命（\pageref{sec:srh}）。
+\end{idea}
+
+这里先把几个词说清楚，第 6 章还会细讲。\textbf{复合}是指导带里的一个电子落回价带，填掉一个空穴，于是一对载流子一起消失。光照或者通电流会额外造出一些电子和空穴，它们叫\textbf{非平衡载流子}，从产生到被复合掉平均能活多久，就是寿命。
+
+电子要一步从导带跳回价带，得一次放出整个禁带宽度的能量，这件事并不容易发生；禁带中间如果有一个深能级，电子就可以先落到深能级上，再从那里落进价带，\textbf{分两步走就容易得多}。这有点像下一段很高的台阶时，中间有个平台就好走得多。
+
+这个类比的局限在于，深能级上的电子要等到一个空穴来到才能走第二步，复合快慢还取决于电子和空穴各有多少，后面\pageref{sec:srh}会算这件事。
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,yscale=2.2]
+\draw[thick] (0,0.67)--(4,0.67) node[right]{$\Ec$};
+\draw[thick] (0,0)--(4,0) node[right]{$\Ev$};
+\foreach \y/\t/\s in {0.63/$E_{A3}$/$\Ec-0.04$,0.47/$E_{A2}$/$\Ec-0.20$,0.15/$E_{A1}$/$\Ev+0.15$,0.04/$\ED$/$\Ev+0.04$}
+ {\draw[very thick,dash pattern=on 4pt off 2pt] (0.6,\y)--(2.6,\y); \node[left] at (0.6,\y){\t}; \node[right] at (2.7,\y){\s\ eV};}
+\node[align=left,anchor=west] at (4.6,0.33) {锗中的金（I B 族）\kj{2-1}{22}：\\一个施主能级、三个受主能级};
+\end{tikzpicture}
+\end{center}
+
+\textbf{判断深浅时看的是电离能}，而不是能级离最近的带边有多远：施主的电离能从导带底量起，是 $\Ec-\ED$；受主的电离能从价带顶量起，是 $\EA-\Ev$。上图的读法也要照这个规矩来。
+
+深能级的第一个特点是 $\Delta\ED$、$\Delta\EA$ 可以和 $\Eg$ 相比。以锗中的金为例，$\mathrm{Au^0}\to\mathrm{Au^+}$ 要放出一个电子到导带，而这个电子在共价键上被抓得很紧，电离能接近 $\Eg$，所以\textbf{它的施主能级 $\ED$ 反而靠近价带}（$\Ev+0.04$ eV）。虽然这条线画在价带顶上方只有 0.04 eV，它的电离能却是 $\Ec-\ED\approx0.67-0.04=0.63\,\mathrm{eV}$，所以是深能级。同样，$E_{A3}$ 离导带底只有 0.04 eV，但作为受主，它的电离能是 $E_{A3}-\Ev\approx0.63\,\mathrm{eV}$。
+
+第二个特点是可以\textbf{多次电离}，因而有多个能级，还可能既当施主又当受主，成为两性杂质。金在锗中能依次接受 1、2、3 个电子，$E_{A1}<E_{A2}<E_{A3}$，这是因为已经带了负电的金离子再接受电子时，要克服电子之间的库仑排斥，所以能级一个比一个高。
+
+这两个特点决定了深能级的作用。它的电离能大，室温下电离得少，对载流子浓度影响小；位置又靠近禁带中央，\textbf{最适合当复合中心}，会降低少子寿命。高速开关器件故意掺金，就是为了缩短寿命。
+
+% =====================================================================
+\section{化合物半导体 GaAs 中的杂质}\label{sec:gaas-imp}\ix{杂质的位置与类型}\ix{杂质的位置与类型}
+
+\begin{idea}[先看顶替了谁，再数价电子]
+GaAs 里有两种格位，Ga 位（III 族）和 As 位（V 族）。要判断一种杂质是施主还是受主，就看它\textbf{顶替了谁、比被顶替的原子多还是少价电子}：多则是施主，少则是受主，一样多就是等电子杂质。
+\end{idea}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llllP{6.2cm}@{}}
+\toprule
+杂质族 & 例子 & 占位 & 价电子比被顶替者 & 行为 \kj{2-1}{24}, \kj{2-1}{25}\\ \midrule
+I 族 & Ag、Au & Ga 位 & 少 & 受主\\
+II 族 & Be、Zn、Mg & Ga 位 & 少 1 & 浅受主\\
+III 族 & In、Al & Ga 位 & 一样 & 等电子杂质，不提供载流子\\
+IV 族 & Si、Ge & Ga 位或 As 位 & 多 1 或少 1 & \textbf{两性杂质}，Si 优先占 Ga 位当施主，浓度高时一部分占 As 位当受主\\
+V 族 & P、Sb & As 位 & 一样 & 等电子杂质\\
+VI 族 & S、Se、Te & As 位 & 多 1 & 浅施主；O 是深施主\\
+过渡族 & Cr & Ga 位 & & 深受主；n 型 GaAs 掺 Cr 得半绝缘材料\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warn}[半绝缘 GaAs 的两种做法]
+课件提到两种做法，掺 O（深施主）和掺 Cr（深受主），都能得到电阻率约 $10^7\ \Omega\cdot\mathrm{cm}$ 的半绝缘 GaAs \kj{2-1}{25}。两者原理相同，都是\textbf{深能级杂质把浅杂质提供的载流子抓到深能级上}（补偿），使载流子浓度降到接近本征，区别只在补偿的对象。
+
+Cr 是深受主，用来补偿 n 型材料里的浅施主：施主的电子落到 Cr 的深能级上，导带电子就没了，课件写作 n 型 GaAs 掺 Cr 得半绝缘材料。O 是深施主，补偿的对象反过来是浅受主：O 的电子去填受主缺的那个键，价带空穴随之消失，所以它针对的是原本偏 p 型的材料，课件写作半绝缘 p 型。
+\end{warn}
+
+% =====================================================================
+\section{缺陷：空位、间隙原子和位错}\label{sec:defects}\ix{点缺陷}\ix{位错}\ix{点缺陷}\ix{点缺陷}
+
+\begin{idea}[空位像受主，间隙原子像施主]
+晶格不完美的地方也会在禁带里引入能级。按经验规则，空位周围有断开的键，想抓电子，所以表现为\textbf{受主}；间隙原子有多余的价电子，所以表现为\textbf{施主} \kj{2-1}{28}。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+\foreach \dx/\t in {0/弗仑克尔缺陷：空位与间隙原子成对,8/肖特基缺陷：只有空位} {
+\begin{scope}[xshift=\dx cm]
+\foreach \x in {0,...,5} \foreach \y in {0,...,3} \fill[gray!55] (\x,\y) circle (0.22);
+\fill[white] (2,2) circle (0.26); \draw[dashed] (2,2) circle (0.26);
+\node at (2.5,-1) {\t};
+\end{scope}}
+\fill (2.5,1.5) circle (0.2);
+\draw[->,thin] (2,2)--(2.45,1.6);
+\fill[gray!55] (14.2,4) circle (0.22); \draw[->,thin] (10,2.3) to[bend left] (14,4);
+\end{tikzpicture}
+\end{center}
+
+\subsection{点缺陷：热缺陷和成分偏离}
+先看点缺陷。它包括两类，一类是前面讲的杂质原子（替位式、间隙式），另一类是热缺陷。
+
+原子热振动时会离开格点，如果跑进间隙，空位和间隙原子就成对出现，这叫\textbf{弗仑克尔缺陷}；如果跑到表面，只留下空位，就叫\textbf{肖特基缺陷}。由于原子挤进间隙需要很大的能量，而且间隙原子容易迁移消失，\textbf{空位比间隙原子多得多} \kj{2-1}{27}。
+
+化合物还有成分偏离的问题。GaAs 中 Ga 过多时出现 As 空位，As 过多时出现 Ga 空位，这可以用来控制导电类型。此外，Ga 占了 As 的位置会起受主作用，As 占了 Ga 的位置会起施主作用，这叫\textbf{反结构缺陷} \kj{2-1}{28}, \kj{2-1}{29}。
+
+\subsection{线缺陷：位错}
+线缺陷也就是位错，指的是一条线附近的原子排列偏离了周期性。刃型位错可以想象成晶体里多插进了半片原子面，这片原子面边缘的一排原子少了邻居，留下没有配对的键，叫\textbf{悬挂键}，上面只有一个不成对的电子。悬挂键失去这个电子时像施主，再俘获一个电子时像受主。
+
+实验测得 Si 中的位错能级在价带顶以上 $0.03\sim0.09$ eV，Ge 中在导带底以下 $0.2\sim0.35$ eV，课件说它们都属于深受主能级 \kj{2-1}{31}。
+
+\begin{warn}[Si 的位错能级离价带很近，为什么也叫深受主]
+按\pageref{sec:deep}的规矩，受主的电离能是 $\EA-\Ev$，Si 中位错能级的这个值只有 $0.03\sim0.09$ eV，单看数字和浅受主差不多。课件仍把它归为深受主，没有说明理由。
+
+比较合理的理解是：位错能级来自局域在位错线上的悬挂键，不是类氢模型那种铺开几十埃的大轨道，一条位错线上的悬挂键还能连续俘获好几个电子，作用上更像深能级（俘获载流子、当复合中心），而不是像磷、硼那样稳定地提供载流子。\textbf{考试按课件的说法写深受主即可}，同时要知道它和单看电离能的判法不完全一致。
+\end{warn}
+
+\subsection{判断施主还是受主}
+\begin{recipe}[label=rcp:imptype]{判断一个杂质或缺陷是施主还是受主}
+① 它坐在谁的位置上（替位、间隙、空位）？\quad
+② 和该位置原来的原子比，价电子多还是少（间隙原子算多，空位算少）？\quad
+③ 多 $\to$ 施主，少 $\to$ 受主，一样 $\to$ 等电子杂质（不提供载流子）。\quad
+④ 再看电离能（施主是 $\Ec-\ED$，受主是 $\EA-\Ev$），不要只看能级离哪条带边近：电离能是几十 meV 的是浅能级，主要提供载流子；电离能可以和 $\Eg$ 相比、能级接近禁带中央的是深能级，主要当复合中心。
+\end{recipe}
+
+\begin{exam}{课件讨论题：为什么不同杂质的电离能很接近，甚至完全相同？\kj{2-1}{15}}\label{ex:why-same}
+从公式上看，类氢模型的电离能只含半导体的 $m^*$ 和 $\varepsilon_r$，没有杂质本身的参数。\\
+更深一层的原因是，浅杂质浓度低，不改变晶格的周期势；多出的电子轨道很大（硅中约 25 \AA），主要在硅的周期势里运动，只在远处感到一个 $+q$ 点电荷。所以\textbf{电离能主要由半导体决定}，与杂质种类关系不大 \kj{2-1}{17}。
+
+至于不同杂质之间那一点差别，来自电子靠近杂质核时感受到的局部势（中心原胞修正）。In 在 Si 中的原子半径和硅差得多，修正最大，所以它的 0.16 eV 明显偏离其他值。
+\end{exam}

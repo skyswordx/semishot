@@ -1,0 +1,254 @@
+\begin{titlepage}
+\centering
+\vspace*{2.6cm}
+{\Huge\bfseries\sffamily 半导体物理 · 入门手册\par}
+\vspace{0.8cm}
+{\Large\sffamily 半导体物理：电子态 · 杂质 · 平衡统计 · 非平衡载流子\par}
+\vspace{0.5cm}
+{\large 零基础入门 · 公式 · 解题套路 · 例题 · 索引\par}
+\vfill
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+% 导带、价带
+\fill[gray!12] (0,2.2) rectangle (9,3.2);
+\fill[gray!30] (0,-1.2) rectangle (9,0);
+\draw[very thick] (0,2.2)--(9,2.2) node[right]{$\Ec$};
+\draw[very thick] (0,0)--(9,0) node[right]{$\Ev$};
+\node[anchor=west] at (9.0,2.8){导带};
+\node[anchor=west] at (9.0,-0.6){价带};
+% 施主能级
+\foreach \x in {0.6,1.6,...,8.6} \draw[thick] (\x-0.25,1.95)--(\x+0.25,1.95);
+\node[anchor=west] at (9.0,1.95){$\ED$};
+% 费米能级
+\draw[dashed] (0,1.7)--(9,1.7);
+\node[anchor=west] at (9.0,1.55){$\EF$};
+% 电子与空穴
+\foreach \x in {0.9,2.3,3.4,5.1,6.2,7.8} \fill (\x,2.45) circle (2.2pt);
+\foreach \x in {1.8,4.6,7.1} \draw[fill=white] (\x,-0.25) circle (2.4pt);
+\draw[-{Stealth},thick] (4.6,-0.15)--(4.6,2.3);
+\node[anchor=west,font=\scriptsize] at (4.7,1.1){本征激发};
+\draw[-{Stealth}] (2.6,1.97)--(2.35,2.38);
+\node[anchor=east,font=\scriptsize] at (2.5,1.45){杂质电离};
+\draw[<->] (-0.3,0)--(-0.3,2.2) node[midway,left]{$\Eg$};
+\end{tikzpicture}\par
+\vfill
+{\large 按课件章节梳理 · 适合黑白打印\par}
+\vspace{0.3cm}
+{\small 本书页码写作 p.$n$，以页面下方印的页码为准。课件页码写作 \kj{章-份}{页}，例如 \kj{3-1}{15} 是课件《第3章1 能态密度 费米统计》的第 15 页（PDF 页序；pptx 课件按幻灯片序号）。\par}
+\vspace{1.6cm}
+\end{titlepage}
+
+\chapter*{使用说明}
+\addcontentsline{toc}{chapter}{使用说明}
+\markboth{使用说明}{使用说明}
+\begin{idea}[零基础怎么用这本书（没学过量子力学、固体物理、统计物理，从这里开始）]
+第一步是\textbf{先读第零章}零基础入门（\pageref{ch:primer}，约 1.5 小时）。这一章用数人数的办法讲清整门课在算什么，每节配一张图，顺带补齐最少的量子力学、统计和电学，读完就能看懂课件每一页在说什么，接下来再按下一页的快速入门路线读正文。每章开头都有一条课程地图，涂灰的那一块标出这一章在整门课里的位置。
+
+做题时，先在\textbf{题型索引}（\pageref{tab:typeindex}）里找到和题干最像的那一行，翻到它给出的页码，照那里的【套路】框一步步写；第 8 章（\pageref{ch:examples}起）有同类题的完整答卷，可以拿来对照。
+
+读的过程中遇到不认识的词，就查书末的\textbf{术语表}（\pageref{ch:glossary}），它按拼音排序，每条给出一句白话解释、入门页和详解页；要用材料参数就查紧跟在后面的常数表（\pageref{tab:consts}）；想知道某个概念在哪几页出现，就查最后的关键词索引。
+
+此外，每个结论都标了课件页码，形如 \kj{5-2}{20}，回课件对照原图很方便，课件对照表见\pageref{tab:kjmap}。
+\end{idea}
+
+书里有五种框，靠标题前的图标、标题里的文字标签和边框样式来区分，\textbf{黑白打印也分得清}，具体见下面的图例。
+
+有些框的正文开头还印着一个黑底白字的 \hbzdtag 标签，说明这里是全书的重点，\textbf{复习时应当最先掌握}。所有标了重点的地方按出现顺序汇总在重点一览（\pageref{sec:zdlist}），目录里含有重点的节，标题后面也印着同样的标签。
+
+全书的记号\textbf{与课件和刘恩科《半导体物理学》一致}：玻尔兹曼常数写 $k_0$，室温 $\kT\approx0.0259\,\mathrm{eV}$；浓度单位 $\mathrm{cm^{-3}}$；$\Ec,\Ev$ 是导带底、价带顶，$\Eg=\Ec-\Ev$；$\EF$ 是费米能级，$\Ei$ 是本征费米能级；平衡浓度带下标 0（$n_0,p_0$），非平衡时多出来的部分写成 $\dn,\dpp$。
+
+\subsection*{五种框的图例}
+{\small
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=4mm,raster row skip=3mm]
+\begin{tcolorbox}[fmlstyle,unbreakable,title={\icoF\ 【公式 F$n$】标题}]
+\textbf{公式框}：黑底白字标题 + 粗实线框，图标是实心方块。\\
+里面是可以直接抄的公式和结论，全书连续编号，做题要用某个公式时翻它。
+\end{tcolorbox}
+\begin{tcolorbox}[rcpstyle,unbreakable,title={\icoR\ 【套路 $n$】标题}]
+\textbf{套路框}：左边一条粗黑边，图标是箭头。\\
+里面是解题步骤，认出题型以后按 ①②③ 照着写就是答卷。
+\end{tcolorbox}
+\begin{tcolorbox}[warnstyle,unbreakable,title={\icoW\ 【易错】标题}]
+\textbf{易错框}：双线框 + 浅灰底，图标是带感叹号的三角。\\
+里面是最容易弄错的符号、系数、约定和适用条件，也包括课件里的笔误，交卷前可以拿来对照检查。
+\end{tcolorbox}
+\begin{tcolorbox}[ideastyle,unbreakable,title={\icoI\ 【直觉】标题}]
+\textbf{直觉框}：虚线框、标题没有底色，图标是灯泡。\\
+里面用大白话讲为什么，第一遍学的时候先看它；第 8 章每类题前面的解题提示也放在这种框里。
+\end{tcolorbox}
+\begin{tcolorbox}[examstyle,unbreakable,title={\icoE\ 【例】标题}]
+\textbf{例题框}：灰底标题 + 细线框，图标是铅笔。\\
+里面是课件例题、练习题和补充题的完整解答，做同类题时可以照着它的格式写。
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,colback=white,frame hidden,unbreakable,left=2pt]
+\textbf{图里的线}：全书的图不靠颜色区分，而是靠线型（实线、虚线、点线）、粗细和旁边的文字标注来区分。能带图里\textbf{实心点是电子，空心圈是空穴}，横的长实线是带边，短线是杂质能级，虚线是费米能级。
+\end{tcolorbox}
+\end{tcbraster}}
+
+\clearpage
+\phantomsection
+\section*{重点一览}\label{sec:zdlist}
+\addcontentsline{toc}{section}{重点一览}
+
+\noindent 下面按在书中出现的顺序，列出正文里标了 \hbzdtag 的内容，每条给出所在的章和页码，点击条目就能跳到那一页。目录里含有重点的节也印着同样的标签，可以从目录直接找过去。
+
+\medskip
+\printzhongdian
+
+\clearpage
+\section*{快速入门路线}\label{sec:roadmap}
+\addcontentsline{toc}{section}{快速入门路线}
+
+\noindent 整门课要做的，是\textbf{算出半导体里有多少能导电的电子和空穴，以及它们被扰动以后怎么变化、怎么流动}。下图前五部分都是为了算出平衡时的数目，到了最后一部分，才讨论不平衡时的数目和载流子的运动。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,
+  box/.style={draw,rounded corners=2pt,text width=4.6cm,align=left,inner sep=4pt,minimum height=1.25cm},
+  lab/.style={font=\scriptsize\sffamily,anchor=south west}]
+\node[box] (a) at (0,0) {\textbf{① 晶体结构}\\\scriptsize 原子怎样周期排列：晶胞、密勒指数、金刚石结构};
+\node[box] (b) at (5.6,0) {\textbf{② 能带}\\\scriptsize 周期排列让能级变成能带：导带、价带、禁带 $\Eg$};
+\node[box] (c) at (11.2,0) {\textbf{③ 有效质量与空穴}\\\scriptsize 带边附近的电子像质量为 $m^*$ 的粒子；价带空位是空穴};
+\node[box] (d) at (0,-2.2) {\textbf{④ 杂质能级}\\\scriptsize 掺 P 给电子（施主 $\ED$），掺 B 给空穴（受主 $\EA$）};
+\node[box] (e) at (5.6,-2.2) {\textbf{⑤ 平衡统计}\\\scriptsize 座位数 $g(E)$ × 上座率 $f(E)$ = 人数 $n_0,p_0$};
+\node[box] (f) at (11.2,-2.2) {\textbf{⑥ 非平衡与输运}\\\scriptsize 光照、注入多出 $\dn,\dpp$；复合、扩散、漂移、连续性方程};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\draw[->,thick] (c.south) to[out=-90,in=90] (d.north);
+\draw[->,thick] (d)--(e); \draw[->,thick] (e)--(f);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{七天读完的安排（每天 2 到 3 小时）}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{1.4cm}P{4.4cm}P{5.2cm}P{4.2cm}@{}}
+\toprule
+时间 & 读什么 & 必须会 & 可以先跳过\\ \midrule
+\endhead
+第 1 天 & 第零章全部（\pageref{ch:primer}）；第 1 章（\pageref{ch:crystal}） & 看懂 E-k 图和能带图；$\kT$ 有多大；算原子体密度、面密度 & 纤锌矿结构的细节\\
+第 2 天 & 第 2 章能带（\pageref{ch:band}） & 能级为什么分裂成能带；硅的 4N 个状态怎么分；导体、半导体、绝缘体的区别；布洛赫定理说了什么；直接与间接带隙 & 克龙尼克-潘纳模型的行列式推导（先记住结论和图解法）\\
+第 3 天 & 第 3 章有效质量、空穴（\pageref{ch:mass}） & 由 E-k 曲线读有效质量的正负和大小；空穴为什么带正电、质量为正；回旋共振频率 $\omega_c=qB/m^*$ & 各向异性回旋共振的行列式（会数吸收峰个数即可）\\
+第 4 天 & 第 4 章杂质（\pageref{ch:impurity}）；第 5 章前半：态密度、费米分布（\pageref{sec:dos}起） & 施主、受主、补偿；类氢模型估电离能；态密度四步法；$f(E)$ 的形状和玻尔兹曼近似 & GaAs 中各族杂质的行为细节\\
+第 5 天 & 第 5 章后半：$n_0,p_0$、本征、杂质半导体、简并（\pageref{sec:n0p0}起） & $n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$ 一类公式；$n_0p_0=\nit^2$；电中性条件；四个温区；强电离区的 $\EF$ & 弱电离区与过渡区的完整推导，简并的费米积分\\
+第 6 天 & 第 6 章非平衡载流子（\pageref{ch:noneq}） & 寿命 $\tau$ 与指数衰减；准费米能级；直接复合与间接复合的小注入寿命；扩散长度 $L=\sqrt{D\tau}$；爱因斯坦关系；连续性方程的三个典型解 & 间接复合的大注入、抽取情形；俄歇复合\\
+第 7 天 & 第 8 章综合例题（\pageref{ch:examples}）；术语表 & 每类题能独立写出答卷 & 无\\
+加读 & 第 7 章 pn 结（\pageref{ch:pn}） & 接触电势差；势垒区的载流子分布与耗尽层近似；突变结的电场、电势与势垒宽度；正偏注入、反偏抽取与准费米能级；肖克莱方程与 $J_s$；势垒电容；击穿的两种机理 & 异质结、量子阱与超晶格的细节；扩散电容的推导；隧道二极管\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{idea}[只有一天怎么办]
+时间只有一天的话，就按下面的顺序把最要紧的内容过一遍：第零章总图（\pageref{sec:p-overview}）$\to$ 能带与禁带（\pageref{sec:classify}）$\to$ 有效质量与空穴（\pageref{sec:mass-def}、\pageref{sec:hole}）$\to$ 施主受主（\pageref{sec:donor}）$\to$ $n_0,p_0$ 与 $\nit$（\pageref{sec:n0p0}、\pageref{sec:intrinsic}）$\to$ 强电离区（\pageref{sec:n-regions}）$\to$ 寿命与准费米能级（\pageref{sec:lifetime}、\pageref{sec:quasi-fermi}）$\to$ 扩散与连续性方程（\pageref{sec:diff-cases}、\pageref{sec:continuity}）。每一处\textbf{只看【直觉】框和【公式】框就够了}。
+\end{idea}
+
+\subsection*{先修自检：这些不会也没关系，第零章都会补}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}P{5.6cm}P{5.0cm}r@{}}
+\toprule
+问自己 & 答不上来就看 & 页码\\ \midrule
+电子为什么会有波长？$p=\hbar k$ 是什么 & 最少的量子力学 & \pageref{sec:p-qm}\\
+$\ee^{-\Delta E/\kT}$ 这个因子是什么意思，$\kT$ 室温多大 & 最少的统计物理 & \pageref{sec:p-stat}\\
+电流密度 $J$、电导率 $\sigma$、电势能 $-qV$ & 最少的电学 & \pageref{sec:p-elec}\\
+E-k 图和能带图（E-x 图）有什么区别 & 两种图怎么读 & \pageref{sec:p-twofig}\\
+$10^{10}$、$10^{15}$、$10^{19}$、$5\times10^{22}\,\mathrm{cm^{-3}}$ 各是什么数 & 数量级表 & \pageref{sec:p-scale}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{课件与本书对照}\label{tab:kjmap}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lP{6.6cm}P{4.6cm}r@{}}
+\toprule
+编号 & 课件 & 本书 & 页码\\ \midrule
+1-1 & 第1章1 固体基础（1.1 晶格结构）& 第 1 章 晶体结构 & \pageref{ch:crystal}\\
+1-2 & 第1章2 能带（1.2 电子态与能带）& 第 2 章 能带 & \pageref{ch:band}\\
+1-3 & 第1章3 有效质量（1.3 有效质量，1.4 空穴）& 第 3 章前半 & \pageref{sec:mass-def}\\
+1-4 & 第1章4 等能面 回旋共振 能带（1.5 节）& 第 3 章后半 & \pageref{sec:ellipsoid}\\
+2-1 & 第2章1 杂质和缺陷能级 & 第 4 章 杂质 & \pageref{ch:impurity}\\
+3-1 & 第3章1 能态密度 费米统计 & 第 5 章前半 & \pageref{sec:dos}\\
+3-2 & 第3章2 本征半导体载流子浓度 & 第 5 章 & \pageref{sec:intrinsic}\\
+3-3 & 第3章3 杂质半导体载流子浓度（含 3.5 简并）& 第 5 章后半 & \pageref{sec:imp-occ}\\
+5-1 & 第5章1 注入 复合 寿命 准费米能级 & 第 6 章前半 & \pageref{sec:injection}\\
+5-2 & 第5章2 复合理论 扩散运动 & 第 6 章 & \pageref{sec:rec-mech}\\
+5-3 & 第5章3 扩散运动2 连续性方程 & 第 6 章后半 & \pageref{sec:einstein}\\
+6-1 & 第6章1 pn结（6.1 pn 结及其能带图，6.2 节开头）& 第 7 章 pn 结（后半为补充） & \pageref{ch:pn}\\
+无 & 第 4 章 漂移、迁移率、散射（课件未收录）& 第 6 章补充一节 & \pageref{sec:drift}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{题型索引}\label{tab:typeindex}
+\addcontentsline{toc}{section}{题型索引}
+\noindent 拿到题目先圈出题干里的关键词，在左列找到最像的一行，翻到右列的页码照【套路】框做，页码落在第 8 章（\pageref{ch:examples}起）的是同类例题的完整答卷。先分清题目是平衡还是非平衡：题干里有光照、注入、抽取、撤去光照、寿命、扩散，就属于最后一组。概念看不懂时先回第零章（\pageref{ch:primer}），想看各部分内容怎么连起来，就看第零章里把六部分串起来的那张表（\pageref{sec:p-whole}）。
+
+\par\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}P{7.4cm}P{5.6cm}r@{}}
+\toprule
+题目长什么样 & 去看 & 页码\\ \midrule
+\endhead
+\multicolumn{3}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【晶体结构】}\\
+已知晶格常数，求每立方厘米原子数 & 数晶胞里的等效原子数 & \pageref{sec:density}\\
+求 (100)、(110)、(111) 面密度，或晶向线密度 & 先画晶面，再数原子 & \pageref{sec:density}, \pageref{ex7:planes}\\
+由截距写密勒指数 & 倒数、通分、化整 & \pageref{sec:miller}\\
+金刚石、闪锌矿结构，每个晶胞几个原子 & 两套面心立方套构 & \pageref{sec:diamond}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【能带】}\\
+$10^{20}$ 个原子组成 $1\,\mathrm{eV}$ 宽的带，能级间距多大 & 能级分裂与准连续 & \pageref{sec:split}, \pageref{ex7:spacing}\\
+无限深势阱中电子的能级 & 解薛定谔方程五步法 & \pageref{sec:well}\\
+给 $P'$ 和 $a$，求 $ka=\pi$ 处的禁带宽度 & 克龙尼克-潘纳模型图解 & \pageref{sec:kp}, \pageref{ex7:kp}\\
+周期势、布洛赫函数 & 布洛赫定理 & \pageref{sec:bloch}\\
+每个能带容纳多少电子、原胞数 $N$ & 布里渊区与状态数 & \pageref{sec:bz}\\
+为什么硅有 4N 个价带状态、价带全满 & 3s3p 杂化 & \pageref{sec:si-band}\\
+直接带隙与间接带隙、为什么硅发光差 & 动量守恒与声子 & \pageref{sec:direct}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【有效质量、空穴、回旋共振】}\\
+给 $E(k)$ 表达式求禁带、有效质量、速度、准动量变化 & 二阶导、一阶导 & \pageref{sec:mass-def}, \pageref{sec:velocity}, \pageref{ex7:liu11}\\
+外力下的加速度 & 有效质量与准动量 & \pageref{sec:accel}\\
+两条 E-k 曲线，哪条有效质量大 & 看弯曲程度 & \pageref{sec:mass-meaning}\\
+说明空穴带正电、有效质量为正 & 满带电流为零 & \pageref{sec:hole}\\
+两种载流子一起导电的电导率 & $\sigma=nq\mu_n+pq\mu_p$ & \pageref{sec:sigma}\\
+纵向、横向有效质量，椭球等能面 & 等能面 & \pageref{sec:ellipsoid}\\
+回旋共振求有效质量，磁场沿某晶向时几个吸收峰 & 各向同性公式、方向余弦 & \pageref{sec:cyclotron}, \pageref{sec:peaks}, \pageref{ex7:cyc}\\
+$\Eg$ 随温度变化（Varshni 公式） & 禁带宽度的温度关系 & \pageref{sec:eg-T}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【杂质】}\\
+某元素掺进 Si 或 GaAs，是施主还是受主 & V 族施主、III 族受主；GaAs 看占位 & \pageref{sec:donor}, \pageref{sec:gaas-imp}\\
+用类氢模型估施主电离能、束缚半径 & 把 $m_0$ 换成 $m^*$、真空换成介质 & \pageref{sec:hydrogenic}, \pageref{ex7:hyd}\\
+同时掺施主和受主，求有效掺杂 & 补偿 & \pageref{sec:compensation}\\
+金、铜、铁等非 III、V 族元素 & 深能级 & \pageref{sec:deep}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【平衡统计】}\\
+推导三维（或二维、一维）态密度，求某能量区间的状态数 & 四步法 & \pageref{sec:dos}, \pageref{sec:dos-dim}, \pageref{ex7:dos}\\
+$E=\EF+\kT$ 处占据几率多少，$\EF$ 在哪 & 费米分布 & \pageref{sec:fermi}, \pageref{ex7:fermi}\\
+已知 $\EF$ 位置，求 $n_0,p_0$ & 玻尔兹曼近似公式 & \pageref{sec:n0p0}, \pageref{ex7:givenef}\\
+求 $\nit$，或升温后 $\nit$ 变多少 & $\nit=\sqrt{\Nc\Nv}\ee^{-\Eg/2\kT}$ & \pageref{sec:intrinsic}, \pageref{ex7:gaasni}\\
+本征费米能级偏离禁带中线多少 & $\Ei$ & \pageref{sec:Ei}\\
+已知 $\ND$（或 $\ND,\NA$），室温下求 $n_0,p_0,\EF$ & 强电离区，补偿 & \pageref{sec:n-regions}, \pageref{sec:compensated}\\
+掺杂很重，杂质是否全部电离 & 杂质能级的占据几率 & \pageref{sec:imp-occ}, \pageref{ex7:incomplete}\\
+低温（冻结）或高温下的 $n_0$、$\EF$，多高温度本征激发占主导 & 四个温区 & \pageref{sec:n-regions}, \pageref{ex7:freeze}, \pageref{ex7:intrinsicT}\\
+多重的掺杂才算简并 & 简并判据 & \pageref{sec:degen-criterion}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【非平衡载流子】}\\
+撤去光照后 $\dpp(t)$，或突然光照后 $\dpp(t)$ & 寿命、恒定光照下的建立过程 & \pageref{sec:lifetime}, \pageref{sec:gen-steady}, \pageref{ex7:time}\\
+求光照下的附加电导率、电阻率变化 & 光电导 & \pageref{sec:photocond}, \pageref{ex7:photo}\\
+注入后求 $\EFn,\EFp$ & 准费米能级 & \pageref{sec:quasi-fermi}\\
+求直接复合寿命，小注入与大注入 & 直接复合 & \pageref{sec:direct-rec}, \pageref{ex7:direct}\\
+复合中心位置、浓度给定，求寿命 & 间接复合 & \pageref{sec:srh}, \pageref{sec:srh-cases}\\
+给出表面复合速度 $s$ & 表面复合作边界条件 & \pageref{sec:surface-rec}\\
+一端注入或探针注入，求 $\dpp(x)$、扩散电流 & 扩散方程三种稳态解 & \pageref{sec:diff-cases}, \pageref{ex7:diff}, \pageref{ex7:probe}\\
+已知迁移率求电阻率或扩散系数 & 漂移、爱因斯坦关系 & \pageref{sec:drift}, \pageref{sec:einstein}\\
+光脉冲在电场中漂移 & 连续性方程例 3 & \pageref{sec:cont-examples}, \pageref{ex7:pulse}\\
+掺杂不均匀的样品处在热平衡 & 自建电场 & \pageref{ex7:field}\\
+\multicolumn{3}{@{}l}{\rule{0pt}{14pt}\sffamily\bfseries【pn 结（课件 6-1，第 7 章）】}\\
+pn 结怎样形成，突变结、线性缓变结、单边突变结 & 杂质分布与空间电荷区 & \pageref{sec:pn-form}\\
+证明平衡时费米能级处处相同、画平衡能带图 & 由 $J_n=0$ 推 $\dd\EF/\dd x=0$ & \pageref{sec:pn-band}\\
+给 $\NA$、$\ND$，求接触电势差 & $V_D=(\kT/q)\ln(\ND\NA/\nit^2)$ & \pageref{sec:pn-vd}, \pageref{ex:pn-vd}\\
+势垒区某处的载流子浓度，说明耗尽层近似 & 玻尔兹曼分布 & \pageref{sec:pn-carrier}, \pageref{ex:pn-est}\\
+画异质结能带图，求导带阶、价带阶 & 真空能级对齐 & \pageref{sec:pn-hetero}, \pageref{ex:pn-hetero}\\
+二维电子气、子带、调制掺杂、超晶格 & 界面量子阱 & \pageref{sec:pn-hetero}, \pageref{ex:pn-qw}\\
+求势垒宽度、$x_n$、$x_p$、最大电场，单边突变结 & 泊松方程与耗尽层近似 & \pageref{sec:pn-depl}, \pageref{ex:pn-depl}\\
+线性缓变结的电场、电势与势垒宽度 & 三次方关系 & \pageref{fml:linear}\\
+正偏、反偏时势垒怎么变，准费米能级怎么画 & 注入与抽取 & \pageref{sec:pn-bias}\\
+边界少子浓度 & 结定律（补充） & \pageref{fml:junction-law}\\
+求反向饱和电流、正向电流 & 肖克莱方程（补充） & \pageref{sec:pn-iv}, \pageref{ex:pn-js}\\
+硅二极管反向电流为什么比 $J_s$ 大、理想因子 & 势垒区产生复合、大注入、串联电阻（补充） & \pageref{sec:pn-nonideal}\\
+求势垒电容、扩散电容，由 $C$-$V$ 求掺杂 & 电容（补充） & \pageref{sec:pn-cap}, \pageref{ex:pn-cap}\\
+估算击穿电压、判断雪崩还是隧道击穿 & 击穿（补充） & \pageref{sec:pn-break}, \pageref{ex:pn-vb}\\
+负阻、峰值电流和谷值电流 & 隧道二极管（补充） & \pageref{sec:pn-tunnel}\\
+\bottomrule
+\end{longtable}
+\clearpage
+\tableofcontents

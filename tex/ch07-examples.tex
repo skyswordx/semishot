@@ -1,0 +1,556 @@
+% =====================================================================
+% 第 8 章：综合例题与答卷格式
+% 数值全部在 tests/test_examples.py 里核对过。
+% 常数取课件例题的值：h=6.625e-34 J s，hbar=1.054e-34 J s，m0=9.11e-31 kg，q=1.6e-19 C，300 K 时 k0T=0.0259 eV。
+% =====================================================================
+\providecommand{\rdq}[1]{\begin{idea}[解题提示：#1]}
+\providecommand{\erdq}{\end{idea}}
+\providecommand{\ans}[1]{\par\smallskip\noindent\fbox{\begin{varwidth}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small\sffamily 答案\enspace #1\end{varwidth}}\par}
+\providecommand{\step}[1]{\par\noindent{\sffamily\bfseries #1}\enspace}
+
+\chapter{综合例题与答卷格式}\label{ch:examples}
+\whereami{1,2,3,4,5,6}
+
+\begin{idea}[这一章怎么用]
+每类题前面先有一段\textbf{解题提示}，放在直觉框里（虚线框，标题前有灯泡），说明这类题属于哪一章的内容、题干里哪个词决定了该用什么方法、要交出什么，以及生词去哪页查。提示后面是完整答卷，按\pageref{sec:ex-template}的五步格式来写。每一节末尾的同类题速查列出了正文各章里已经解过的同类题和答案，方便自测。
+
+\textbf{第一遍建议只看解题提示，自己动手写}，写完再对答案；写不出来时，按提示里的页码回到正文，看对应的【套路】框。所有数值都用 Python 独立算过（\texttt{tests/test\_examples.py}），课件里与计算不符的两处在【易错】框里有说明。
+
+常数统一取课件例题里的值：$h=6.625\times10^{-34}\,\mathrm{J\,s}$，$\hbar=1.054\times10^{-34}\,\mathrm{J\,s}$，$m_0=9.11\times10^{-31}\,\mathrm{kg}$，$q=1.6\times10^{-19}\,\mathrm C$，$300\,\mathrm K$ 时 $\kT=0.0259\,\mathrm{eV}$。题目给了别的数时，以题目为准。
+\end{idea}
+
+% =====================================================================
+\section{答卷的五步格式}\label{sec:ex-template}
+
+\begin{recipe}[label=rcp:answer]{任何计算题都按这五步写}
+① \textbf{已知与所求}：把题目的数抄下来，统一成 cm、eV、s（半导体里浓度习惯用 $\mathrm{cm^{-3}}$，能量用 eV）。\\
+② \textbf{判断条件}：这一步最容易丢分。平衡还是非平衡？非简并还是简并（$\Ec-\EF>2\kT$ 吗）？杂质强电离了吗？本征激发能忽略吗（$\nit\ll\ND$ 吗）？小注入吗（$\dpp\ll n_0$ 吗）？写一句话说明。\\
+③ \textbf{写公式}：先写符号式，标出出处（如：由电中性条件、由 $n_0p_0=\nit^2$）。\\
+④ \textbf{代数}：带单位代入，结果保留 2 到 3 位有效数字。\\
+⑤ \textbf{回头检验}：用算出的结果检查第 ② 步的假设，比如算出 $\EF$ 后核对 $\Ec-\EF>2\kT$，算出 $\dpp$ 后核对小注入。假设不成立就换公式重算。
+\end{recipe}
+
+\begin{warn}[单位换算三件事]
+\begin{itemize}
+\item $1\,\textup{\AA}=10^{-8}\,\mathrm{cm}=10^{-10}\,\mathrm m$，$1\,\mu\mathrm m=10^{-4}\,\mathrm{cm}$。
+\item 用 SI 制（kg、J、m）算出的态密度、$\Nc$ 单位是 $\mathrm{m^{-3}}$，乘 $10^{-6}$ 才是 $\mathrm{cm^{-3}}$。
+\item 能量在 J 与 eV 之间换算除以或乘以 $q=1.6\times10^{-19}$；指数里的 $\Delta E/\kT$ 两边单位要一致，都用 eV 最省事。
+\end{itemize}
+\end{warn}
+
+% =====================================================================
+\section{晶体结构}\label{sec:ex-crystal}
+
+\rdq{原子密度题}
+这类题属于第 1 章晶体结构，题干的信号词是晶格常数、每立方厘米（每平方厘米、单位长度）原子数。要交的是一个数，单位为 $\mathrm{cm^{-3}}$、$\mathrm{cm^{-2}}$ 或 $\mathrm{cm^{-1}}$。做法只有一种，就是\textbf{数出一个单元（晶胞、晶面上的一块、晶向上的一段）里等效有几个原子，再除以它的体积（面积、长度）}。顶角、棱、面上的原子被几个单元共享，就按几分之一来算。详见\pageref{sec:density}。
+\erdq
+
+\begin{exam}{硅、锗的原子体密度 \kj{1-1}{20}}\label{ex7:vol}
+室温下 Si 的晶格常数 $a=5.43\,\textup{\AA}$，Ge 的 $a=5.66\,\textup{\AA}$，分别求每立方厘米的原子数。
+
+\step{① 已知} $a_{\mathrm{Si}}=5.43\times10^{-8}\,\mathrm{cm}$，$a_{\mathrm{Ge}}=5.66\times10^{-8}\,\mathrm{cm}$。
+\step{② 判断} 两者都是金刚石结构，一个立方晶胞里等效有 8 个原子。顶角上的原子同时属于围着它的 8 个晶胞，每个晶胞只分到 $1/8$，8 个顶角合计 1 个；面心原子被相邻的 2 个晶胞共用，各算 $1/2$，6 个面心合计 3 个；再加完全在内部的 4 个，$1+3+4=8$。
+\step{③ 公式} 一个晶胞里的原子数除以晶胞体积，就是原子体密度 $=8/a^3$。
+\step{④ 代数}
+\[
+\text{Si}:\ \frac{8}{(5.43\times10^{-8})^3}=5.00\times10^{22}\,\mathrm{cm^{-3}},\qquad
+\text{Ge}:\ \frac{8}{(5.66\times10^{-8})^3}=4.41\times10^{22}\,\mathrm{cm^{-3}}.
+\]
+\step{⑤ 检验} 结果的量级是 $10^{22}\,\mathrm{cm^{-3}}$，与常识表（\pageref{tab:consts}）一致。
+\ans{Si $5.0\times10^{22}\,\mathrm{cm^{-3}}$，Ge $4.4\times10^{22}\,\mathrm{cm^{-3}}$。}
+\end{exam}
+
+\begin{warn}[课件 \kj{1-1}{20} 的两处笔误]
+课件上 Si 的结果写成了 $5.25\times10^{22}$，单位写成了 $\mathrm{atom/cm^2}$。按课件自己的式子 $8/(5.43\times10^{-8})^3$ 算出来是 $5.00\times10^{22}$，而且\textbf{求的是体密度}，单位应为 $\mathrm{cm^{-3}}$。Ge 的 $4.4\times10^{22}$ 是对的，单位同样应为 $\mathrm{cm^{-3}}$。
+\end{warn}
+
+\begin{exam}{硅三个晶面的原子面密度 \kj{1-1}{21}}\label{ex7:planes}
+求 Si 的 (100)、(110)、(111) 面每平方厘米的原子数。
+
+\step{① 已知} Si 是金刚石结构，$a=5.43\times10^{-8}\,\mathrm{cm}$，求三个面的面密度（$\mathrm{cm^{-2}}$）。
+\step{② 判断} 先画出晶面在立方晶胞里切出的形状，再数这块面上有几个原子。顶角原子\textbf{按角度分}：这块面的一个角占了围着该点一整圈（360 度）的几分之几，就算几分之几个原子，正方形和长方形的角是 90 度，算 $1/4$，正三角形的角是 60 度，算 $1/6$；落在边上的原子被两侧的面块共用，算 $1/2$；完全在面块内部的算 1 个。
+\begin{itemize}
+\item (100)：边长 $a$ 的正方形。4 个顶角各 $1/4$，面心 1 个，共 2 个。
+\item (110)：$a\times\sqrt2a$ 的长方形。4 个顶角各 $1/4$，长边上 2 个面心各 $1/2$，内部 2 个体内原子，共 $1+1+2=4$ 个。
+\item (111)：边长 $\sqrt2a$ 的正三角形，面积 $\frac{\sqrt3}{2}a^2$。3 个顶角各 $1/6$，3 条边的中点（面心原子）各 $1/2$，共 2 个。
+\end{itemize}
+\step{④ 代数}（$a=5.43\times10^{-8}\,\mathrm{cm}$）
+\[
+(100):\ \frac{2}{a^2}=6.78\times10^{14},\quad
+(110):\ \frac{4}{\sqrt2a^2}=9.59\times10^{14},\quad
+(111):\ \frac{2}{\frac{\sqrt3}{2}a^2}=\frac{4}{\sqrt3a^2}=7.83\times10^{14}\ \mathrm{cm^{-2}}.
+\]
+\step{⑤ 检验} 如果原子均匀排开，每个原子占的体积是体密度的倒数，它的边长是体密度的 $-1/3$ 次方，面积则是 $-2/3$ 次方，所以面密度的量级应当是体密度的 $2/3$ 次方。体密度 $5\times10^{22}\,\mathrm{cm^{-3}}$ 的 $2/3$ 次方约 $1.4\times10^{15}\,\mathrm{cm^{-2}}$，三个结果都在这个量级，而且都比它小（晶面上的原子比平均排得稀）。
+\ans{$6.78\times10^{14}$、$9.59\times10^{14}$、$7.83\times10^{14}\,\mathrm{cm^{-2}}$。(110) 面最密。}
+\end{exam}
+
+\begin{exam}{硅三个晶向的原子线密度 \kj{1-1}{23}}\label{ex7:lines}
+\step{① 已知} 同上，$a=5.43\times10^{-8}\,\mathrm{cm}$，求 $\langle100\rangle$、$\langle110\rangle$、$\langle111\rangle$ 方向每厘米的原子数。
+\step{② 判断} 沿晶向取一个周期，数线上的原子。两端的原子同时是相邻周期的端点，被前后两段共用，所以各算 $1/2$。
+$\langle100\rangle$ 长 $a$，两端 2 个，共 1 个；$\langle110\rangle$ 是面对角线，长 $\sqrt2a$，两端加中间的面心，共 2 个；$\langle111\rangle$ 是体对角线，长 $\sqrt3a$，两端加距一端 $1/4$ 处的体内原子，共 2 个。
+\step{④ 代数}
+\[
+\langle100\rangle:\ \frac1a=1.84\times10^{7},\quad
+\langle110\rangle:\ \frac{2}{\sqrt2a}=2.60\times10^{7},\quad
+\langle111\rangle:\ \frac{2}{\sqrt3a}=2.13\times10^{7}\ \mathrm{cm^{-1}}.
+\]
+\step{⑤ 检验} 同上面的道理，线密度的量级应当是体密度的 $1/3$ 次方，约 $3.7\times10^{7}\,\mathrm{cm^{-1}}$，三个结果同一量级而略小，合理。
+\ans{$1.84\times10^{7}$、$2.60\times10^{7}$、$2.13\times10^{7}\,\mathrm{cm^{-1}}$。}
+\end{exam}
+
+\noindent\textbf{同类题速查}：体心立方 (110) 面，$a=5\,\textup{\AA}$，面密度 $2/(\sqrt2a^2)=5.66\times10^{14}\,\mathrm{cm^{-2}}$，\pageref{ex:bcc110}。
+
+% =====================================================================
+\section{能带}\label{sec:ex-band}
+
+\subsection{能级间距的估算}
+\rdq{能级间距估算题}
+这类题属于第 2 章能带，题干的信号词是 $10^{20}$ 个原子、允带宽度 1 eV、速度增加 1 cm/s。题目想让你说明的是：一个带里的能级多到相邻能级只差 $10^{-20}\,\mathrm{eV}$ 的量级，比电子速度稍微一变带来的能量变化还要小得多，所以能带可以当作\textbf{准连续}。要交的是两个数和一句结论。详见\pageref{sec:split}。
+\erdq
+
+\begin{exam}{能级间距与动能增量 \kj{1-2}{10}，\kj{1-2}{16}}\label{ex7:spacing}
+$10^{20}$ 个单电子原子组成的系统，允带宽 $1\,\mathrm{eV}$，(1) 每个电子占一个能级、能级等距，相邻能级差多少？(2) 电子速度 $10^7\,\mathrm{cm/s}$，速度增加 $1\,\mathrm{cm/s}$，动能增加多少？(3) 讨论延伸：每个能级放两个自旋相反的电子，能级间距又是多少？
+
+\step{(1)} $10^{20}$ 个能级平分 $1\,\mathrm{eV}$，所以 $\Delta E=1/10^{20}=10^{-20}\,\mathrm{eV}$。
+\step{(2)} 由 $E=\frac12m_0v^2$ 得 $\Delta E\approx m_0v\,\Delta v$：速度从 $v$ 变到 $v+\Delta v$，平方展开后多出 $2v\Delta v+\Delta v^2$，$\Delta v$ 远小于 $v$，平方项可以扔掉，乘上 $\frac12m_0$ 就是这个式子。换成 SI 制，$v=10^5\,\mathrm{m/s}$，$\Delta v=0.01\,\mathrm{m/s}$，
+\[
+\Delta E=9.11\times10^{-31}\times10^{5}\times0.01=9.11\times10^{-28}\,\mathrm J=5.7\times10^{-9}\,\mathrm{eV}.
+\]
+\step{(3)} 每个能级放两个电子，$10^{20}$ 个电子只需要 $5\times10^{19}$ 个能级，间距为 $1/(5\times10^{19})=2\times10^{-20}\,\mathrm{eV}$。
+\step{结论} 速度只变 $1\,\mathrm{cm/s}$，能量的变化就比能级间距大 $10^{11}$ 倍。电子在带内可以几乎连续地改变能量，所以能带是准连续的。
+\ans{$10^{-20}\,\mathrm{eV}$；$5.7\times10^{-9}\,\mathrm{eV}$；$2\times10^{-20}\,\mathrm{eV}$；准连续。}
+\end{exam}
+
+\subsection{无限深势阱}
+\rdq{无限深势阱}
+这类题也属于第 2 章，信号词是势阱、宽度 $a$、能级。按解薛定谔方程的五步法（\pageref{sec:qm-steps}）来做：势阱内 $V=0$，解出来是正弦，再让边界上的波函数为零，就得到 $k=n\pi/a$，$E_n=\frac{\hbar^2k^2}{2m_0}=\frac{n^2h^2}{8m_0a^2}$。要交的是 $E_n$ 的式子和数值。详见\pageref{sec:well}。
+\erdq
+
+\begin{exam}{1 nm 势阱中的电子能级}\label{ex7:well}
+电子处在宽 $a=1\,\mathrm{nm}$ 的一维无限深势阱中，求最低三个能级。
+
+\step{③ 公式} $E_n=\dfrac{n^2h^2}{8m_0a^2}$，$n=1,2,3,\dots$
+\step{④ 代数}
+\[
+E_1=\frac{(6.625\times10^{-34})^2}{8\times9.11\times10^{-31}\times(10^{-9})^2}
+=6.02\times10^{-20}\,\mathrm J=0.376\,\mathrm{eV}.
+\]
+$E_2=4E_1=1.50\,\mathrm{eV}$，$E_3=9E_1=3.39\,\mathrm{eV}$（用没四舍五入的 $E_1$ 乘 9）。
+\step{⑤ 检验} 能级间距 $\sim0.1\sim1\,\mathrm{eV}$，远大于室温的 $\kT$，所以纳米尺度的结构里\textbf{量子化效应很显著}，量子点和多孔硅能发光就是这个道理（\pageref{sec:band-tune}）。
+\ans{$0.376$、$1.50$、$3.39\,\mathrm{eV}$。}
+\end{exam}
+
+\subsection{克龙尼克-潘纳模型求禁带宽度}
+\rdq{克龙尼克-潘纳模型求禁带宽度}
+这类题同样属于第 2 章，信号词是 $P'$、$ka=\pi$ 处的禁带宽度。题目要你用 KP 方程
+\[
+f(\alpha a)\equiv P'\frac{\sin\alpha a}{\alpha a}+\cos\alpha a=\cos ka,\qquad \alpha^2=\frac{2m_0E}{\hbar^2}
+\]
+在 $\cos ka=-1$ 处找出\textbf{满足等式的两个相邻的 $\alpha a$}，各自换回能量，相减就是禁带宽度。这个方程没有解析解，要用二分法或图解法。KP 模型是怎么来的，见\pageref{sec:kp}。
+\erdq
+
+\begin{exam}{$P'=8$，$a=4.5\,\textup{\AA}$，求 $ka=\pi$ 处的禁带宽度 \kj{1-2}{63}}\label{ex7:kp}
+\step{② 判断} $ka=\pi$ 即 $\cos ka=-1$，要解 $8\frac{\sin x}{x}+\cos x=-1$，其中 $x=\alpha a$。
+先弄清根大概在哪。在 $0<x<\pi$ 内 $\sin x>0$，所以第一项是正的，$f(x)>\cos x\ge-1$，等式不成立；到 $x=\pi$ 处 $\sin\pi=0$，$f=-1$，等式成立，这里是\textbf{第一允带的顶}。$x$ 再稍大于 $\pi$ 时 $\sin x<0$，$f<-1$，落在禁带里；$f$ 再次回到 $-1$ 的地方就是\textbf{第二允带的底}。用二分法解 $8\frac{\sin x}{x}+\cos x+1=0$ 在 $(\pi,2\pi)$ 内的根，得到 $x_2=5.141$。
+
+二分法的做法是：找一个区间，左端函数值和右端函数值一正一负，根就夹在中间；取中点算一次函数值，留下仍然一正一负的那一半，如此反复，每次把区间砍掉一半，算二三十次就够精确了。
+\step{③ 公式} 由 $\alpha^2=2m_0E/\hbar^2$ 和 $x=\alpha a$ 反解出能量，$E=\dfrac{\hbar^2x^2}{2m_0a^2}$；禁带宽度是第二允带底减第一允带顶，$E_g=E(x_2)-E(\pi)$。
+\step{④ 代数} $\dfrac{\hbar^2}{2m_0a^2}=\dfrac{(1.054\times10^{-34})^2}{2\times9.11\times10^{-31}\times(4.5\times10^{-10})^2}=3.011\times10^{-20}\,\mathrm J$，
+\[
+E_1=3.011\times10^{-20}\times\pi^2=2.97\times10^{-19}\,\mathrm J,\qquad
+E_2=3.011\times10^{-20}\times5.141^2=7.96\times10^{-19}\,\mathrm J,
+\]
+\[
+E_g=\frac{(7.96-2.97)\times10^{-19}}{1.6\times10^{-19}}=3.12\,\mathrm{eV}.
+\]
+\step{⑤ 检验} 用同样的办法可以算出第一允带底（$\cos ka=1$，解 $8\frac{\sin x}{x}+\cos x=1$，得 $x_0=2.529$，$E_0=1.20\,\mathrm{eV}$），于是第一允带宽 $1.86-1.20=0.66\,\mathrm{eV}$，比禁带窄。$P'$ 越大（势垒越强），\textbf{允带越窄、禁带越宽}，这与紧束缚的图像一致。
+\ans{$E_g\approx3.1\,\mathrm{eV}$（第一允带顶 $1.86\,\mathrm{eV}$，第二允带底 $4.97\,\mathrm{eV}$）。}
+\end{exam}
+
+\begin{warn}[KP 题的三个坑]
+\begin{itemize}
+\item $\alpha a$ 的根不能用 $\cos ka=-1$ 直接反解。等号右边固定以后，左边是超越方程，只能数值求解或者作图。
+\item 第一允带的顶恰好在 $\alpha a=\pi$，这是 $\sin\pi=0$ 带来的巧合，不是近似；第二允带底要真的去解。
+\item $\hbar$ 与 $h$ 别混，$E=\hbar^2\alpha^2/2m_0$ 用的是 $\hbar$。课件里的 $k$ 有时按 $2\pi/\lambda$ 定义，有时按 $1/\lambda$ 定义（\pageref{sec:free-e}），KP 方程里的 $k$ 是 $2\pi/\lambda$ 的那一种。
+\end{itemize}
+\end{warn}
+
+% =====================================================================
+\section{有效质量、空穴与回旋共振}\label{sec:ex-mass}
+
+\subsection{由 $E(k)$ 求禁带、有效质量和动量变化}
+\rdq{给出 $E(k)$ 求禁带、有效质量、动量变化}
+这类题属于第 3 章有效质量，信号词是给出导带和价带的 $E(k)$ 表达式、禁带宽度、有效质量、准动量变化。做法是依次完成四步：\textbf{求极值点}（$\dd E/\dd k=0$）$\to$ 两个极值相减得到 $\Eg$ $\to$ 用二阶导求 $m^*=\hbar^2/(\dd^2E/\dd k^2)$ $\to$ 算出 $\hbar\Delta k$，它就是准动量的变化。价带顶的电子有效质量为负，空穴有效质量取它的相反数。详见\pageref{sec:mass-def}。
+\erdq
+
+\begin{exam}{一维晶格的能带（刘恩科习题 1-1 改 $a$）}\label{ex7:liu11}
+原题 $a=0.314\,\mathrm{nm}$ 的解答在\pageref{ex:mass-liu11}，这里换成 $a=0.25\,\mathrm{nm}$ 再做一遍，可以用来自测。\par
+晶格常数 $a=0.25\,\mathrm{nm}$ 的一维晶格，导带和价带极值附近的能带为
+\[
+\Ec(k)=\frac{\hbar^2k^2}{3m_0}+\frac{\hbar^2(k-k_1)^2}{m_0},\qquad
+\Ev(k)=\frac{\hbar^2k_1^2}{6m_0}-\frac{3\hbar^2k^2}{m_0},\qquad k_1=\frac{\pi}{a}.
+\]
+求：(1) 禁带宽度；(2) 导带底电子有效质量；(3) 价带顶电子有效质量；(4) 价带顶电子跃迁到导带底时准动量的变化。
+
+\step{(1) 极值点} 导带底是 $\Ec(k)$ 的最低点，价带顶是 $\Ev(k)$ 的最高点，都在一阶导数为零处，禁带宽度就是两者之差。$\dfrac{\dd\Ec}{\dd k}=\dfrac{2\hbar^2k}{3m_0}+\dfrac{2\hbar^2(k-k_1)}{m_0}=0\Rightarrow k=\dfrac34k_1$，
+代回 $\Ec(k)$，第一项是 $\frac{9}{16}k_1^2$ 除以 3，第二项是 $(-\frac14k_1)^2$，于是
+$\Ec^{\min}=\dfrac{\hbar^2k_1^2}{m_0}\left(\dfrac{3}{16}+\dfrac1{16}\right)=\dfrac{\hbar^2k_1^2}{4m_0}$。
+价带由 $\dfrac{\dd\Ev}{\dd k}=-\dfrac{6\hbar^2k}{m_0}=0\Rightarrow k=0$，得 $\Ev^{\max}=\dfrac{\hbar^2k_1^2}{6m_0}$。于是
+\[
+\Eg=\frac{\hbar^2k_1^2}{m_0}\left(\frac14-\frac16\right)=\frac{\hbar^2k_1^2}{12m_0}.
+\]
+代入 $k_1=\pi/(2.5\times10^{-10})=1.257\times10^{10}\,\mathrm{m^{-1}}$，得 $\dfrac{\hbar^2k_1^2}{m_0}=1.93\times10^{-18}\,\mathrm J$，$\Eg=1.61\times10^{-19}\,\mathrm J=1.00\,\mathrm{eV}$。
+\step{(2)} 有效质量由能带在极值处的弯曲程度决定，弯得越厉害（二阶导数越大），有效质量越小。$\dfrac{\dd^2\Ec}{\dd k^2}=\dfrac{2\hbar^2}{3m_0}+\dfrac{2\hbar^2}{m_0}=\dfrac{8\hbar^2}{3m_0}$，$\men=\dfrac{\hbar^2}{\dd^2\Ec/\dd k^2}=\dfrac38m_0$。
+\step{(3)} $\dfrac{\dd^2\Ev}{\dd k^2}=-\dfrac{6\hbar^2}{m_0}$，价带顶电子有效质量 $-\dfrac16m_0$（空穴有效质量 $+\dfrac16m_0$）。
+\step{(4)} $\Delta(\hbar k)=\hbar\left(\dfrac34k_1-0\right)=0.75\times1.054\times10^{-34}\times1.257\times10^{10}=9.93\times10^{-25}\,\mathrm{kg\,m/s}$。
+\step{⑤ 检验} 导带底不在 $k=0$，价带顶却在 $k=0$，跃迁要改变准动量，所以这是\textbf{间接带隙}（\pageref{sec:direct}），跃迁需要声子参与。
+\ans{$\Eg=1.00\,\mathrm{eV}$；$\men=0.375m_0$；$-0.167m_0$（空穴 $+0.167m_0$）；$9.93\times10^{-25}\,\mathrm{kg\,m/s}$。}
+\end{exam}
+
+\subsection{回旋共振}
+\rdq{回旋共振}
+这类题也属于第 3 章，信号词是磁场 $B$ 沿某晶向、共振频率、吸收峰。各向同性时 $\omega_c=qB/m^*$；硅的等能面却是 6 个沿 $\langle100\rangle$ 的旋转椭球，有效质量要用
+\[
+\frac{1}{m^*}=\sqrt{\frac{m_t\sin^2\theta+m_l\cos^2\theta}{m_t^2m_l}},
+\]
+来算，$\theta$ 是磁场与椭球长轴的夹角。\textbf{有几种不同的 $\cos^2\theta$，就有几个吸收峰}。详见\pageref{sec:cyclotron}、\pageref{sec:peaks}。
+\erdq
+
+\begin{exam}{硅的回旋共振：有效质量、峰数与频率}\label{ex7:cyc}
+硅 $m_l=0.98m_0$，$m_t=0.19m_0$。(1) $B$ 沿 [111]、[110]、[100] 时各有几个吸收峰，对应的 $m^*$ 是多少？(2) $B=0.1\,\mathrm T$ 沿 [111] 时共振频率是多少？
+
+\step{(1)} 6 个椭球的长轴是 $\pm[100]$、$\pm[010]$、$\pm[001]$，正负同轴的算一对。磁场方向 $(l,m,n)$ 与 $[100]$ 的夹角余弦是 $l$，其余两对依此类推。$\cos^2\theta$ 相同的椭球算出的 $m^*$ 相同，共振频率也相同，吸收峰叠在一起，所以\textbf{数峰只要数有几种不同的 $\cos^2\theta$}。结果如下表：
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$B$ 方向 & 三对椭球的 $\cos^2\theta$ & 峰数 & $m^*/m_0$\\ \midrule
+$[111]$ & $1/3,\ 1/3,\ 1/3$ & 1 & 0.279\\
+$[110]$ & $1/2,\ 1/2,\ 0$ & 2 & 0.246（4 个椭球），0.432（2 个）\\
+$[100]$ & $1,\ 0,\ 0$ & 2 & 0.190（2 个），0.432（4 个）\\
+一般方向 & 三个不同的值 & 3 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+以 [111] 为例，$m_t\sin^2\theta+m_l\cos^2\theta=0.19\times\frac23+0.98\times\frac13=0.453$，$m_t^2m_l=0.0354$，$1/m^*=\sqrt{12.8}=3.58$，$m^*=0.279m_0$。
+\step{(2)} $f_c=\dfrac{qB}{2\pi m^*}=\dfrac{1.6\times10^{-19}\times0.1}{2\pi\times0.279\times9.11\times10^{-31}}=1.0\times10^{10}\,\mathrm{Hz}$。
+\ans{[111] 一个峰（$0.279m_0$），[110] 两个，[100] 两个，一般方向三个；$f_c\approx10\,\mathrm{GHz}$，微波波段。}
+\end{exam}
+
+\begin{warn}[$\theta=0$ 时有效质量是 $m_t$，不是 $m_l$]
+直觉上容易以为磁场沿长轴时有效质量就该是 $m_l$。其实 $B$ 平行于椭球长轴时，\textbf{电子是在垂直于长轴的平面里转圈}，这个平面里两个方向都是 $m_t$，所以 $m^*=m_t$。代公式也一样：$\cos^2\theta=1$ 给出 $1/m^*=\sqrt{m_l/(m_t^2m_l)}=1/m_t$。
+\end{warn}
+
+\noindent\textbf{同类题速查}：
+E-k 曲线哪条有效质量大（课件讨论题），\pageref{ex:mass-discuss}；
+硅、锗 300 K 的 $\Eg$（Varshni），$1.125$、$0.663\,\mathrm{eV}$，\pageref{ex:varshni}；
+回旋共振数值，\pageref{ex:cyclotron-num}；
+吸收峰数目，\pageref{ex:peaks}。
+
+% =====================================================================
+\section{杂质能级}\label{sec:ex-impurity}
+
+\rdq{类氢模型估电离能}
+这类题属于第 4 章杂质能级，信号词是类氢、电离能、玻尔半径、介电常数。办法是拿氢原子的结果 $13.6\,\mathrm{eV}$、$0.53\,\textup{\AA}$ 来改，\textbf{把电子质量换成有效质量，把真空换成介质}。氢原子的电离能正比于电子质量、反比于介电常数的平方，玻尔半径则反比于质量、正比于介电常数，所以按比例改就是：
+\[
+\Delta\ED=13.6\,\mathrm{eV}\times\frac{m_{\mathrm c}/m_0}{\varepsilon_r^2},\qquad r=0.53\,\textup{\AA}\times\frac{\varepsilon_r}{m_{\mathrm c}/m_0}.
+\]
+详见\pageref{sec:hydrogenic}。
+\erdq
+
+\begin{exam}{硅、锗施主的电离能和束缚半径}\label{ex7:hyd}
+Si：$m_{\mathrm c}=0.26m_0$，$\varepsilon_r=11.7$；Ge：$m_{\mathrm c}=0.12m_0$，$\varepsilon_r=16$（$m_{\mathrm c}$ 是电导有效质量）。
+
+\step{④ 代数}
+Si：$\Delta\ED=13.6\times0.26/11.7^2=0.0258\,\mathrm{eV}$，$r=0.53\times11.7/0.26=23.8\,\textup{\AA}$。
+Ge：$\Delta\ED=13.6\times0.12/16^2=0.0064\,\mathrm{eV}$。
+\step{⑤ 检验} 实测 Si 中 P、As、Sb 的电离能为 $0.039\sim0.049\,\mathrm{eV}$，Ge 中约 $0.01\,\mathrm{eV}$（\pageref{tab:consts}），量级是对的。束缚半径约 4 个晶格常数，电子轨道跨过许多原子，所以用宏观介电常数是合理的。
+\ans{Si 约 $0.026\,\mathrm{eV}$、$24\,\textup{\AA}$；Ge 约 $0.006\,\mathrm{eV}$。都比 $\Eg$ 小得多，是浅能级。电离能只有一两个 $\kT$，再加上导带的有效状态（约 $10^{19}\,\mathrm{cm^{-3}}$）比施主多得多，电子上去以后很少回来，所以室温下几乎全部电离（判据见\pageref{fml:strong}）。}
+\end{exam}
+
+\begin{warn}[这里的有效质量用哪个]
+类氢模型里该用\textbf{电导有效质量} $m_{\mathrm c}$（硅约 $0.26m_0$），而不是态密度有效质量 $\mdn=1.08m_0$。题目给了就照题目的值，没给时要说明取值。
+\end{warn}
+
+\noindent\textbf{同类题速查}：为什么不同杂质电离能接近，\pageref{ex:why-same}；补偿的有效掺杂，\pageref{ex:compensation}；硅中 P 的类氢估算，\pageref{ex:hydrogenic-si}。
+
+% =====================================================================
+\section{平衡统计}\label{sec:ex-stat}
+
+\subsection{态密度}
+\rdq{态密度题}
+这类题属于第 5 章平衡统计，信号词是状态数、单位能量间隔、$\Ec$ 到 $\Ec+\kT$ 之间。办法是先写出 $g_c(E)=4\pi V\frac{(2\men)^{3/2}}{h^3}(E-\Ec)^{1/2}$（四步法推导见\pageref{sec:dos}），再对能量积分。
+\erdq
+
+\begin{exam}{$\Ec$ 到 $\Ec+\kT$ 之间的状态数 \kj{3-1}{16}}\label{ex7:dos}
+导出单位体积内能量在 $\Ec$ 与 $\Ec+\kT$ 之间的状态总数，并对 Si（$\mdn=1.08m_0$，300 K）算出数值，再与 $\Nc$ 比较。
+
+\step{③ 公式} 态密度是单位能量间隔里的状态数，要求一段能量范围里的总数，就把它对这段能量积分。被积函数里只有 $(E-\Ec)^{1/2}$ 随能量变，它的积分是 $\frac23(E-\Ec)^{3/2}$，从 $\Ec$ 积到 $\Ec+\kT$ 得 $\frac23(\kT)^{3/2}$，整理后
+\[
+N=\int_{\Ec}^{\Ec+\kT}\frac{4\pi(2\mdn)^{3/2}}{h^3}(E-\Ec)^{1/2}\dd E
+=\frac{8\pi}{3}\left(\frac{2\mdn\kT}{h^2}\right)^{3/2}.
+\]
+\step{④ 代数} $\kT=0.0259\times1.6\times10^{-19}\,\mathrm J$，$\mdn=1.08\times9.11\times10^{-31}\,\mathrm{kg}$，
+$N=2.12\times10^{25}\,\mathrm{m^{-3}}=2.12\times10^{19}\,\mathrm{cm^{-3}}$。
+\step{⑤ 比较} $\Nc=2\left(\frac{2\pi\mdn\kT}{h^2}\right)^{3/2}$，两者之比 $\dfrac{N}{\Nc}=\dfrac{4}{3\sqrt\pi}=0.752$，\textbf{与温度、材料都无关}。$\Nc$ 可以理解为把导带里有用的状态都折算到 $\Ec$ 这一个能级上的等效状态数，所以它和 $\Ec$ 往上一个 $\kT$ 内的真实状态数是同一量级。
+\ans{$N=\frac{8\pi}{3}(2\mdn\kT/h^2)^{3/2}$；Si 为 $2.1\times10^{19}\,\mathrm{cm^{-3}}$，约为 $\Nc$ 的 0.75 倍。}
+\end{exam}
+
+\begin{exam}{自由电子在 0 到 1 eV 之间的状态数}\label{ex7:dos1ev}
+$\men=m_0$，求单位体积内从带底到带底以上 $1\,\mathrm{eV}$ 的状态数。
+
+积分得 $N=\dfrac{4\pi(2m_0)^{3/2}}{h^3}\cdot\dfrac23E^{3/2}$，代入 $E=1.6\times10^{-19}\,\mathrm J$，得 $4.5\times10^{27}\,\mathrm{m^{-3}}=4.5\times10^{21}\,\mathrm{cm^{-3}}$。
+\ans{$4.5\times10^{21}\,\mathrm{cm^{-3}}$，比原子密度 $5\times10^{22}$ 小一个量级。}
+\end{exam}
+
+\subsection{费米分布}
+\rdq{费米分布题}
+这类题也属于第 5 章，信号词是占据几率、费米能级位于何处、$\EF+\kT$。\textbf{整类题只用一个式子} $f(E)=\dfrac{1}{1+\ee^{(E-\EF)/\kT}}$，空穴（空态）的几率是 $1-f$。把题目条件翻译成关于 $E-\EF$ 的等式，就能解出来。详见\pageref{sec:fermi}。
+\erdq
+
+\begin{exam}{费米分布三问 \kj{3-1}{35}，\kj{3-1}{36}}\label{ex7:fermi}
+(1) 导带底 $\Ec$ 被电子占据的几率等于价带顶 $\Ev$ 空着的几率，$\EF$ 在哪？
+(2) $T>0$，能量恰为 $\EF$ 的状态被占据的几率？
+(3) $\EF=\Ec$ 时，$\Ec+\kT$ 处的占据几率？
+(4) 若 $\Ec+\kT$ 处被占与空着的几率相等，$\EF$ 在哪？
+(5) $E-\EF=5\kT$ 时占据几率多少？
+
+\step{(1)} $f(\Ec)=1-f(\Ev)$，即 $\dfrac{1}{1+\ee^{(\Ec-\EF)/\kT}}=\dfrac{1}{1+\ee^{(\EF-\Ev)/\kT}}$，得 $\Ec-\EF=\EF-\Ev$，$\EF=\dfrac{\Ec+\Ev}{2}$，在禁带中线。
+\step{(2)} $f(\EF)=\dfrac{1}{1+1}=\dfrac12$。
+\step{(3)} $\EF=\Ec$ 时，$\Ec+\kT$ 处的 $E-\EF$ 恰好是一个 $\kT$，指数为 1，$f=\dfrac{1}{1+\ee}=0.269$。
+\step{(4)} 占据与空着的几率相等，就是 $f=\frac12$，所以 $\EF=\Ec+\kT$，这时费米能级进了导带，已经简并。
+\step{(5)} $f=\dfrac{1}{1+\ee^5}=0.0067$，不到百分之一，所以常说 $E-\EF>5\kT$ 时状态基本是空的。
+\ans{禁带中线；$1/2$；$0.269$；$\Ec+\kT$；$0.0067$。}
+\end{exam}
+
+\subsection{已知 $\EF$ 求浓度，或求 $\nit$}
+\rdq{已知 $\EF$ 求浓度，或求 $\nit$}
+这类题属于第 5 章，只要是非简并的情况，就用
+\[
+n_0=\Nc\ee^{-(\Ec-\EF)/\kT},\quad p_0=\Nv\ee^{-(\EF-\Ev)/\kT},\quad \nit=\sqrt{\Nc\Nv}\,\ee^{-\Eg/2\kT},\quad \Nc,\Nv\propto T^{3/2}.
+\]
+换温度时有三样东西都要跟着换：$\kT$、$\Nc\Nv$ 的 $T^{3/2}$ 因子，以及指数。详见\pageref{sec:n0p0}、\pageref{sec:intrinsic}。
+\erdq
+
+\begin{exam}{已知 $\EF$ 位置求 $n_0,p_0$ \kj{3-2}{16}}\label{ex7:givenef}
+300 K 的 Si，$\Nc=2.8\times10^{19}$，$\Nv=1.04\times10^{19}\,\mathrm{cm^{-3}}$，$\Eg=1.12\,\mathrm{eV}$，$\EF$ 在导带底下 $0.25\,\mathrm{eV}$。
+
+$n_0=2.8\times10^{19}\ee^{-0.25/0.0259}=1.8\times10^{15}\,\mathrm{cm^{-3}}$；由 $\EF-\Ev=1.12-0.25=0.87\,\mathrm{eV}$ 得 $p_0=1.04\times10^{19}\ee^{-0.87/0.0259}=2.7\times10^{4}\,\mathrm{cm^{-3}}$。
+\step{⑤ 检验} $\Ec-\EF=0.25\,\mathrm{eV}\gg2\kT$，非简并的假设成立；$n_0p_0=4.9\times10^{19}$，开方得 $7\times10^{9}$，与按这组参数算出的 $\nit$ 一致。
+\ans{$n_0=1.8\times10^{15}$，$p_0=2.7\times10^{4}\,\mathrm{cm^{-3}}$。$\EF$ 只挪了零点几 eV，两者就相差约 11 个数量级。}
+\end{exam}
+
+\begin{exam}{GaAs 在 300 K 与 450 K 的本征载流子浓度 \kj{3-2}{15}}\label{ex7:gaasni}
+300 K 时 $\Nc=4.7\times10^{17}$，$\Nv=7.0\times10^{18}\,\mathrm{cm^{-3}}$，都正比于 $T^{3/2}$；$\Eg=1.42\,\mathrm{eV}$ 不随温度变。
+
+300 K：$\nit^2=4.7\times10^{17}\times7.0\times10^{18}\times\ee^{-1.42/0.0259}=5.1\times10^{12}$，$\nit=2.26\times10^{6}\,\mathrm{cm^{-3}}$。\\
+450 K：$\kT$ 正比于温度，$\kT=0.0259\times\frac{450}{300}=0.03885\,\mathrm{eV}$；$\Nc$、$\Nv$ 各正比于 $T^{3/2}$，乘积正比于 $T^3$，所以要乘 $(450/300)^3=1.5^3$：
+$\nit^2=4.7\times10^{17}\times7.0\times10^{18}\times1.5^{3}\times\ee^{-1.42/0.03885}=1.48\times10^{21}$，$\nit=3.85\times10^{10}\,\mathrm{cm^{-3}}$。
+\ans{$2.3\times10^{6}$ 与 $3.9\times10^{10}\,\mathrm{cm^{-3}}$，升温 150 K，$\nit$ 涨了四个数量级。}
+\end{exam}
+
+\begin{exam}{本征费米能级偏离禁带中线多少 \kj{3-2}{14}}\label{ex7:ei}
+Si，$\mdn=1.08m_0$，$\mdp=0.56m_0$，300 K。
+
+本征时电子和空穴一样多，可是导带的有效状态数 $\Nc$ 比价带的 $\Nv$ 大（因为 $\mdn>\mdp$），$\Ei$ 要稍往下挪才能让两者相等。第 5 章给出的偏移量是
+$\Ei-E_{\mathrm{mid}}=\dfrac34\kT\ln\dfrac{\mdp}{\mdn}=\dfrac34\times0.0259\times\ln\dfrac{0.56}{1.08}=-0.0128\,\mathrm{eV}$。
+\ans{在禁带中线下方 $12.8\,\mathrm{meV}$，相对半个禁带 $560\,\mathrm{meV}$ 可以忽略。}
+课件这道题取 $\mdp=0.56m_0$，和同一课件参数表里硅的 $0.59m_0$（\pageref{sec:n0p0}）不一致；用 0.59 算得 $-11.7\,\mathrm{meV}$，结论不变。
+\end{exam}
+
+\subsection{已知掺杂求 $n_0,p_0,\EF$}
+\rdq{已知掺杂求 $n_0,p_0,\EF$：先判断温区}
+这类题属于第 5 章，也是最常考的一类，信号词是掺 P（As）浓度、掺 B、室温、低温、高温、全部电离吗。\textbf{决定用哪套公式的是两个比较}。
+
+第一个比较是\textbf{杂质电离得完吗}。室温、$\ND\lesssim10^{17}$ 时一般全电离（强电离区），$n_0=\ND$；$\ND$ 接近 $\Nc$ 或温度很低时，就要用完整的电中性方程。第二个比较是\textbf{本征激发压得住吗}。$\nit\ll\ND$ 时可以忽略本征激发；$\nit$ 与 $\ND$ 可比时用 $n_0=\frac{\ND}{2}+\sqrt{\frac{\ND^2}{4}+\nit^2}$；$\nit\gg\ND$ 时就进入了本征区。
+
+算完以后要\textbf{回头检验}电离比例。四个温区的公式见\pageref{sec:n-regions}，补偿见\pageref{sec:compensated}。
+\erdq
+
+\begin{exam}{室温强电离：先假设，再检验}\label{ex7:strong}
+Si 掺 P，$\ND=10^{16}\,\mathrm{cm^{-3}}$，$\Delta\ED=0.044\,\mathrm{eV}$，300 K，$\Nc=2.8\times10^{19}$，$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$。求 $n_0,p_0,\EF$，并检验强电离假设。
+
+\step{② 判断} 先假设杂质全电离，且本征激发可以忽略（$\nit\ll\ND$）。这只是一个假设，好处是计算最简单，\textbf{算完再回头检验它对不对}。
+\step{④ 代数} 全电离时每个施主贡献一个电子，$n_0=\ND=10^{16}$；少子由 $n_0p_0=\nit^2$ 得 $p_0=\nit^2/n_0=2.25\times10^{4}\,\mathrm{cm^{-3}}$；把 $n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$ 取对数反解，
+$\Ec-\EF=\kT\ln\dfrac{\Nc}{\ND}=0.0259\ln(2800)=0.206\,\mathrm{eV}$。
+\step{⑤ 检验} 检验的办法是用算出的 $\EF$ 去算施主上还剩多少电子。施主能级在导带底下 $\Delta\ED$ 处，所以 $\ED-\EF=0.206-0.044=0.162\,\mathrm{eV}$，约 6.25 个 $\kT$。施主上仍有电子（未电离）的比例为
+\[
+\frac{n_D}{\ND}=\frac{1}{1+\frac12\ee^{(\ED-\EF)/\kT}}=\frac{1}{1+\frac12\ee^{6.25}}=0.0039,
+\]
+也就是电离了 99.6\%，假设成立。
+\ans{$n_0=10^{16}$，$p_0=2.3\times10^{4}\,\mathrm{cm^{-3}}$，$\EF$ 在导带底下 $0.21\,\mathrm{eV}$。}
+\end{exam}
+
+\begin{exam}{掺杂太重时强电离不成立}\label{ex7:incomplete}
+同上，但 $\ND=10^{18}\,\mathrm{cm^{-3}}$。
+
+\step{② 先照搬强电离} $\Ec-\EF=0.0259\ln28=0.0863\,\mathrm{eV}$，$\ED-\EF=0.042\,\mathrm{eV}$，未电离比例为 $\dfrac{1}{1+\frac12\ee^{0.042/0.0259}}=0.28$，也就是有 28\% 没电离，\textbf{与全电离的假设自相矛盾}。第 5 章的 $D_-$ 公式（\pageref{fml:strong}）把分母里的 1 也扔掉了，所以给出更大的 39\%；这里不扔 1 得 28\%；两者都还假设 $n_0=\ND$，自洽的解在下一步。
+\step{③ 用完整电中性方程} 既然不能假设全电离，就老老实实写电中性：导带电子全部来自电离了的施主，本征激发仍可忽略，于是 $n_0=n_D^+$。电离施主数等于施主总数乘上电离的比例，而电离比例里的 $\EF$ 又可以用 $n_0$ 表示出来，这样方程里就只剩一个未知数 $n_0$：
+\[
+n_0=\frac{\ND}{1+2\ee^{(\EF-\ED)/\kT}},\qquad \ee^{(\EF-\ED)/\kT}=\frac{n_0}{\Nc}\ee^{\Delta\ED/\kT}.
+\]
+第二个式子是因为 $\EF-\ED=(\EF-\Ec)+\Delta\ED$，而 $\ee^{(\EF-\Ec)/\kT}=n_0/\Nc$。记 $X=\ee^{\Delta\ED/\kT}/\Nc$，第一个式子变成 $n_0(1+2Xn_0)=\ND$，整理得 $2Xn_0^2+n_0-\ND=0$，这是 $n_0$ 的一元二次方程，取正根，解出
+\[
+n_0=\frac{-1+\sqrt{1+8X\ND}}{4X}=7.69\times10^{17}\,\mathrm{cm^{-3}},\qquad
+\Ec-\EF=\kT\ln\frac{\Nc}{n_0}=0.093\,\mathrm{eV}.
+\]
+\ans{只电离了约 77\%，$n_0\approx7.7\times10^{17}\,\mathrm{cm^{-3}}$。$\ND$ 接近 $\Nc$ 时不能默认全电离。}
+\end{exam}
+
+\begin{exam}{低温弱电离区（冻析）}\label{ex7:freeze}
+同一块 Si，$\ND=10^{16}\,\mathrm{cm^{-3}}$，温度降到 50 K。求 $n_0$ 与 $\EF$。
+
+\step{② 判断} 50 K 时 $\kT=0.0259\times\frac{50}{300}=0.00432\,\mathrm{eV}$，比 $\Delta\ED$ 小一个量级。电子要从施主跳上导带，得从热运动里借到 $\Delta\ED$ 这么多能量，而这时 $\Delta\ED$ 约是 10 个 $\kT$，借到的机会很小，可以预计\textbf{大部分施主没有电离}，所以用弱电离区公式。
+\step{④ 代数} 先把 $\Nc$ 换到 50 K，它正比于 $T^{3/2}$：$\Nc(50\,\mathrm K)=2.8\times10^{19}\times(50/300)^{3/2}=1.91\times10^{18}\,\mathrm{cm^{-3}}$，
+\[
+n_0=\sqrt{\frac{\ND\Nc}{2}}\,\ee^{-\Delta\ED/2\kT}=5.97\times10^{14}\,\mathrm{cm^{-3}},
+\qquad
+\Ec-\EF=\frac{\Delta\ED}{2}-\frac{\kT}{2}\ln\frac{\ND}{2\Nc}=0.0348\,\mathrm{eV}.
+\]
+\step{⑤ 检验} 电离比例为 $n_0/\ND$，即 $6\%$，弱电离的假设成立；用上一题的完整二次方程算得 $5.80\times10^{14}$，两者只差 3\%。此时 $\EF$ 在 $\Ec$ 与 $\ED$ 之间。
+\ans{$n_0\approx6\times10^{14}\,\mathrm{cm^{-3}}$，$\EF$ 在导带底下约 $0.035\,\mathrm{eV}$。}
+\end{exam}
+
+\begin{exam}{多高温度进入本征区}\label{ex7:intrinsicT}
+Si 掺 $\ND=10^{15}\,\mathrm{cm^{-3}}$，取 $\Eg=1.12\,\mathrm{eV}$ 不变，300 K 的 $\Nc=2.8\times10^{19}$，$\Nv=1.04\times10^{19}$。求 $\nit=\ND$ 时的温度。
+
+要解的方程是 $\sqrt{\Nc\Nv}\left(\frac{T}{300}\right)^{3/2}\exp\!\left(-\frac{1.12}{2\times0.0259\times T/300}\right)=10^{15}$。指数随 $T$ 的变化远比 $T^{3/2}$ 剧烈，用二分法解得 $T\approx601\,\mathrm K$。
+\ans{约 $600\,\mathrm K$。掺杂越轻，进入本征区的温度越低，器件的最高工作温度也越低。}
+\end{exam}
+
+\begin{exam}{简并临界浓度 \kj{3-3}{49}}\label{ex7:degen}
+用弱电离区的 $\EF$ 公式估计：施主浓度多大时，$\EF$ 的最高点恰好碰到 $\Ec$？对 Si（$\Delta\ED=0.044\,\mathrm{eV}$，$\mdn=1.08m_0$）和 Ge（$0.012\,\mathrm{eV}$，$0.56m_0$）算出数值。
+
+\step{③} 弱电离区有 $\EF-\Ec=-\dfrac{\Delta\ED}{2}+\dfrac{\kT}{2}\ln\dfrac{\ND}{2\Nc}$，令它为 0 得 $\ND=2\Nc\ee^{\Delta\ED/\kT}$。这个式子的意思是：在某个温度下，掺到右边这么多，$\EF$ 就恰好碰到 $\Ec$。右边随温度先降后升，因为升温时 $\Nc\propto T^{3/2}$ 在增大，指数因子却在减小，低温时指数因子减得快，高温时 $T^{3/2}$ 占上风。
+
+右边的最低点就是\textbf{能让 $\EF$ 碰到 $\Ec$ 的最小掺杂}，掺得比它少，哪个温度都碰不到。对 $T^{3/2}\ee^{\Delta\ED/\kT}$ 取对数再对 $T$ 求导，令导数为零，得到 $\kT^*=\frac23\Delta\ED$，此时
+\[
+\ND^{\mathrm{crit}}=2\ee^{3/2}\Nc(T^*)=2.9\times10^{22}\left(\frac{\mdn}{m_0}\right)^{3/2}\left(\frac{\Delta\ED}{\mathrm{eV}}\right)^{3/2}\mathrm{cm^{-3}}.
+\]
+\step{④} Si：$\kT^*=0.0293\,\mathrm{eV}$，$\Nc(T^*)=3.4\times10^{19}$，$\ND^{\mathrm{crit}}=3.0\times10^{20}\,\mathrm{cm^{-3}}$。Ge：$\kT^*=0.0080\,\mathrm{eV}$，$\ND^{\mathrm{crit}}=1.6\times10^{19}\,\mathrm{cm^{-3}}$。
+\ans{Si $3\times10^{20}$，Ge $1.6\times10^{19}\,\mathrm{cm^{-3}}$。电离能小、有效质量小的材料更容易简并。}
+\end{exam}
+
+\noindent\textbf{同类题速查}：补偿的 $n_0,p_0,\EF$（Si，$\ND=3\times10^{16}$，$\NA=10^{16}$）：$n_0=2\times10^{16}$，$p_0=1.13\times10^{4}\,\mathrm{cm^{-3}}$，$\Ec-\EF=0.188\,\mathrm{eV}$，$\EF-\Ei=0.365\,\mathrm{eV}$，\pageref{ex:compensation}。
+
+% =====================================================================
+\section{非平衡载流子}\label{sec:ex-noneq}
+
+\subsection{光电导}
+\rdq{光电导}
+这类题属于第 6 章非平衡载流子，信号词是光照、附加电导率、电阻率变化。由 $\sigma=nq\mu_n+pq\mu_p$，光照只改变 $n,p$ 而不改变迁移率，所以 $\Delta\sigma=\dn\,q\mu_n+\dpp\,q\mu_p=\dpp\,q(\mu_n+\mu_p)$。详见\pageref{sec:photocond}，迁移率见\pageref{sec:drift}。
+\erdq
+
+\begin{exam}{n 型硅的附加光电导}\label{ex7:photo}
+n-Si，$\ND=1.5\times10^{15}\,\mathrm{cm^{-3}}$，光照产生 $\dn=\dpp=10^{14}\,\mathrm{cm^{-3}}$，$\mu_n=1350$，$\mu_p=480\,\mathrm{cm^2/(V\,s)}$。求暗电导率、附加电导率和相对变化。
+
+暗电导率只算多子电子，因为空穴只有 $\nit^2/n_0$ 那么少，贡献可以忽略；\textbf{附加电导率则两种载流子都要算}，因为光照是成对造出电子和空穴的。
+$\sigma_0\approx n_0q\mu_n=1.5\times10^{15}\times1.6\times10^{-19}\times1350=0.324\,\mathrm{S/cm}$；
+$\Delta\sigma=10^{14}\times1.6\times10^{-19}\times(1350+480)=0.0293\,\mathrm{S/cm}$；$\Delta\sigma/\sigma_0=9.0\%$。
+\step{⑤ 检验} $\dpp/n_0=0.067$，小注入成立。多子浓度只变了 7\%，少子浓度却从 $1.5\times10^{5}$ 涨到 $10^{14}$，变了 9 个数量级。
+\ans{$0.324$、$0.029\,\mathrm{S/cm}$，相对变化约 9\%。}
+\end{exam}
+
+\subsection{准费米能级}
+\rdq{准费米能级}
+这类题属于第 6 章，信号词是非平衡、准费米能级、$\EFn$、$\EFp$。电子和空穴各用自己的准费米能级去套平衡时的公式，$n=\nit\ee^{(\EFn-\Ei)/\kT}$，$p=\nit\ee^{(\Ei-\EFp)/\kT}$。小注入时\textbf{多子准费米能级几乎不动，少子准费米能级却挪得很远}。详见\pageref{sec:quasi-fermi}。
+\erdq
+
+\begin{exam}{准费米能级 \kj{5-1}{29}}\label{ex7:qf}
+300 K，n 型，$n_0=10^{15}$，$\nit=10^{10}$，$p_0=10^{5}\,\mathrm{cm^{-3}}$，注入 $\dn=\dpp=10^{13}\,\mathrm{cm^{-3}}$。
+
+$\EF-\Ei=\kT\ln\dfrac{n_0}{\nit}=0.2982\,\mathrm{eV}$；
+$\EFn-\Ei=\kT\ln\dfrac{n_0+\dn}{\nit}=0.2984\,\mathrm{eV}$；
+$\Ei-\EFp=\kT\ln\dfrac{p_0+\dpp}{\nit}=0.179\,\mathrm{eV}$。
+\ans{$\EFn$ 只比 $\EF$ 高 $0.2\,\mathrm{meV}$；$\EFp$ 跑到 $\Ei$ 下方 $0.179\,\mathrm{eV}$。$\EFn-\EFp=0.477\,\mathrm{eV}$ 衡量偏离平衡的程度。}
+\end{exam}
+
+\subsection{寿命与连续性方程的时间解}
+\rdq{寿命与连续性方程的时间解}
+这类题属于第 6 章，信号词是撤去光照、衰减到某个比例、突然受到光照、均匀。样品均匀又没有电场时，连续性方程只剩下 $\frac{\dd\dpp}{\dd t}=g-\frac{\dpp}{\tau}$。撤光时解为 $\dpp=\dpp(0)\ee^{-t/\tau}$，开光时解为 $\dpp=g\tau(1-\ee^{-t/\tau})$。详见\pageref{sec:lifetime}、\pageref{sec:cont-examples}。
+\erdq
+
+\begin{exam}{撤光后的衰减与开光后的建立 \kj{5-3}{43}，\kj{5-3}{44}}\label{ex7:time}
+(1) $\tau=10\,\mu\mathrm s$，撤去光照后多久 $\dpp$ 降到 1\%？
+(2) n-Si，$\ND=10^{15}\,\mathrm{cm^{-3}}$，$\tau_p=10^{-6}\,\mathrm s$，$t=0$ 起均匀光照，产生率 $g_L=10^{17}\,\mathrm{cm^{-3}s^{-1}}$。求 $\dpp(t)$、稳态值、$t=\tau_p$ 时的值。
+
+\step{(1)} 降到 1\% 就是剩下的比例 $\ee^{-t/\tau}$ 等于 0.01，两边取对数解出 $t$：$\ee^{-t/\tau}=0.01\Rightarrow t=\tau\ln100=46.1\,\mu\mathrm s$，大约是 4.6 个寿命。
+\step{(2)} 方程为 $\dfrac{\dd\dpp}{\dd t}=g_L-\dfrac{\dpp}{\tau_p}$，初值 $\dpp(0)=0$，解得 $\dpp(t)=g_L\tau_p\left(1-\ee^{-t/\tau_p}\right)$。稳态值为 $g_L\tau_p=10^{11}\,\mathrm{cm^{-3}}$；$t=\tau_p$ 时为 $10^{11}(1-\ee^{-1})=6.3\times10^{10}\,\mathrm{cm^{-3}}$。
+\step{⑤ 检验} $10^{11}\ll n_0=10^{15}$，属于小注入，$\tau_p$ 可以当作常数。
+\ans{$46\,\mu\mathrm s$；$\dpp=10^{11}(1-\ee^{-t/\tau_p})$，稳态 $10^{11}$，$t=\tau_p$ 时 $6.3\times10^{10}\,\mathrm{cm^{-3}}$。}
+\end{exam}
+
+\subsection{复合寿命}
+\rdq{复合寿命}
+这类题属于第 6 章，信号词是直接复合、复合几率 $r$、复合中心、金、俘获系数。直接复合在小注入时 $\tau=\frac{1}{r(n_0+p_0)}$。间接复合在 n 型强掺杂时 $\tau_p=\frac{1}{\Nt r_p}$，因为寿命由少子空穴被俘获的快慢决定；p 型时则是 $\tau_n=\frac{1}{\Nt r_n}$。详见\pageref{sec:direct-rec}、\pageref{sec:srh-cases}。
+\erdq
+
+\begin{exam}{直接复合寿命 \kj{5-1}{45}}\label{ex7:direct}
+(1) 本征 Ge，$r=6.5\times10^{-14}\,\mathrm{cm^3/s}$，$\nit=2.4\times10^{13}\,\mathrm{cm^{-3}}$；(2) 本征 Si，按课件取 $r=10^{-11}\,\mathrm{cm^3/s}$，$\nit=1.5\times10^{10}$；(3) 同一 $r$ 下 n-Si，$n_0=10^{16}\,\mathrm{cm^{-3}}$。
+
+\step{(1)} $\tau=\dfrac{1}{r\cdot2\nit}=\dfrac{1}{6.5\times10^{-14}\times4.8\times10^{13}}=0.32\,\mathrm s$。
+\step{(2)} $\tau=\dfrac{1}{10^{-11}\times3\times10^{10}}=3.3\,\mathrm s$。
+\step{(3)} $\tau\approx\dfrac{1}{rn_0}=\dfrac{1}{10^{-11}\times10^{16}}=10^{-5}\,\mathrm s$。
+\ans{Ge $0.32\,\mathrm s$；按课件的 $r$，Si $3.3\,\mathrm s$；掺杂后降到 $10\,\mu\mathrm s$。实测的硅寿命远小于秒量级，说明硅里起主要作用的不是直接复合。}
+\end{exam}
+
+\begin{warn}[课件 \kj{5-1}{45} 的数值]
+课件上 Ge 的 $r$ 印成了 $6.5\times10^{-4}$，指数少了个 1，应为 $6.5\times10^{-14}\,\mathrm{cm^3/s}$，这样才得到 $\tau=0.3\,\mathrm s$。Si 那一行写的是 $r=10^{-11}$、$\tau=0.3\,\mathrm s$，两者对不上，按 $r=10^{-11}$、$\nit=1.5\times10^{10}$ 算出来是 $3.3\,\mathrm s$。做题时按题目给的 $r$ 自己算，\textbf{不要抄课件的 $\tau$}。
+\end{warn}
+
+\noindent\textbf{同类题速查}：金在硅中，$N_{\mathrm{Au}}=5\times10^{15}\,\mathrm{cm^{-3}}$，n 型 $\tau_p=1/(\Nt r_p)=1.7\times10^{-9}\,\mathrm s$，p 型 $\tau_n=1/(\Nt r_n)=3.2\times10^{-9}\,\mathrm s$，\pageref{ex:ausi}（课件 \kj{5-2}{30}）。
+
+\subsection{扩散长度与扩散电流}
+\rdq{扩散长度与扩散电流}
+这类题属于第 6 章，信号词是一端注入、稳态、样品很厚（很薄）、扩散长度、扩散电流。厚样品中 $\dpp(x)=\dpp_0\ee^{-x/L_p}$，其中 $L_p=\sqrt{D_p\tau_p}$，$D_p$ 由爱因斯坦关系 $D_p=\frac{\kT}{q}\mu_p$ 得到；扩散电流则是 $J_p=-qD_p\frac{\dd\dpp}{\dd x}=\frac{qD_p}{L_p}\dpp(x)$。详见\pageref{sec:diff-cases}、\pageref{sec:einstein}。
+\erdq
+
+\begin{exam}{厚样品的扩散}\label{ex7:diff}
+n-Si，$\mu_p=480\,\mathrm{cm^2/(V\,s)}$，$\tau_p=1\,\mu\mathrm s$，表面处稳定注入 $\dpp_0=10^{13}\,\mathrm{cm^{-3}}$，样品很厚。求 $D_p$、$L_p$、表面处的扩散电流密度。
+
+题目只给了迁移率，扩散系数要由爱因斯坦关系换过来，$D_p=0.0259\times480=12.4\,\mathrm{cm^2/s}$；有了 $D_p$ 和 $\tau_p$ 就能算扩散长度，$L_p=\sqrt{12.4\times10^{-6}}=3.53\times10^{-3}\,\mathrm{cm}=35\,\mu\mathrm m$；
+$J_p(0)=\dfrac{qD_p\dpp_0}{L_p}=\dfrac{1.6\times10^{-19}\times12.4\times10^{13}}{3.53\times10^{-3}}=5.6\times10^{-3}\,\mathrm{A/cm^2}$。
+\ans{$D_p=12.4\,\mathrm{cm^2/s}$，$L_p\approx35\,\mu\mathrm m$，$J_p(0)\approx5.6\,\mathrm{mA/cm^2}$。$D_p/L_p=3.5\times10^{3}\,\mathrm{cm/s}$ 就是课件说的扩散速度。}
+\end{exam}
+
+\begin{exam}{探针注入：球对称扩散 \kj{5-2}{57}}\label{ex7:probe}
+材料同上，改用半径 $r_0=1\,\mu\mathrm m$ 的探针注入。球面处的扩散流 $S_p=D_p\left(\frac1{r_0}+\frac1{L_p}\right)\dpp_0$，它比平面注入大多少倍？
+
+平面注入（厚样品）时表面的扩散流是 $D_p\dpp_0/L_p$，拿球面的除以它，$D_p$ 和 $\dpp_0$ 都约掉，两者的比值 $=\dfrac{D_p(1/r_0+1/L_p)}{D_p/L_p}=1+\dfrac{L_p}{r_0}=1+\dfrac{35.3}{1}=36.3$。
+\ans{约 36 倍。探针越细，几何发散带走载流子越快，$\dpp$ 离开探针下降得比平面情形快得多。}
+\end{exam}
+
+\subsection{光脉冲在电场中的漂移}
+\rdq{光脉冲在电场中的漂移}
+这类题属于第 6 章，信号词是脉冲、$x=0$ 处、外加电场、分布。它的解是一个一边走、一边摊开、一边衰减的高斯包：
+\[
+\dpp(x,t)=\frac{N_p}{\sqrt{4\pi D_pt}}\exp\!\left[-\frac{(x-\mu_p\mathcal Et)^2}{4D_pt}-\frac{t}{\tau_p}\right].
+\]
+峰的位置 $\mu_p\mathcal Et$ 由漂移决定，宽度 $\sqrt{2D_pt}$ 由扩散决定，面积 $\ee^{-t/\tau_p}$ 由复合决定。海恩斯-肖克利实验测迁移率，用的就是这个原理。详见\pageref{sec:cont-examples}。
+\erdq
+
+\begin{exam}{脉冲走了多远、摊开多宽 \kj{5-3}{49}}\label{ex7:pulse}
+n-Si，$\mu_p=480\,\mathrm{cm^2/(V\,s)}$，$\mathcal E=10\,\mathrm{V/cm}$，经过 $t=10\,\mu\mathrm s$。
+
+峰的移动是漂移造成的，距离等于漂移速度 $\mu_p\mathcal E$ 乘时间，峰位为 $x=\mu_p\mathcal Et=480\times10\times10^{-5}=0.048\,\mathrm{cm}$；宽度是扩散造成的，取 $D_p=12.4\,\mathrm{cm^2/s}$，高斯的标准差为 $\sqrt{2D_pt}=\sqrt{2\times12.4\times10^{-5}}=0.0158\,\mathrm{cm}$。
+\ans{峰移动 $0.48\,\mathrm{mm}$，宽度（标准差）约 $0.16\,\mathrm{mm}$。反过来，测出峰的移动距离和时间就能求 $\mu_p$。}
+\end{exam}
+
+\subsection{非均匀掺杂的自建电场}
+\rdq{非均匀掺杂的自建电场}
+这类题属于第 6 章，信号词是掺杂不均匀、热平衡、自建电场。热平衡时没有净电流，\textbf{扩散电流被自建电场引起的漂移电流抵消}，即 $qn\mu_n\mathcal E+qD_n\frac{\dd n}{\dd x}=0$，所以 $\mathcal E=-\frac{\kT}{q}\frac{1}{n}\frac{\dd n}{\dd x}$。这也正是推出爱因斯坦关系的那一步（\pageref{sec:einstein}）。
+\erdq
+
+\begin{exam}{指数掺杂的自建电场}\label{ex7:field}
+n 型硅，热平衡下 $n_0(x)=\ND(x)=N_0\ee^{-x/\lambda}$，$\lambda=1\,\mu\mathrm m$，300 K。求自建电场。
+
+自建电场的式子里只用到浓度的相对变化率 $\frac1{n_0}\frac{\dd n_0}{\dd x}$。对指数函数求导会带下指数里的系数 $-1/\lambda$，所以由 $\dfrac1{n_0}\dfrac{\dd n_0}{\dd x}=-\dfrac1\lambda$ 得 $\mathcal E=\dfrac{\kT}{q}\cdot\dfrac1\lambda=\dfrac{0.0259\,\mathrm V}{10^{-4}\,\mathrm{cm}}=259\,\mathrm{V/cm}$，方向沿 $+x$（指向浓度低的一侧），把向 $+x$ 扩散的电子往回拉。
+\ans{均匀电场 $259\,\mathrm{V/cm}$。与 $N_0$ 无关，只看浓度变化的快慢。}
+\end{exam}
+
+\begin{warn}[非平衡题最常见的三个错误]
+\begin{itemize}
+\item 小注入下寿命由\textbf{少子}决定，但公式里出现的却是\textbf{多子}浓度，例如 n 型的 $\tau=1/(rn_0)$。
+\item $\dpp\ll n_0$ 才是小注入。拿 $\dpp$ 和 $p_0$ 比没有意义，因为 $\dpp$ 通常远大于 $p_0$。
+\item 扩散电流的符号：空穴是 $J_p=-qD_p\frac{\dd p}{\dd x}$，电子是 $J_n=+qD_n\frac{\dd n}{\dd x}$。电子带负电，所以它的扩散流和电流方向相反。
+\end{itemize}
+\end{warn}

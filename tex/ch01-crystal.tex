@@ -1,0 +1,441 @@
+% =====================================================================
+% 第 1 章：晶体结构（课件 1-1）
+% =====================================================================
+% 立方体斜投影：x 向右，y 斜向后，z 向上
+\tikzset{cubeaxes/.style={x={(1cm,0cm)},y={(0.42cm,0.32cm)},z={(0cm,1cm)}}}
+\providecommand{\cubeframe}[1]{%
+  \draw[thin,gray] (0,#1,0)--(#1,#1,0) (0,#1,0)--(0,#1,#1) (0,0,0)--(0,#1,0);
+  \draw[thick] (0,0,0)--(#1,0,0)--(#1,0,#1)--(0,0,#1)--cycle
+               (#1,0,0)--(#1,#1,0)--(#1,#1,#1)--(#1,0,#1)
+               (0,0,#1)--(0,#1,#1)--(#1,#1,#1);}
+\providecommand{\atom}[1]{\fill (#1) circle (2.2pt);}
+\providecommand{\atomw}[1]{\filldraw[fill=white,draw=black,line width=0.8pt] (#1) circle (2.2pt);}
+
+\chapter{晶体结构：原子怎样排成一块硅}\label{ch:crystal}
+\whereami{1}
+
+\begin{idea}[这一章要会的三件事]
+\begin{enumerate}
+\item \textbf{认晶胞、数原子}：看到一个立方体图，能说出它是简单立方、体心立方、面心立方还是金刚石结构，并数出一个晶胞里有几个原子（\pageref{sec:lattice}）。
+\item \textbf{读写密勒指数}：给一个平面的截距写出 $(hkl)$，给 $[uvw]$ 画出方向（\pageref{sec:miller}）。
+\item \textbf{算三种密度}：每立方厘米多少原子（体密度）、每平方厘米多少原子（面密度）、每厘米多少原子（线密度）。课件 1-1 的三道练习题就是这三种（\pageref{sec:density}）。
+\end{enumerate}
+这一章几乎用不到物理背景，会数数、懂一点立体几何就够了。它对后面最大的用处是\textbf{给出一个数量级}：硅里每立方厘米大约有 $5\times10^{22}$ 个原子。有了这个数，后面讲到掺杂浓度 $10^{15}\sim10^{18}\,\mathrm{cm^{-3}}$ 时就好理解了，它的意思是每几万到几千万个硅原子里才换掉一个。
+\end{idea}
+
+% =====================================================================
+\section{晶体、晶胞与原胞}\label{sec:lattice}\ix{晶胞}\ix{晶胞}\ix{原胞}
+
+\begin{idea}[晶体是同一块积木的重复]
+晶体可以看成\textbf{同一块小积木在三个方向上无限重复}得到的。这块积木叫晶胞，而在所有能重复出整个晶体的积木里，最小的那一块叫原胞。
+\end{idea}
+
+\subsection{单晶的描述：点阵、晶胞和原胞}
+固体按原子排列的规整程度可以分成三类 \kj{1-1}{3}。\textbf{单晶}里整块材料的原子都按同一个周期排列，集成电路用的硅片就是单晶。多晶由许多取向不同的小单晶（晶粒）拼成，晶粒之间隔着晶界。非晶则只在几个原子的范围内短程有序，没有长程的周期，非晶硅和玻璃都是这样。
+
+要描述一块单晶，需要两样东西：一是\textbf{点阵}，也就是空间里周期排列的一组几何点；二是每个点上放的\textbf{基元}，它可以是一个原子，也可以是几个原子。点阵和基元合在一起，就是晶体结构。
+
+拿印花墙纸来比方最容易明白：墙纸上图案重复出现的那些位置相当于点阵，每个位置上印的那朵花相当于基元，花可以是一朵，也可以是一组。这个比方只在一点上不准，墙纸是平面的，晶体是在三个方向上重复的。后面会看到，硅的点阵是面心立方，每个点阵点上放的基元是两个硅原子（\pageref{fml:diamond}）。
+
+有了点阵，就可以谈晶胞和原胞。晶胞是能通过平移铺满整个晶体的一块体积，立方晶系里习惯取边长为 $a$ 的立方体，叫\textbf{常用晶胞}（惯用晶胞），这里的 $a$ 叫晶格常数。\ix{晶格常数}原胞则是重复形成晶格的\textbf{最小}晶胞 \kj{1-1}{5}，里面只含一个点阵点。
+
+两者的区别可以用面心立方来体会：它的立方体晶胞按下面的数法含 4 个点阵点，所以它不是最小的，真正的原胞体积只有它的四分之一。原胞的形状往往是斜的平行六面体，看起来不直观，所以\textbf{做题时几乎都用立方体的常用晶胞}。
+
+\subsection{三种立方晶格}\ix{立方晶格}\ix{立方晶格}\ix{立方晶格}
+\begin{center}
+\begin{tikzpicture}[cubeaxes,scale=1.55]
+\begin{scope}
+\cubeframe{1}
+\foreach \x in {0,1}\foreach \y in {0,1}\foreach \z in {0,1} \atom{\x,\y,\z}
+\node at (0.7,0,-0.35) {\small (a) 简单立方};
+\end{scope}
+\begin{scope}[xshift=2.5cm]
+\cubeframe{1}
+\foreach \x in {0,1}\foreach \y in {0,1}\foreach \z in {0,1} \atom{\x,\y,\z}
+\atomw{0.5,0.5,0.5}
+\node at (0.7,0,-0.35) {\small (b) 体心立方};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\cubeframe{1}
+\foreach \x in {0,1}\foreach \y in {0,1}\foreach \z in {0,1} \atom{\x,\y,\z}
+\foreach \p in {{0.5,0.5,0},{0.5,0.5,1},{0.5,0,0.5},{0.5,1,0.5},{0,0.5,0.5},{1,0.5,0.5}} \atomw{\p}
+\node at (0.7,0,-0.35) {\small (c) 面心立方};
+\end{scope}
+\end{tikzpicture}
+
+{\small 黑点是顶角原子，白圈是体心或面心原子。\kj{1-1}{6}\kj{1-1}{7}\kj{1-1}{8}}
+\end{center}
+
+\begin{recipe}[label=rcp:count-cell]{数一个晶胞里有几个原子}
+晶体里的晶胞是一个挨一个紧贴着的，所以立方体顶角上的原子并不只属于眼前这一个晶胞。想象八块方糖拼成一个大方块，正中间那个公共顶点同时碰着八块方糖，于是每块只能分到它的八分之一。按同样的道理，\textbf{一个原子被几个晶胞共用，就只算几分之一}：
+\begin{enumerate}
+\item 顶角原子：8 个晶胞共用，每个算 $\frac18$。
+\item 面上的原子：2 个晶胞共用，每个算 $\frac12$。
+\item 棱上的原子：4 个晶胞共用，每个算 $\frac14$。
+\item 晶胞内部的原子：算 1。
+\end{enumerate}
+把这些份额加起来，就是每个晶胞的原子数。数平面上的原子（\pageref{sec:density}）也是同样的思路：平面图形顶角处的原子\textbf{按它占的角度算}，长方形顶角算 $\frac14$，正三角形顶角算 $\frac16$，边上算 $\frac12$。这两个分数来自一圈 $360^\circ$ 被分掉的份额：长方形的角是 $90^\circ$，占一圈的四分之一；正三角形的角是 $60^\circ$，占一圈的六分之一。
+\end{recipe}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & 每晶胞原子数 & 最近邻距离 & 配位数（最近邻个数） & 致密度（原子体积占比）\\ \midrule
+简单立方 & $8\times\frac18=1$ & $a$ & 6 & $\pi/6\approx0.52$\\
+体心立方 & $1+1=2$ & $\frac{\sqrt3}{2}a$ & 8 & $\sqrt3\pi/8\approx0.68$\\
+面心立方 & $1+6\times\frac12=4$ & $\frac{\sqrt2}{2}a$ & 12 & $\sqrt2\pi/6\approx0.74$\\
+金刚石（\pageref{sec:diamond}） & $4+4=8$ & $\frac{\sqrt3}{4}a$ & 4 & $\sqrt3\pi/16\approx0.34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+表里的最近邻距离\textbf{都可以从立方体的几何关系读出来}，不用硬背。简单立方里离一个顶角原子最近的是同一条棱另一端的原子，距离就是棱长 $a$。体心立方里最近的是体心原子，它到顶角的距离是体对角线（长 $\sqrt3a$）的一半。面心立方里最近的是面心原子，它到顶角的距离是面对角线（长 $\sqrt2a$）的一半。金刚石结构的情况放到\pageref{sec:diamond}再讲，它的最近邻距离是体对角线的四分之一。
+
+\begin{idea}[致密度怎么来的]
+把原子看成相切的硬球，\textbf{最近邻的两个原子刚好接触}，所以半径 $r$ 是最近邻距离的一半。于是致密度 $=$ 每晶胞原子数 $\times\frac43\pi r^3/a^3$。以金刚石结构为例，$r=\frac{\sqrt3}{8}a$，代进去得到 $8\times\frac43\pi\big(\frac{\sqrt3}{8}\big)^3=\frac{\sqrt3\pi}{16}\approx0.34$。课件第 2 章（本书第 4 章）说金刚石晶胞里原子只占 34\%，其余 66\% 是空隙，杂质原子可以钻进这些空隙成为间隙式杂质（\pageref{sec:sub-int}），说的就是这个数。
+\end{idea}
+
+% =====================================================================
+\section{晶面与晶向：密勒指数}\label{sec:miller}\ix{密勒指数}\ix{晶面}\ix{晶向}
+
+\begin{idea}[给平面和方向起名字]
+密勒指数是给晶体里的\textbf{平面}和\textbf{方向}起名字的一套规则，平面写成圆括号 $(hkl)$，方向写成方括号 $[uvw]$。常说的 (100)、(111) 硅片，型号就是这样命名的。
+\end{idea}
+
+\subsection{由截距写晶面指数}
+\begin{recipe}[label=rcp:miller]{由截距写晶面的密勒指数}
+先照下面四步机械地做一遍，第 3 步为什么要取倒数，看完下面的图再解释。
+\begin{enumerate}
+\item 以晶胞的三条棱为坐标轴，长度单位分别取 $a,b,c$（一般晶胞的三条棱长可以不同，记作 $a,b,c$；立方晶系里 $a=b=c$）。
+\item 读出平面在三个轴上的截距（以 $a,b,c$ 为单位）。平面与某轴平行时截距为 $\infty$；平面过原点时先把它平移一下（或换原点）再读。
+\item 三个截距取倒数（$\infty$ 的倒数是 0）。
+\item 乘上同一个数，化成互质的最小整数，写成 $(hkl)$。负数在数字上方加横线，例如 $(1\bar10)$。
+\end{enumerate}
+\end{recipe}
+
+\begin{center}
+\begin{minipage}{0.52\textwidth}\centering
+\begin{tikzpicture}[x={(-0.62cm,-0.46cm)},y={(1.05cm,0cm)},z={(0cm,1.3cm)},scale=1.1,>={Stealth}]
+% 晶面在三个轴上的截距
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (3,0,0);
+\coordinate (B) at (0,2,0);
+\coordinate (C) at (0,0,1);
+\fill[gray!30] (A)--(B)--(C)--cycle;
+% 坐标轴：晶面后方的部分画成虚线
+\draw[thin,dashed] (O)--(A) (O)--(B) (O)--(C);
+\draw[thin,->] (A)--(3.8,0,0) node[below left=-1pt]{$x$};
+\draw[thin,->] (B)--(0,3.6,0) node[right]{$y$};
+\draw[thin,->] (C)--(0,0,2.5) node[above]{$z$};
+% 刻度（单位分别是 a、b、c）
+\foreach \i/\t in {1/a,2/2a}{\draw (\i,0,0)++(0,0,-0.06)--++(0,0,0.12);
+  \node[right=1pt,font=\scriptsize] at (\i,0,0) {$\t$};}
+\foreach \i/\t in {1/b,3/3b}{\draw (0,\i,0)++(0,0,-0.06)--++(0,0,0.12);
+  \node[below=1pt,font=\scriptsize] at (0,\i,-0.04) {$\t$};}
+\draw (0,-0.07,2)--(0,0.07,2); \node[left=1pt,font=\scriptsize] at (0,0,2) {$2c$};
+\draw[thick] (A)--(B)--(C)--cycle;
+\foreach \p in {A,B,C} \fill (\p) circle (1.8pt);
+\node[below right=1pt] at (A) {$\bm{3a}$};
+\node[below right=0pt] at (B) {$\bm{2b}$};
+\node[left=2pt] at (C) {$\bm{1c}$};
+\node[font=\scriptsize,above left=0pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.4\textwidth}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ll@{}}
+\ding{172} 读截距 & $3,\ 2,\ 1$\\
+\ding{173} 取倒数 & $\frac13,\ \frac12,\ 1$\\
+\ding{174} 同乘 6 & $2,\ 3,\ 6$\\
+\ding{175} 写成 & $(236)$\\
+\end{tabular}
+\end{minipage}
+
+{\small 截距为 $3a,2b,1c$ 的晶面（灰色三角形）。虚线是坐标轴在晶面后方的一段。}
+\end{center}
+
+\subsection{为什么取截距的倒数}
+为什么要绕一道弯去取倒数，而不直接拿截距来命名？原因有两层。第一层是为了好写：平面和某根轴平行时，截距是 $\infty$，没法和另外两个数一起化成整数，\textbf{取倒数以后它变成 0}，三个数又都是有限的了。
+
+第二层更要紧：晶体里的晶面不是孤零零的一张，而是一整组等间距的平行面，同一组里各张面的截距大小不同，\textbf{三个截距之间的比例却完全一样}。比如把上图的晶面平移到截距为 $6a,4b,2c$ 的位置，倒数是 $\frac16,\frac14,\frac12$，乘以 12 化成最小整数，得到的仍然是 $(236)$。所以 $(hkl)$ \textbf{记下的是一组平行晶面共同的朝向}，并不专指其中某一张。
+
+也正因为它描述的是朝向，在立方晶系里它和晶向直接对应起来：晶向 $[hkl]$ 恰好垂直于晶面 $(hkl)$，\textbf{就是这组平面的法线方向}。
+
+\subsection{课件上的三个晶面}
+\begin{exam}{课件上的三个晶面 \kj{1-1}{10}}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+截距 & $3a,\ 2b,\ 1c$ & $a,\ 2b,\ 2c$ & $40a,\ 45b,\ 72c$\\
+倒数 & $\frac13,\ \frac12,\ 1$ & $1,\ \frac12,\ \frac12$ & $\frac1{40},\ \frac1{45},\ \frac1{72}$\\
+乘以 & 6 & 2 & 360（40、45、72 的最小公倍数）\\
+密勒指数 & $(236)$ & $(211)$ & $(985)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{exam}
+
+\begin{center}
+\begin{tikzpicture}[x={(-0.5cm,-0.38cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.4,>={Stealth}]
+% 与上面截距示意图同样的轴向：x 朝左前下方，y 向右，z 向上；原点在立方体左后下角
+\newcommand{\millercube}{%
+  \draw[thick] (1,0,0)--(1,1,0)--(1,1,1)--(1,0,1)--cycle
+               (1,1,0)--(0,1,0)--(0,1,1)--(1,1,1)
+               (0,1,1)--(0,0,1)--(1,0,1);
+  \draw[thin,dashed] (0,0,0)--(1,0,0) (0,0,0)--(0,1,0) (0,0,0)--(0,0,1);
+  \draw[thin,->] (1,0,0)--(1.6,0,0) node[below left=-2pt]{$x$};
+  \draw[thin,->] (0,1,0)--(0,1.55,0) node[right=-1pt]{$y$};
+  \draw[thin,->] (0,0,1)--(0,0,1.5) node[above=-1pt]{$z$};
+  \node[font=\scriptsize,above left=-1pt] at (0,0,0) {$O$};}
+\newcommand{\icpt}[2]{\fill (#1) circle (1.7pt); \node[font=\scriptsize,#2] at (#1) {$1$};}
+\begin{scope}
+\fill[gray!30] (1,0,0)--(1,1,0)--(1,1,1)--(1,0,1)--cycle;
+\millercube
+\icpt{1,0,0}{left=2pt}
+\node[font=\scriptsize,above=0pt] at (0,1.38,0) {$\infty$};
+\node[font=\scriptsize,left=0pt] at (0,0,1.36) {$\infty$};
+\node at (0,0.55,-1.05) {\small (100)};
+\end{scope}
+\begin{scope}[xshift=2.95cm]
+\fill[gray!30] (1,0,0)--(0,1,0)--(0,1,1)--(1,0,1)--cycle;
+\draw[thick] (1,0,0)--(0,1,0)--(0,1,1)--(1,0,1)--cycle;
+\millercube
+\icpt{1,0,0}{left=2pt}
+\icpt{0,1,0}{below=1pt}
+\node[font=\scriptsize,left=0pt] at (0,0,1.36) {$\infty$};
+\node at (0,0.55,-1.05) {\small (110)};
+\end{scope}
+\begin{scope}[xshift=5.9cm]
+\fill[gray!30] (1,0,0)--(0,1,0)--(0,0,1)--cycle;
+\draw[thick] (1,0,0)--(0,1,0)--(0,0,1)--cycle;
+\millercube
+\icpt{1,0,0}{left=2pt}
+\icpt{0,1,0}{below=1pt}
+\icpt{0,0,1}{left=2pt}
+\node at (0,0.55,-1.05) {\small (111)};
+\end{scope}
+\begin{scope}[xshift=8.85cm]
+\millercube
+\draw[-{Stealth},very thick] (0,0,0)--(1,0,0) node[left=2pt]{\scriptsize$[100]$};
+\draw[-{Stealth},very thick] (0,0,0)--(1,1,0) node[below right=-1pt]{\scriptsize$[110]$};
+\draw[-{Stealth},very thick] (0,0,0)--(1,1,1) node[below right=0pt]{\scriptsize$[111]$};
+\node at (0,0.55,-1.05) {\small 晶向};
+\end{scope}
+\end{tikzpicture}
+
+{\small 坐标轴方向和上图相同，实心点是晶面与坐标轴的交点，轴端的 $\infty$ 表示晶面与该轴平行。(100) 的截距是 $1,\infty,\infty$，(110) 是 $1,1,\infty$，(111) 是 $1,1,1$；最右图的箭头是晶向。\kj{1-1}{9}}
+\end{center}
+
+拿这几张图反过来读一遍截距，正好可以检验上面的套路。最左边的 (100) 面只在 $x$ 轴的 1 处碰到坐标轴，和 $y$、$z$ 两轴都平行，截距是 $1,\infty,\infty$，倒数就是 $1,0,0$。第二张的 (110) 面在 $x$、$y$ 两轴的 1 处各碰一次，和 $z$ 轴平行，截距 $1,1,\infty$，倒数 $1,1,0$。第三张的 (111) 面在三根轴上的截距都是 1，倒数也都是 1。
+
+\subsection{晶向的写法和几条约定}
+最右边一张画的是晶向，它的写法更直接一些，\textbf{不取倒数}：取从原点指向点 $(u,v,w)$ 的方向（坐标以 $a,b,c$ 为单位），化成最小整数后写成 $[uvw]$。图里 $[100]$ 沿着立方体的棱，$[110]$ 沿着底面的面对角线，$[111]$ 沿着体对角线，箭头终点的坐标就是方括号里的三个数。
+
+除了上面的写法，还有几条约定要记住。
+\begin{itemize}
+\item \textbf{四种括号}：$(hkl)$ 一个晶面；$\{hkl\}$ 一族等价晶面，例如立方晶体的 $\{100\}$ 包括 (100)、(010)、(001) 等六个面；$[uvw]$ 一个晶向；$\langle uvw\rangle$ 一族等价晶向。\ix{晶面}
+\item 在\textbf{立方晶系}中，晶向 $[hkl]$ 垂直于晶面 $(hkl)$，所以 [100] 就是 (100) 面的法线。拿上面的图检验一下：(100) 面是竖在 $x=a$ 处的一面墙，垂直于这面墙的方向正是 $x$ 轴，也就是 [100]。后面讲回旋共振时，磁场沿 [111]、[110]、[100] 方向（\pageref{sec:peaks}），也是按这个关系来理解的。
+\item 立方晶系中相邻 $(hkl)$ 面的间距 $d_{hkl}=a/\sqrt{h^2+k^2+l^2}$。代几个数就能看出规律：(100) 面的间距是 $a$，(111) 面的间距是 $a/\sqrt3$，指数越大，这组平面就排得越密、间距越小。
+\end{itemize}
+
+\begin{warn}[密勒指数的三个坑]
+\begin{itemize}
+\item 平行于某轴时截距是 $\infty$，倒数是 0，不是把那一项省略。例如只截 $x$ 轴于 $a$、平行于 $y,z$ 轴的面是 (100)。
+\item 平面过原点时截距是 0，倒数无穷大，没法写。要先平移平面或者换一个原点。
+\item 化整数时三个数要乘\textbf{同一个}数。$(\frac12,\frac13,1)$ 乘 6 得 (326)，不能分别化。
+\end{itemize}
+\end{warn}
+
+% =====================================================================
+\section{原子密度的三种算法}\label{sec:density}\ix{原子密度}\ix{原子密度}\ix{原子密度}
+
+\begin{formula}[label=fml:density]{体密度、面密度、线密度}
+\[
+\text{体密度}=\frac{\text{晶胞内原子数}}{a^3},\qquad
+\text{面密度}=\frac{\text{截面图形内原子数}}{\text{图形面积}},\qquad
+\text{线密度}=\frac{\text{线段上原子数}}{\text{线段长度}}.
+\]
+其中原子数按\pageref{rcp:count-cell}的规则去数。晶格常数通常以 \AA\ 给出，$1\,\text{\AA}=10^{-8}\,\mathrm{cm}$，要得到每立方厘米的结果，就先把 $a$ 换成厘米。
+\end{formula}
+
+\begin{recipe}[label=rcp:density]{求某个晶面的原子面密度}
+\begin{enumerate}
+\item 在晶胞里画出这个晶面截出的图形（(100) 是 $a\times a$ 正方形，(110) 是 $a\times\sqrt2a$ 长方形，(111) 是边长 $\sqrt2a$ 的正三角形）。
+\item 找出\textbf{恰好落在这个面上}的原子，标在图形里。
+\item 按位置折算：图形内部算 1，边上算 $\frac12$，顶角按角度算（长方形 $\frac14$，正三角形 $\frac16$）。
+\item 原子数除以图形面积，单位换成 $\mathrm{cm^{-2}}$。
+\end{enumerate}
+\end{recipe}
+
+\begin{exam}{体心立方 (110) 面的面密度（课件例题）\kj{1-1}{12}}\label{ex:bcc110}
+\textbf{题}：体心立方结构，晶格常数 $5\,\text{\AA}$，原子看成相切的钢球。求 (110) 面的原子面密度。
+
+\textbf{解}：(110) 面在晶胞里截出 $a\times\sqrt2a$ 的长方形，它经过四条竖棱中的两条，也经过体心。长方形的四个顶角各有一个原子，每个算 $\frac14$；体心原子正好落在长方形中央，算 1。所以一共是 $4\times\frac14+1=2$ 个原子，面密度为
+\[
+\frac{2}{a\cdot\sqrt2a}=\frac{2}{(5\times10^{-8})^2\times\sqrt2}=5.66\times10^{14}\ \mathrm{cm^{-2}}.
+\]
+\end{exam}
+
+% =====================================================================
+\section{化学键复习}\label{sec:bonds}\ix{共价键}\ix{共价键}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+键 & 电子怎样共有 & 典型材料 & 特点\\ \midrule
+金属键 & 价电子被整个晶格共有 & Na、Cu、Al & 导电好，没有方向性\\
+离子键 & 电子从一个原子转移到相邻离子 & NaCl & 硬而脆，绝缘\\
+共价键 & 相邻原子共用一对电子 & Si、Ge、金刚石 & 有方向性，四面体成键\\
+范德华力 & 几乎没有共有 & 惰性气体晶体 & 很弱\\
+\bottomrule
+\end{tabular}
+
+{\small \kj{1-1}{14}}
+\end{center}
+
+硅、锗是 IV 族元素，最外层有 4 个价电子。每个原子和周围 4 个原子各共用一对电子，于是形成四个指向正四面体顶角的共价键。这种四面体成键既决定了下一节的金刚石结构，也决定了第 2 章的能带：\textbf{成键态成为价带，反键态成为导带}（\pageref{sec:split}）。
+
+成键态、反键态和价带、导带这几个词，第 2 章都会从头解释，这里只需记住共价键和能带之间有这样一条线索。III-V 族化合物（GaAs、InP）平均每个原子也是 4 个价电子，它们同样四面体成键，只是带了一点离子键的成分。
+
+% =====================================================================
+\section{金刚石、闪锌矿与纤锌矿结构}\label{sec:diamond}\ix{金刚石结构}\ix{闪锌矿结构}\ix{纤锌矿结构}
+
+\begin{idea}[金刚石结构怎样拼成]
+\textbf{金刚石结构可以看成两套面心立方沿体对角线错开四分之一}，这样拼出来的晶体里，每个原子都在另外四个原子组成的正四面体中心。硅、锗和金刚石都是这种结构。
+\end{idea}
+
+\subsection{两套面心立方怎样拼成金刚石结构}
+错开四分之一这句话可以一步步拆开来理解。先摆好一套面心立方，原子在立方体的 8 个顶角和 6 个面心。再把这一整套原样复制一份，\textbf{沿体对角线方向平移}，移动的距离是体对角线长度的四分之一，于是原来在 $(0,0,0)$ 的原子移到了 $(\frac14,\frac14,\frac14)a$。
+
+复制出来的第二套原子大部分落在立方体外面，留在这个立方体里面的只有 4 个，就是下图里的白圈。每个白圈周围恰好有 4 个黑点离它最近，距离都是体对角线的四分之一，这 4 个黑点围成一个正四面体，\textbf{白圈就在它的中心}，这正是硅原子四个共价键指向四面体顶角的样子。
+
+\begin{center}
+\begin{tikzpicture}[cubeaxes,scale=2.6]
+\cubeframe{1}
+% 第一套面心立方
+\foreach \x in {0,1}\foreach \y in {0,1}\foreach \z in {0,1} \coordinate (c\x\y\z) at (\x,\y,\z);
+% 四面体键
+\foreach \a/\b in {{0.25,0.25,0.25}/{0,0,0},{0.25,0.25,0.25}/{0.5,0.5,0},{0.25,0.25,0.25}/{0.5,0,0.5},{0.25,0.25,0.25}/{0,0.5,0.5},
+ {0.75,0.75,0.25}/{1,1,0},{0.75,0.75,0.25}/{0.5,0.5,0},{0.75,0.75,0.25}/{1,0.5,0.5},{0.75,0.75,0.25}/{0.5,1,0.5},
+ {0.75,0.25,0.75}/{1,0,1},{0.75,0.25,0.75}/{0.5,0,0.5},{0.75,0.25,0.75}/{1,0.5,0.5},{0.75,0.25,0.75}/{0.5,0.5,1},
+ {0.25,0.75,0.75}/{0,1,1},{0.25,0.75,0.75}/{0,0.5,0.5},{0.25,0.75,0.75}/{0.5,1,0.5},{0.25,0.75,0.75}/{0.5,0.5,1}}
+ \draw[line width=1.6pt,gray] (\a)--(\b);
+\foreach \x in {0,1}\foreach \y in {0,1}\foreach \z in {0,1} \fill (\x,\y,\z) circle (1.6pt);
+\foreach \p in {{0.5,0.5,0},{0.5,0.5,1},{0.5,0,0.5},{0.5,1,0.5},{0,0.5,0.5},{1,0.5,0.5}} \fill (\p) circle (1.6pt);
+\foreach \p in {{0.25,0.25,0.25},{0.75,0.75,0.25},{0.75,0.25,0.75},{0.25,0.75,0.75}} \filldraw[fill=white,line width=1pt] (\p) circle (1.9pt);
+\draw[<->] (1.12,0,0)--(1.12,0,1) node[midway,right]{$a$};
+\end{tikzpicture}
+
+{\small 黑点是第一套面心立方（顶角 + 面心），白圈是第二套，位于 $(\frac14,\frac14,\frac14)a$ 等四个位置，灰线是共价键。每个白圈连着 4 个黑点，它们组成一个正四面体。\kj{1-1}{16}}
+\end{center}
+
+\begin{formula}[label=fml:diamond]{金刚石结构的几个数}
+\begin{itemize}
+\item 点阵和基元：\textbf{点阵是面心立方，基元是两个原子}，一个在 $(0,0,0)$，一个在 $(\frac14,\frac14,\frac14)a$。所以一个原胞（只含一个点阵点）里有 2 个原子；常用的立方晶胞含 4 个点阵点，也就是 8 个原子。
+\item 每晶胞原子数：$8\times\frac18+6\times\frac12+4=8$。前两项是第一套（顶角和面心），最后的 4 是完全在晶胞内部的 4 个白圈。
+\item 最近邻距离（键长）：体对角线的四分之一，$\frac{\sqrt3}{4}a$。硅 $=2.35\,\text{\AA}$。
+\item 晶格常数：Si $5.43\,\text{\AA}$，Ge $5.66\,\text{\AA}$，GaAs $5.65\,\text{\AA}$，金刚石 $3.567\,\text{\AA}$，3C-SiC（立方碳化硅）$4.35\,\text{\AA}$。
+\item 体密度：Si $5.00\times10^{22}\,\mathrm{cm^{-3}}$，Ge $4.41\times10^{22}\,\mathrm{cm^{-3}}$（\pageref{ex:vol-density}）。
+\end{itemize}
+\end{formula}
+
+\subsection{闪锌矿和纤锌矿}
+\textbf{闪锌矿结构}在几何上和金刚石结构一样，区别只在于两套面心立方上放的是不同的原子。以 GaAs 为例，一套全是 Ga，另一套全是 As，所以每个 Ga 周围都是 4 个 As。大多数 III-V 族化合物（GaAs、InP、GaP、InSb）和许多 II-VI 族化合物都是闪锌矿结构 \kj{1-1}{18}。\ix{闪锌矿结构}
+
+\textbf{纤锌矿结构}同样是四面体配位，不同的是两套原子各自按六方密堆积排列。GaN、ZnO、AlN 常见这种结构，而 ZnS、CdS、CdSe 等 II-VI 族化合物既可以是闪锌矿，也可以是纤锌矿 \kj{1-1}{19}。
+
+\begin{warn}[课件上的两处字]
+课件 \kj{1-1}{19} 上写的是钎锌矿，通用的写法是\textbf{纤锌矿}（wurtzite）。同一页列举的 SeS、CrS、CrSe 也不是常见的半导体，按上下文看应当是 ZnSe、CdS、CdSe 一类 II-VI 族化合物。看到时知道它指的是什么就可以了。
+\end{warn}
+
+\subsection{课件练习题}
+
+\begin{exam}{练习题 1：硅、锗的原子体密度 \kj{1-1}{20}}\label{ex:vol-density}
+\textbf{题}：室温下硅的晶格常数 $a=5.43\,\text{\AA}$，锗 $a=5.66\,\text{\AA}$，分别求每立方厘米内的原子数。
+
+\textbf{解}：金刚石结构每个晶胞里有 8 个原子，所以
+\[
+\text{Si}:\ \frac{8}{a^3}=\frac{8}{(5.43\times10^{-8})^3}=5.00\times10^{22}\ \mathrm{cm^{-3}},\qquad
+\text{Ge}:\ \frac{8}{(5.66\times10^{-8})^3}=4.41\times10^{22}\ \mathrm{cm^{-3}}.
+\]
+再验算一下，由此得到硅的质量密度 $=5.00\times10^{22}\times28.09/(6.022\times10^{23})=2.33\,\mathrm{g/cm^3}$，这正是硅的密度。
+\end{exam}
+
+\begin{warn}[练习题 1 的课件答案]
+课件 \kj{1-1}{20} 给出的硅的结果是 $5.25\times10^{22}$，单位写成了 $\mathrm{atom/cm^2}$。可是按课件自己的式子算，得到的是 $5.00\times10^{22}$，而且\textbf{这里求的是体密度}，单位应当是 $\mathrm{cm^{-3}}$。教材和文献里硅的原子密度也都取 $5.0\times10^{22}\,\mathrm{cm^{-3}}$。
+\end{warn}
+
+\begin{exam}{练习题 2：硅 (100)、(110)、(111) 面的原子面密度 \kj{1-1}{21}\kj{1-1}{22}}\label{ex:si-planes}
+\textbf{解}：按\pageref{rcp:density}的四步来做，先画出三个面上的原子。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+% (100)
+\begin{scope}
+\draw[thick] (0,0) rectangle (2,2);
+\foreach \p in {(0,0),(2,0),(0,2),(2,2),(1,1)} \fill \p circle (2.5pt);
+\node[below] at (1,-0.15) {\small (100)：$a\times a$};
+\node[left] at (0,1) {\scriptsize $a$};
+\end{scope}
+% (110)
+\begin{scope}[xshift=3.2cm]
+\draw[thick] (0,0) rectangle (2.83,2);
+\foreach \p in {(0,0),(2.83,0),(0,2),(2.83,2),(1.414,0),(1.414,2)} \fill \p circle (2.5pt);
+\foreach \p in {(0.707,1.5),(2.12,1.5)} \filldraw[fill=white,line width=0.8pt] \p circle (2.5pt);
+\node[below] at (1.414,-0.15) {\small (110)：$\sqrt2a\times a$};
+\end{scope}
+% (111)
+\begin{scope}[xshift=7.3cm]
+\draw[thick] (0,0)--(2.83,0)--(1.414,2.45)--cycle;
+\foreach \p in {(0,0),(2.83,0),(1.414,2.45),(1.414,0),(0.707,1.225),(2.12,1.225)} \fill \p circle (2.5pt);
+\node[below] at (1.414,-0.15) {\small (111)：边长 $\sqrt2a$ 的正三角形};
+\end{scope}
+\end{tikzpicture}
+
+{\small 黑点是面心立方位置的原子，白圈是金刚石第二套原子中恰好落在 (110) 面（即前面晶面图里过 $(a,0,0)$、$(0,a,0)$ 的那个面，$x+y=a$）上的两个，坐标 $(\frac34,\frac14,\frac34)a$ 和 $(\frac14,\frac34,\frac34)a$。长方形的左下角取在 $(a,0,0)$，横向沿 $[\bar110]$，竖向沿 $z$。}
+\end{center}
+
+\begin{itemize}
+\item (100)：4 个顶角各 $\frac14$，面心 1 个，共 2 个。
+\[\frac{2}{a^2}=\frac{2}{(5.43\times10^{-8})^2}=6.78\times10^{14}\ \mathrm{cm^{-2}}.\]
+\item (110)：4 个顶角各 $\frac14$，长边中点（面心原子）2 个各 $\frac12$，内部 2 个第二套原子，共 $1+1+2=4$ 个。
+\[\frac{4}{\sqrt2a\cdot a}=\frac{4}{\sqrt2a^2}=9.59\times10^{14}\ \mathrm{cm^{-2}}.\]
+\item (111)：三个顶角各 $\frac16$，三条边中点（面心原子）各 $\frac12$，共 $\frac12+\frac32=2$ 个；三角形面积 $\frac{\sqrt3}{4}(\sqrt2a)^2=\frac{\sqrt3}{2}a^2$。
+\[\frac{2}{\frac{\sqrt3}{2}a^2}=\frac{4}{\sqrt3a^2}=7.83\times10^{14}\ \mathrm{cm^{-2}}.\]
+课件用的是另一种取法：在 (111) 面上取 $\sqrt{\tfrac32}a\times\sqrt2a$ 的长方形，数出 $4\times\frac14+2\times\frac12+2=4$ 个原子，结果同样是 $4/(\sqrt3a^2)$，课件没写出数值。
+\end{itemize}
+比较下来，按单个原子平面来数，三个面里 (110) 最密，\textbf{答题时按课件的这种单层数法}。
+
+不过沿 [111] 方向，(111) 原子面是两层挨得很近地成对排列的（见下面的易错框），如果把这样的双层算作一层，(111) 的面密度是 $2\times7.83\times10^{14}=1.57\times10^{15}\,\mathrm{cm^{-2}}$，比 (110) 还大，很多资料说硅的 (111) 面最密，\textbf{就是按双层算的}。课件上这三个面的原子图在 \kj{1-1}{22}。
+\end{exam}
+
+\begin{exam}{练习题 3：硅 $\langle100\rangle$、$\langle110\rangle$、$\langle111\rangle$ 方向的原子线密度 \kj{1-1}{23}}\label{ex:si-lines}
+\textbf{解}：沿所求的方向在晶胞里取一段，数这一段上的原子。两端的原子被相邻的两段共用，各算 $\frac12$。
+\begin{itemize}
+\item $\langle100\rangle$：沿棱，长 $a$，只有两端原子，$2\times\frac12=1$ 个。$\dfrac1a=1.84\times10^{7}\ \mathrm{cm^{-1}}$。
+\item $\langle110\rangle$：沿面对角线，长 $\sqrt2a$，两端各 $\frac12$，中间有面心原子 1 个，共 2 个。$\dfrac{2}{\sqrt2a}=\dfrac{1.41}{a}=2.60\times10^{7}\ \mathrm{cm^{-1}}$。
+\item $\langle111\rangle$：沿体对角线，长 $\sqrt3a$，两端各 $\frac12$，加上 $(\frac14,\frac14,\frac14)a$ 处的第二套原子 1 个，共 2 个。$\dfrac{2}{\sqrt3a}=\dfrac{1.15}{a}=2.13\times10^{7}\ \mathrm{cm^{-1}}$。
+\end{itemize}
+\end{exam}
+
+\begin{warn}[$\langle111\rangle$ 上的原子不是等间距的]
+体对角线上的原子位于 $0,\ \frac14,\ 1$ 处（以对角线长为单位）。前两个只隔 $\frac{\sqrt3}{4}a$，也就是一根键的长度，后面却空出一大段，$(\frac12,\frac12,\frac12)a$ 和 $(\frac34,\frac34,\frac34)a$ 处都没有原子。所以算出来的\textbf{线密度只是平均值}，并不是说原子间距处处等于 $\sqrt3a/2$。(111) 面也有同样的情况：严格地说，沿 [111] 方向，(111) 原子面是成对排成双层的，上面算面密度时只数了其中一层。
+\end{warn}
+
+\begin{idea}[完美单晶如何形成 \kj{1-1}{24}]
+工业上用\textbf{直拉法}（Czochralski 法）生长单晶。先把高纯多晶硅放在石英坩埚里熔化，再用一小块单晶籽晶蘸到液面，一边旋转一边缓慢上提。熔体在籽晶下面按籽晶的晶格排列凝固，于是长成直径几百毫米的圆柱形单晶锭，最后再切成硅片。硅片表面是哪个晶面（常见 (100) 或 (111)），是在切片时选定的。
+\end{idea}
+
+% =====================================================================
+\section*{本章小结}\addcontentsline{toc}{section}{本章小结}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}P{5cm}P{8cm}r@{}}
+\toprule
+要会的事 & 要点 & 页码\\ \midrule
+数晶胞原子 & 顶角 $\frac18$、面 $\frac12$、棱 $\frac14$、内部 1；简单 1、体心 2、面心 4、金刚石 8 & \pageref{rcp:count-cell}\\
+密勒指数 & 截距 $\to$ 倒数 $\to$ 同乘化整；$()\{\}[]\langle\rangle$ 四种括号 & \pageref{rcp:miller}\\
+体、面、线密度 & 原子数 $\div$ 体积、面积、长度；Si $5\times10^{22}\,\mathrm{cm^{-3}}$ & \pageref{fml:density}\\
+金刚石结构 & 两套面心立方错开 $\frac14$ 体对角线，键长 $\frac{\sqrt3}{4}a$，致密度 34\% & \pageref{fml:diamond}\\
+闪锌矿、纤锌矿 & 闪锌矿是两种原子的金刚石结构（GaAs）；纤锌矿是六方的（GaN） & \pageref{sec:diamond}\\
+\bottomrule
+\end{tabular}
+\end{center}

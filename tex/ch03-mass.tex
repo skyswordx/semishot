@@ -1,0 +1,646 @@
+% =====================================================================
+% 第 3 章：有效质量、空穴与典型能带结构（课件 1-3、1-4）
+% =====================================================================
+\chapter{有效质量、空穴与典型能带结构}\label{ch:mass}
+\whereami{3}
+
+\begin{idea}[这一章回答三个问题]
+\begin{enumerate}
+\item 上一章得到了能带 $E(k)$，可是加上电场以后，电子在晶体里到底怎么动？只要把质量换成\textbf{有效质量} $\men$，牛顿第二定律照样能用，晶格周期势的作用全都藏进了 $\men$ 里。
+\item 价带几乎是满的，里面少掉一个电子会怎样？这时整个价带的表现，等于一个带 $+q$、有正质量 $\mep$ 的粒子，这个粒子叫\textbf{空穴}。半导体同时有电子和空穴两种载流子，这是它和金属最大的不同。
+\item 真实的硅、锗、砷化镓，$E(k)$ 长什么样，又怎样测出来？它们导带底附近的等能面是椭球，有效质量可以用\textbf{回旋共振}来测；硅、锗是间接带隙，砷化镓是直接带隙。
+\end{enumerate}
+本章对应课件 1-3（1.3 有效质量、1.4 空穴）和 1-4（1.5 等能面、回旋共振、典型能带结构）。读之前需要知道能带、布里渊区以及直接、间接带隙是什么意思，见\pageref{sec:bz}和\pageref{sec:direct}。
+\end{idea}
+
+\begin{warn}[本章的 $k$ 约定：$k=2\pi/\lambda$，公式里是 $\hbar$]
+课件 1-3、1-4 的公式全部用 $\hbar=h/2\pi$，即 $E=\hbar^2k^2/(2m)$，$v=\frac1\hbar\frac{\dd E}{\dd k}$，布里渊区边界在 $k=\pm\pi/a$。不过课件 \kj{1-3}{12} 那张 $E$、$v$、$m^*$ 三联图取自刘恩科教材，横轴边界标的是 $\pm\frac1{2a}$，用的是另一种约定 $k=1/\lambda$，这时公式里写的是 $h$ 而不是 $\hbar$：$E=h^2k^2/(2m)$，$v=\frac1h\frac{\dd E}{\dd k}$，$m^*=h^2/\frac{\dd^2E}{\dd k^2}$。\textbf{两种约定的结论完全相同，只是不能混用}，用了 $\hbar$ 就配 $\pm\pi/a$，用了 $h$ 就配 $\pm1/(2a)$。上一章\pageref{sec:free-e}和\pageref{sec:bz}也有同样的提醒。
+\end{warn}
+
+% =====================================================================
+\section{从 E-k 关系到有效质量}\label{sec:mass-def}\ix{有效质量}
+
+\begin{idea}[带底附近是一条抛物线]
+导带底附近的 $E(k)$ 总能近似成一条抛物线 $E=\Ec+\frac{\hbar^2k^2}{2\men}$，它和自由电子的 $E=\frac{\hbar^2k^2}{2m_0}$ 长得一样，只是 $m_0$ 换成了 $\men$。\textbf{抛物线越尖，$\men$ 越小；越平，$\men$ 越大。}
+\end{idea}
+
+\paragraph{为什么只看带底和带顶。}
+半导体里真正参与导电的，是导带底附近少量的电子和价带顶附近少量的空穴，因为这些位置的能量最低，最容易被占据（见第 5 章\pageref{sec:fermi}）。所以我们用不着整条 $E(k)$，\textbf{只要知道极值附近的形状就够了}\kj{1-3}{4}。
+
+\paragraph{泰勒展开。}
+泰勒展开的想法很朴素：任何一条光滑的曲线，只看一个点附近的一小段，都可以用一个常数、加一段直线、再加一段抛物线去近似，看的范围越小，近似越好。在极值点上直线那一项正好没有，\textbf{剩下的就是抛物线}。
+
+设导带底在 $k=0$，能量为 $E(0)$。在 $k=0$ 附近做泰勒展开，由于这里是极小值，一阶导数为零：
+\[
+E(k)=E(0)+\underbrace{\left.\frac{\dd E}{\dd k}\right|_{k=0}}_{=0}k+\frac12\left.\frac{\dd^2E}{\dd k^2}\right|_{k=0}k^2+\cdots
+\]
+对一种确定的半导体，$\frac{\dd^2E}{\dd k^2}\big|_{k=0}$ 是一个定值。二阶导数衡量的是斜率变化得有多快，放在图上就是曲线在这里弯得有多厉害，叫\textbf{曲率}：二阶导数大，曲线很快由平变陡，看起来就尖；二阶导数小，曲线迟迟抬不起头来，看起来就平。把展开式写成自由电子那样的形式，就定义出了有效质量\kj{1-3}{6}：
+
+\begin{formula}[label=fml:mass-def]{有效质量的定义（一维）}
+\[
+E(k)=E(0)+\frac{\hbar^2k^2}{2\men},\qquad
+\frac1{\men}=\frac1{\hbar^2}\left.\frac{\dd^2E}{\dd k^2}\right|_{\text{极值处}},\qquad
+\men=\frac{\hbar^2}{\dd^2E/\dd k^2}.
+\]
+有效质量的单位是千克，通常写成电子静止质量 $m_0=9.109\times10^{-31}\,\mathrm{kg}$ 的倍数，例如硅的横向有效质量是 $0.19m_0$。\textbf{它的正负由极值的类型决定}：导带底处 $E$ 有极小值，$\frac{\dd^2E}{\dd k^2}>0$，所以 $\men>0$；价带顶处 $E$ 有极大值，$\frac{\dd^2E}{\dd k^2}<0$，所以价带顶电子的 $\men<0$（后面讲空穴时会把它变回正数）。它的大小则和带宽有关：带越宽（上下跨度大），极值处越尖，曲率越大，$\men$ 就越小；带越窄，$\men$ 越大\kj{1-3}{15}。
+\end{formula}
+
+有效质量的大小意味着什么，用一个数来感受最直接。我们取同一个波矢 $k=10^{9}\,\mathrm{m^{-1}}$，自由电子的能量是 $\hbar^2k^2/2m_0$，约为 $0.038\,\mathrm{eV}$；砷化镓导带的有效质量是 $0.068m_0$，同一个 $k$ 处电子比带底高出约 $0.56\,\mathrm{eV}$，是前者的 $1/0.068\approx15$ 倍。\textbf{有效质量小，抛物线就陡、就尖}，同样的 $k$ 对应高得多的能量。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm,height=5.6cm,axis lines=middle,xmin=-3.6,xmax=3.6,ymin=-2.6,ymax=3.2,
+  xtick={-3.1416,3.1416},xticklabels={$-\frac{\pi}{a}$,$\frac{\pi}{a}$},ytick=\empty,
+  xlabel={$k$},ylabel={$E$},font=\footnotesize,clip=false]
+\addplot[thick,domain=-3.1416:3.1416,samples=80] {0.9+0.9*(1-cos(deg(x)))};
+\addplot[thick,dashed,domain=-1.6:1.6,samples=40] {0.9+0.45*x^2};
+\addplot[thick,domain=-3.1416:3.1416,samples=80] {-0.5-0.8*(1-cos(deg(x)))};
+\addplot[thick,dashed,domain=-1.8:1.8,samples=40] {-0.5-0.4*x^2};
+\draw[gray,densely dotted] (axis cs:-3.1416,-2.6)--(axis cs:-3.1416,3.0);
+\draw[gray,densely dotted] (axis cs:3.1416,-2.6)--(axis cs:3.1416,3.0);
+\node[anchor=west,font=\scriptsize] at (axis cs:1.6,2.25) {导带：抛物线近似 $\Ec+\frac{\hbar^2k^2}{2\men}$};
+\node[anchor=west,font=\scriptsize] at (axis cs:1.75,-1.95) {价带：$\Ev-\frac{\hbar^2k^2}{2\mep}$};
+\node[anchor=east,font=\scriptsize] at (axis cs:-0.1,0.7) {$\Ec$};
+\node[anchor=east,font=\scriptsize] at (axis cs:-0.1,-0.3) {$\Ev$};
+\end{axis}
+\end{tikzpicture}
+
+{\small 实线是一条示意的余弦形能带，虚线是极值处的抛物线近似。两者只在带底、带顶附近重合，所以有效质量只在极值附近才有意义（课件 1-3 p25 的图也是这个道理）。}
+\end{center}
+
+\begin{warn}[有效质量不是电子变重或变轻了]
+电子本身的质量始终是 $m_0$，$\men$ 只是一个\textbf{等效参数}。电子同时受到外力和晶格周期势的作用，把周期势的效果折算进质量以后，就可以只写外力，用 $F=\men a$ 来计算\kj{1-3}{13}。正因为它是折算出来的，$\men$ 可以比 $m_0$ 小很多（砷化镓是 $0.068m_0$），也可以是负的（价带顶）。
+\end{warn}
+
+% =====================================================================
+\section{电子的平均速度：群速度}\label{sec:velocity}\ix{群速度}
+
+\begin{idea}[速度看斜率]
+晶体里的电子是一个波包，它前进的速度是波包的群速度 $v=\frac1\hbar\frac{\dd E}{\dd k}$，也就是 $E(k)$ 曲线的\textbf{斜率}除以 $\hbar$。
+\end{idea}
+
+由布洛赫定理（\pageref{sec:bloch}）可知，晶体中的电子态是调幅平面波。一个 $k$ 确定的平面波铺满整个晶体，处处一样，说不出电子在哪里，也就谈不上它往哪里走。
+
+真实的电子由某个 $k$ 附近许多 $k$ 的布洛赫波叠加成一个\textbf{波包}：这些波长略有差别的波在某个地方步调一致、互相加强，离开那里就渐渐错开、互相抵消，结果只在一小团范围里有明显的振幅，这一团就是电子所在的地方。波包整体移动的速度就是\textbf{群速度}，也就是能量传输的速度\kj{1-3}{9}。
+
+生活里能听到类似的现象：两个音高很接近的音叉一起响，声音会一阵强一阵弱，这个强弱的包络就是由两列频率相近的波叠出来的。量子力学里频率 $\omega=E/\hbar$，于是群速度 $\dd\omega/\dd k$ 为
+
+\begin{formula}[label=fml:vg]{电子的平均速度（群速度）}
+\[
+v=\frac{\dd\omega}{\dd k}=\frac1\hbar\frac{\dd E}{\dd k};\qquad
+\text{在极值附近 }E=E(0)+\frac{\hbar^2k^2}{2\men}\ \Longrightarrow\ v=\frac{\hbar k}{\men}.
+\]
+三维：$\bm v=\frac1\hbar\nabla_{\bm k}E$，速度方向垂直于等能面（等能面见\pageref{sec:ellipsoid}）。
+\end{formula}
+
+先拿自由电子验证一下这个公式没有出错：$E=\hbar^2k^2/2m_0$ 对 $k$ 求导再除以 $\hbar$，得到 $v=\hbar k/m_0=p/m_0$，正是熟悉的速度等于动量除以质量。
+
+从这个公式可以直接读出几件事。带底、带顶处斜率为零，$v=0$，电子不动。自由电子的速度是 $v=\hbar k/m_0$，晶体电子则是 $v=\hbar k/\men$，所以同样的 $k$ 下，$\men$ 越小，\textbf{电子跑得越快}。在布里渊区边界 $k=\pm\pi/a$ 处同样有 $\frac{\dd E}{\dd k}=0$，$v=0$，因为电子在这里发生布拉格反射，形成了驻波（\pageref{sec:kp}）。
+
+% =====================================================================
+\section{电子的加速度与准动量}\label{sec:accel}\ix{有效质量}\ix{有效质量}
+
+\begin{idea}[外力改变的是波矢]
+加上电场以后，外力只改变电子的 $k$，即 $\hbar\frac{\dd k}{\dd t}=F$。$k$ 一变，速度就跟着 $E(k)$ 的斜率变，这样算出来的加速度正好是 $a=F/\men$。
+\end{idea}
+
+\subsection[运动方程的推导]{运动方程的推导（可以照抄）\kj{1-3}{10}\kj{1-3}{11}}
+设外电场强度为 $\mathcal E$，电子受力 $F=-q\mathcal E$。
+\begin{enumerate}
+\item 先从做功出发算能量的变化。功等于力乘位移，$\dd t$ 时间里电子走过的位移是 $v\,\dd t$，再把上一节的速度公式代进去：在 $\dd t$ 时间内外力做功 $\dd E=Fv\,\dd t=F\cdot\frac1\hbar\frac{\dd E}{\dd k}\dd t$。
+\item 另一方面，电子的能量由 $k$ 决定，能量变了说明 $k$ 变了，两者的关系是 $\dd E=\frac{\dd E}{\dd k}\dd k$。同一个 $\dd E$ 有两种写法，令两式相等，消去 $\frac{\dd E}{\dd k}$，得到
+\[\hbar\frac{\dd k}{\dd t}=F.\]
+它和牛顿定律 $\frac{\dd p}{\dd t}=F$ 的形式一样，所以把 $\hbar k$ 叫作\textbf{准动量}。
+\item 加速度是速度对时间的导数。速度 $v$ 通过 $k$ 随时间变化，所以要用链式法则，先对 $k$ 求导，再乘上 $k$ 随时间的变化率 $\frac{\dd k}{\dd t}$，最后把上一步的 $\hbar\frac{\dd k}{\dd t}=F$ 代进去：
+\[
+a=\frac{\dd v}{\dd t}=\frac1\hbar\frac{\dd}{\dd t}\Big(\frac{\dd E}{\dd k}\Big)=\frac1\hbar\frac{\dd^2E}{\dd k^2}\frac{\dd k}{\dd t}=\frac{F}{\hbar^2}\frac{\dd^2E}{\dd k^2}=\frac{F}{\men}.
+\]
+\end{enumerate}
+
+\begin{formula}[label=fml:newton]{晶体中电子的运动方程}
+\[
+\hbar\frac{\dd k}{\dd t}=F,\qquad a=\frac{F}{\men},\qquad \frac1{\men}=\frac1{\hbar^2}\frac{\dd^2E}{\dd k^2}.
+\]
+这里的 $F$ 只包括\textbf{外力}（外电场、磁场），晶格周期势的作用已经包含在 $\men$ 里了。
+\end{formula}
+
+\begin{warn}[$\hbar k$ 不是电子的真实动量]
+布洛赫波 $u_k(x)\ee^{ikx}$ 不是动量算符的本征态，$\hbar k$ 只是一个用来标记状态、满足 $\hbar\dot k=F_{\text{外}}$ 的量，所以叫\textbf{准动量}\kj{1-3}{13}。另外，$k$ 和 $k+2\pi/a$ 是同一个状态，而真实动量不会有这种周期性。
+\end{warn}
+
+\subsection[$E$、$v$、$\men$ 随 $k$ 的变化]{一张图看 $E$、$v$、$\men$ 随 $k$ 的变化\kj{1-3}{12}}
+取一条余弦形能带 $E=E_0(1-\cos ka)$，它的速度正比于 $\sin ka$，有效质量正比于 $1/\cos ka$，三者画在一起如下：
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=3.3cm,axis lines=middle,xmin=-3.5,xmax=3.5,
+  xtick={-3.1416,-1.5708,1.5708,3.1416},xticklabels={$-\frac\pi a$,$-\frac{\pi}{2a}$,$\frac{\pi}{2a}$,$\frac\pi a$},
+  ytick=\empty,font=\scriptsize,clip=true,ymin=-0.3,ymax=2.4,ylabel={$E$},xticklabels={}]
+\addplot[thick,domain=-3.1416:3.1416,samples=80] {1-cos(deg(x))};
+\draw[densely dotted] (axis cs:-1.5708,-0.3)--(axis cs:-1.5708,2.4);\draw[densely dotted] (axis cs:1.5708,-0.3)--(axis cs:1.5708,2.4);
+\end{axis}
+\end{tikzpicture}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=3.3cm,axis lines=middle,xmin=-3.5,xmax=3.5,
+  xtick={-3.1416,-1.5708,1.5708,3.1416},xticklabels={$-\frac\pi a$,$-\frac{\pi}{2a}$,$\frac{\pi}{2a}$,$\frac\pi a$},
+  ytick=\empty,font=\scriptsize,clip=true,ymin=-1.3,ymax=1.3,ylabel={$v$},xticklabels={}]
+\addplot[thick,domain=-3.1416:3.1416,samples=80] {sin(deg(x))};
+\draw[densely dotted] (axis cs:-1.5708,-1.3)--(axis cs:-1.5708,1.3);\draw[densely dotted] (axis cs:1.5708,-1.3)--(axis cs:1.5708,1.3);
+\end{axis}
+\end{tikzpicture}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=3.3cm,axis lines=middle,xmin=-3.5,xmax=3.5,
+  xtick={-3.1416,-1.5708,1.5708,3.1416},xticklabels={$-\frac\pi a$,$-\frac{\pi}{2a}$,$\frac{\pi}{2a}$,$\frac\pi a$},
+  ytick=\empty,font=\scriptsize,clip=true,ymin=-4,ymax=4,ylabel={$\men$}]
+\addplot[thick,domain=-1.33:1.33,samples=60] {1/cos(deg(x))};
+\addplot[thick,dashed,domain=1.81:3.1416,samples=60] {1/cos(deg(x))};
+\addplot[thick,dashed,domain=-3.1416:-1.81,samples=60] {1/cos(deg(x))};
+\draw[densely dotted] (axis cs:-1.5708,-4)--(axis cs:-1.5708,4);\draw[densely dotted] (axis cs:1.5708,-4)--(axis cs:1.5708,4);
+\end{axis}
+\end{tikzpicture}
+
+{\small 上图是能量；中图是速度，在拐点 $k=\pm\frac{\pi}{2a}$ 处最大；下图是有效质量，带底附近为正（实线），带顶附近为负（虚线），在拐点处 $\frac{\dd^2E}{\dd k^2}=0$，$\men\to\pm\infty$（点线标出拐点）。}
+\end{center}
+
+\begin{idea}[带顶附近的电子为什么越推越慢]
+在带的上半部分，电场继续把 $k$ 往前推，$E(k)$ 的斜率反而在变小，于是速度减小，加速度和外力方向相反，表现为负质量。从物理上看，这是因为晶格对电子的反作用（布拉格反射）超过了外力。同样的道理也说明，\textbf{一个完全填满的能带，所有电子一起移动 $k$，总电流仍然是零}，导电只能靠不满的带（下一节）。
+\end{idea}
+
+% =====================================================================
+\section{有效质量的意义与判读题}\label{sec:mass-meaning}
+
+\begin{formula}[label=fml:mass-meaning]{有效质量的意义（课件总结）}
+有效质量概括了半导体内部势场对电子的作用，有了它，讨论外力作用下的运动时就可以不再去管内部势场\kj{1-3}{13}。而且 $\men$ 不只是一个计算上的参数，\textbf{它可以由实验直接测定}（回旋共振，\pageref{sec:cyclotron}）。
+
+判读的时候记住一条规则：\textbf{$E(k)$ 曲线在极值处越尖（开口越窄），有效质量越小；越平（开口越宽），有效质量越大}。符号上，导带底的 $\men>0$，价带顶电子的 $\men<0$，对应的空穴 $\mep=-\men>0$。
+\end{formula}
+
+\subsection{从图上比较有效质量}
+\begin{exam}{讨论题：哪条带的有效质量大 \kj{1-3}{14}}\label{ex:mass-discuss}
+图 1 给出两种可能的导带 A、B，问哪一条的电子有效质量较大；图 2 给出两种可能的价带 A、B，问哪一条的空穴有效质量较大。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=f1,width=5.4cm,height=4.6cm,axis lines=middle,xmin=-2,xmax=2,ymin=-0.3,ymax=3,ticks=none,xlabel={$k$},ylabel={$E$},font=\scriptsize,title={图 1：导带}]
+\addplot[thick,domain=-1.15:1.15] {2*x^2};\node at (axis cs:1.2,2.85) {A};
+\addplot[thick,dashed,domain=-2:2] {0.6*x^2};\node at (axis cs:1.95,2.0) {B};
+\end{axis}
+\begin{axis}[at={(f1.east)},anchor=west,xshift=1.2cm,width=5.4cm,height=4.6cm,axis lines=middle,xmin=-2,xmax=2,ymin=-3,ymax=0.3,ticks=none,xlabel={$k$},ylabel={$E$},font=\scriptsize,title={图 2：价带}]
+\addplot[thick,dashed,domain=-1.15:1.15] {-2*x^2};\node at (axis cs:1.2,-2.85) {A};
+\addplot[thick,domain=-2:2] {-0.6*x^2};\node at (axis cs:1.95,-2.0) {B};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{解}：由 $\men=\hbar^2/\frac{\dd^2E}{\dd k^2}$ 可知，要比的是极值处的曲率。
+
+图 1 里，A 开口窄、曲率大，$\men$ 小；B 开口宽、曲率小，$\men$ 大，所以\textbf{导带 B 的电子有效质量较大}。
+
+图 2 里，价带顶电子的 $\men<0$，空穴的 $\mep=-\men=\hbar^2/\big|\frac{\dd^2E}{\dd k^2}\big|$，同样是曲率越小，有效质量越大。A 开口窄，B 开口宽，所以\textbf{价带 B 的空穴有效质量较大}。
+
+（图中的线型按课件画：图 1 的 A 是实线、B 是虚线，图 2 的 A 是虚线、B 是实线。判断时只看开口宽窄，与线型无关。）
+\end{exam}
+
+\subsection{由 $E(k)$ 表达式求有效质量}
+\begin{recipe}[label=rcp:mass-from-Ek]{已知 $E(k)$ 表达式，求禁带宽度和有效质量}
+\zhongdian{由 $E(k)$ 求禁带宽度和有效质量}
+\begin{enumerate}
+\item[①] 导带：令 $\frac{\dd\Ec}{\dd k}=0$ 求带底位置 $k_{\min}$，代回得 $E_{\mathrm c,\min}$。
+\item[②] 价带：令 $\frac{\dd\Ev}{\dd k}=0$ 求带顶位置 $k_{\max}$，代回得 $E_{\mathrm v,\max}$。
+\item[③] $\Eg=E_{\mathrm c,\min}-E_{\mathrm v,\max}$；如果 $k_{\min}\ne k_{\max}$，就是间接带隙（\pageref{sec:direct}）。
+\item[④] $\men=\hbar^2\big/\frac{\dd^2\Ec}{\dd k^2}\big|_{k_{\min}}$；价带顶电子有效质量 $\hbar^2\big/\frac{\dd^2\Ev}{\dd k^2}\big|_{k_{\max}}$（负数），空穴 $\mep$ 取它的相反数。
+\item[⑤] 准动量变化 $\hbar\Delta k=\hbar|k_{\min}-k_{\max}|$。
+\end{enumerate}
+\end{recipe}
+
+\begin{exam}{补充例题（刘恩科《半导体物理学》习题 1-1）}\label{ex:mass-liu11}
+设晶格常数为 $a$ 的一维晶格，导带极小值附近和价带极大值附近的能量分别为
+\[
+\Ec(k)=\frac{\hbar^2k^2}{3m_0}+\frac{\hbar^2(k-k_1)^2}{m_0},\qquad
+\Ev(k)=\frac{\hbar^2k_1^2}{6m_0}-\frac{3\hbar^2k^2}{m_0},
+\]
+$m_0$ 为电子惯性质量，$k_1=\pi/a$，$a=0.314\,\mathrm{nm}$。求：(1) 禁带宽度；(2) 导带底电子有效质量；(3) 价带顶电子有效质量；(4) 价带顶电子跃迁到导带底时准动量的变化。
+
+\textbf{解}：照\pageref{rcp:mass-from-Ek}的套路。
+\begin{enumerate}
+\item[(1)] $\frac{\dd\Ec}{\dd k}=\frac{2\hbar^2k}{3m_0}+\frac{2\hbar^2(k-k_1)}{m_0}=0\Rightarrow k=\frac34k_1$，
+$E_{\mathrm c,\min}=\frac{\hbar^2}{m_0}\Big(\frac{9k_1^2/16}{3}+\frac{k_1^2}{16}\Big)=\frac{\hbar^2k_1^2}{4m_0}$。
+$\frac{\dd\Ev}{\dd k}=-\frac{6\hbar^2k}{m_0}=0\Rightarrow k=0$，$E_{\mathrm v,\max}=\frac{\hbar^2k_1^2}{6m_0}$。
+\[
+\Eg=\frac{\hbar^2k_1^2}{m_0}\Big(\frac14-\frac16\Big)=\frac{\hbar^2k_1^2}{12m_0}.
+\]
+代数：$k_1=\pi/(0.314\times10^{-9})=1.0005\times10^{10}\,\mathrm{m^{-1}}$，$\frac{\hbar^2k_1^2}{m_0}=\frac{(1.0546\times10^{-34})^2(1.0005\times10^{10})^2}{9.109\times10^{-31}}\,\mathrm J=7.63\,\mathrm{eV}$，所以 $\Eg=7.63/12=0.636\,\mathrm{eV}$。
+\item[(2)] $\frac{\dd^2\Ec}{\dd k^2}=\frac{2\hbar^2}{3m_0}+\frac{2\hbar^2}{m_0}=\frac{8\hbar^2}{3m_0}$，$\men=\frac38m_0=0.375m_0$。
+\item[(3)] $\frac{\dd^2\Ev}{\dd k^2}=-\frac{6\hbar^2}{m_0}$，价带顶电子有效质量 $=-\frac16m_0$（对应空穴 $\mep=\frac16m_0$）。
+\item[(4)] 带顶在 $k=0$，带底在 $k=\frac34k_1$，准动量变化 $\hbar\cdot\frac34k_1=1.0546\times10^{-34}\times7.504\times10^{9}=7.91\times10^{-25}\,\mathrm{kg\cdot m/s}$。带底、带顶不在同一个 $k$，这是间接带隙，跃迁要声子帮忙提供这份准动量（\pageref{sec:direct}）。
+\end{enumerate}
+\end{exam}
+
+% =====================================================================
+\section{空穴}\label{sec:hole}\ix{空穴}
+
+\begin{idea}[用一个假想粒子代替一整群电子]
+价带里少了一个电子以后，剩下那一大群价电子的集体运动，等效于\textbf{一个带正电 $+q$、有效质量为正 $\mep$、速度等于那个空状态速度的粒子}，这个假想的粒子叫空穴。有了空穴，就不用再去跟踪价带里的 $10^{22}$ 个电子。
+\end{idea}
+
+\subsection[晶格图像：共价键上的空位]{晶格图像：共价键上的空位\kj{1-3}{18}}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\scriptsize]
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2} {
+  \node[circle,draw,thick,minimum size=0.55cm,inner sep=0] (a\x\y) at (\x,\y) {Si};}
+\foreach \x in {0,1,2} \foreach \y in {0,1,2} {\pgfmathtruncatemacro{\xx}{\x+1}
+  \draw (a\x\y.east) ++(0,0.06) -- ($(a\xx\y.west)+(0,0.06)$); \draw (a\x\y.east) ++(0,-0.06) -- ($(a\xx\y.west)+(0,-0.06)$);}
+\foreach \x in {0,1,2,3} \foreach \y in {0,1} {\pgfmathtruncatemacro{\yy}{\y+1}
+  \draw (a\x\y.north) ++(0.06,0) -- ($(a\x\yy.south)+(0.06,0)$); \draw (a\x\y.north) ++(-0.06,0) -- ($(a\x\yy.south)+(-0.06,0)$);}
+% 断掉一个键
+\fill[white] (1.36,1.0) rectangle (1.64,1.12);
+\draw[thick] (1.5,1.06) circle (0.07); \node[above=1pt] at (1.5,1.1) {空穴 $\oplus$};
+\fill (2.6,1.75) circle (0.06); \node[right] at (2.62,1.75) {导电电子 $\ominus$};
+\draw[-{Stealth},dashed] (1.55,1.15) to[bend left=30] (2.55,1.7);
+\draw[-{Stealth},thick] (0.62,1.06) -- (1.3,1.06); \node[below] at (0.95,1.0) {邻近价电子补位};
+\end{tikzpicture}
+
+{\small 价电子挣脱共价键成为导电电子（虚线箭头），键上留下一个空位。邻近键上的电子跳过来补位，空位就向反方向移动，看起来像一个正电荷在动。}
+\end{center}
+
+价带顶部的电子被激发到导带，从晶格上看，就是共价键上缺了一个电子，出现一个空位置，同时晶格间隙中多了一个导电电子。这个空状态带正电，叫空穴，它能导电，也有有效质量\kj{1-3}{18}。在本征半导体中，\textbf{电子和空穴是成对产生的}，$n=p=\nit$，这里的 $\nit$ 叫\textbf{本征载流子浓度}，第 5 章会算它（室温硅约 $1.5\times10^{10}\,\mathrm{cm^{-3}}$，下面的例题会用到）。
+
+\subsection[能带图像：满带不导电，少一个电子就导电]{能带图像：满带不导电，少一个电子就导电\kj{1-3}{22}\kj{1-3}{23}}
+先看满带。$E(k)$ 关于 $k$ 对称，$v(-k)=-v(k)$，满带里每个 $k$ 都有一个 $-k$ 与之配对，两者的速度互相抵消，所以\textbf{满带电流为零}。加上电场以后，所有电子的 $k$ 以同样的速率 $\dot k=-q\mathcal E/\hbar$ 移动，满带仍然是满的（移出布里渊区边界的电子从另一边回来），总电流还是零。
+
+再看少一个电子的情形。设价带中只有状态 $k$ 空着，其余全满。在电场作用下，所有电子的 $k$ 一起移动，\textbf{那个空状态也就以完全相同的方式移动}，也就是说，空状态的 $k$ 变化和电子的 $k$ 变化相同。
+
+这和停车场里的情形很像。一排车位停满了车，只空出一个，前面的车开走一辆，后面的车依次往前挪，空位就一格一格地往后跑。与其去记每一辆车挪了多少，不如\textbf{只盯着那个空位}，描述起来简单得多，空穴扮演的就是这个空位的角色。比方不准的地方在于车是真的在挪动，而价带里变化的是电子的状态；另外，空位在这里只是没有车，空穴却带正电、有正的有效质量，这两点要靠下面的数学才能说清。
+
+\subsection[空穴的数学描述]{空穴的数学描述（可以照抄）\kj{1-3}{24}\kj{1-3}{26}}
+\begin{enumerate}
+\item 设价带只缺状态 $k$ 的电子，价带总电流密度为 $J$（单位体积计）。
+\item 假想用一个电子把状态 $k$ 填上，这个电子贡献的电流是 $(-q)v(k)$，而填满以后总电流为零，于是
+\[J+(-q)v(k)=0\ \Longrightarrow\ J=(+q)\,v(k).\]
+\item 所以价带的电流，等于\textbf{一个电荷为 $+q$、以空状态 $k$ 处电子速度 $v(k)$ 运动的粒子}产生的电流。
+\item 再看加速度。空状态的 $k$ 和电子的 $k$ 变化得一模一样，所以空状态处的速度 $v(k)$ 怎样变，就看一个处在同一个 $k$ 上的电子怎样加速，可以直接套用电子的运动方程 $a=F/\men$，其中 $F=-q\mathcal E$。空状态在价带顶附近，那里的电子有效质量为负，$\men<0$，因此
+\[\frac{\dd v(k)}{\dd t}=\frac{-q\mathcal E}{\men}=\frac{+q\mathcal E}{-\men}=\frac{q\mathcal E}{\mep},\qquad \mep\equiv-\men>0.\]
+这正是一个带 $+q$、质量 $\mep>0$ 的粒子在电场 $\mathcal E$ 中的牛顿方程。
+\end{enumerate}
+
+\begin{formula}[label=fml:hole]{空穴的性质}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& 导带电子 & 价带空穴\\ \midrule
+电荷 & $-q$ & $+q$\\
+有效质量 & $\men=\hbar^2/\frac{\dd^2E}{\dd k^2}>0$（带底） & $\mep=-\hbar^2/\frac{\dd^2E}{\dd k^2}>0$（带顶）\\
+速度 & $v(k)$ & 等于空状态 $k$ 处电子的速度 $v(k)$\\
+在能带图上 & 越往上能量越高 & \textbf{越往下能量越高}\\
+运动方程 & $\men a=-q\mathcal E$ & $\mep a=+q\mathcal E$\\
+\bottomrule
+\end{tabular}
+\end{center}
+两种载流子同时导电，是半导体与金属最大的差异，金属里只有电子一种载流子\kj{1-3}{27}。
+\end{formula}
+
+\begin{warn}[空穴的几个常见误解]
+\begin{itemize}
+\item \textbf{空穴不是正电子}，它只是对价带里大量电子集体行为的等效描述，离开晶体就不存在了。
+\item 在能带图上，\textbf{空穴越往下能量越高}。这是因为要在价带更深处造出空穴，就得把能量更低的电子激发走，花的能量更多\kj{2-1}{8}。所以空穴像气泡一样往价带顶浮，平衡时集中在价带顶附近。
+\item 空穴的速度方向与空状态电子的速度方向相同，而不是相反。它在同一电场下与电子向相反方向加速，所以两者的电流\textbf{同向相加}，$\sigma=nq\mu_n+pq\mu_p$（下一节）。
+\item 有的教材（如 Neamen）把空穴波矢记成 $k_h=-k_e$，课件不用这个约定，按上面的写法即可。
+\end{itemize}
+\end{warn}
+
+% =====================================================================
+\section{两种载流子的电导率}\label{sec:sigma}\ix{电导率}\ix{漂移与迁移率}
+
+\begin{formula}[label=fml:sigma]{电导率 \kj{1-3}{20}}
+\[
+\sigma=nq\mu_n+pq\mu_p,\qquad \rho=\frac1\sigma .
+\]
+其中 $n,p$ 是电子、空穴浓度（$\mathrm{cm^{-3}}$）；$\mu_n,\mu_p$ 是\textbf{迁移率}（$\mathrm{cm^2/(V\cdot s)}$），即单位电场下的平均漂移速度，$v_{\mathrm d}=\mu\mathcal E$；$\sigma$ 的单位是 $\mathrm{S/cm}=1/(\Omega\cdot\mathrm{cm})$。迁移率 $\mu=q\tau_{\mathrm m}/m_{\mathrm c}$（$m_{\mathrm c}$ 是电导有效质量，定义见\pageref{fml:mass-avg}）\textbf{与有效质量成反比}（$\tau_{\mathrm m}$ 是两次散射之间的平均时间），详见\pageref{sec:drift}。
+\end{formula}
+
+\begin{exam}{本征硅的电导率}\label{ex:sigma-si}
+300 K 本征硅，$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$，$\mu_n=1350$，$\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$，求 $\sigma$ 和 $\rho$。
+
+\textbf{解}：$n=p=\nit$，
+$\sigma=\nit q(\mu_n+\mu_p)=1.5\times10^{10}\times1.602\times10^{-19}\times1830=4.40\times10^{-6}\,\mathrm{S/cm}$，
+$\rho=1/\sigma=2.27\times10^{5}\,\Omega\cdot\mathrm{cm}$，纯硅几乎是绝缘的。如果掺入 $10^{15}\,\mathrm{cm^{-3}}$ 的磷，$\sigma\approx10^{15}\times1.602\times10^{-19}\times1350=0.22\,\mathrm{S/cm}$，电导率涨了约五万倍，第 4 章讲的掺杂起的正是这个作用。
+\end{exam}
+
+% =====================================================================
+\section{等能面}\label{sec:ellipsoid}\ix{等能面}
+
+\begin{idea}[三维里的等能面]
+在三维晶体里，把 $E(\bm k)$ 取同一个值的所有 $\bm k$ 点连起来，得到一个闭合曲面，叫等能面。导带底附近的等能面是\textbf{椭球面}，三个方向的有效质量相同时，它退化成\textbf{球面}。
+\end{idea}
+
+\subsection{从球面到椭球面}
+先用一维的情形热身。一维里能量为 $E$ 的状态只有 $k$ 和 $-k$ 两个点；到了三维，$\bm k=(k_x,k_y,k_z)$ 是一个点，能量相同的点连起来就成了一张曲面，好比地图上把海拔相同的点连成等高线。
+
+实际晶体往往是各向异性的，沿不同的 $\bm k$ 方向，$E(\bm k)$ 关系不同，有效质量也不同，而且能带极值不一定在 $k=0$\kj{1-4}{4}。这时能量从带底往外升高的快慢因方向而异，等能面就\textbf{从球被拉成了橄榄球那样的椭球}。设导带底在 $\bm k_0$，把坐标轴选得沿椭球主轴（就是橄榄球最长和最短的那几个对称方向），在 $\bm k_0$ 附近做三维泰勒展开（在主轴坐标下交叉项为零，也就是不会出现 $k_xk_y$ 这种混在一起的项），再以 $\bm k_0$ 为原点、令 $E(\bm k_0)=\Ec$，就得到\kj{1-4}{5}
+
+\begin{formula}[label=fml:ellipsoid]{等能面方程}
+\[
+E(\bm k)=\Ec+\frac{\hbar^2}{2}\Big(\frac{k_x^2}{m_x^*}+\frac{k_y^2}{m_y^*}+\frac{k_z^2}{m_z^*}\Big)
+\iff
+\frac{k_x^2}{\frac{2m_x^*(E-\Ec)}{\hbar^2}}+\frac{k_y^2}{\frac{2m_y^*(E-\Ec)}{\hbar^2}}+\frac{k_z^2}{\frac{2m_z^*(E-\Ec)}{\hbar^2}}=1 .
+\]
+椭球的三个半轴长为 $\sqrt{2m_i^*(E-\Ec)}/\hbar$（令另外两个分量为零，就能从左边的式子直接解出来），所以\textbf{哪个方向有效质量大，椭球就在哪个方向长}，因为有效质量大的方向上抛物线平，要走得更远，能量才升到同一个 $E$。
+在各向同性的情形，$m_x^*=m_y^*=m_z^*=\men$，$E=\Ec+\frac{\hbar^2k^2}{2\men}$，等能面是球面\kj{1-4}{7}。
+\end{formula}
+
+\subsection{硅：6 个旋转椭球}
+先认识几个点的名字，后面会反复用到：布里渊区中心 $\bm k=0$ 记作 $\Gamma$，从中心沿 $\langle100\rangle$ 方向走到区边界的那一点记作 X，沿 $\langle111\rangle$ 方向走到区边界的那一点记作 L。
+
+硅的导带底不在布里渊区中心，而在 $\langle100\rangle$ 方向上，离中心的距离约为中心到边界 X 点距离的 0.85。由于立方对称，$[100],[\bar100],[010],[0\bar10],[001],[00\bar1]$ 六个方向是等价的，所以共有 6 个能量相同的椭球\kj{1-4}{6}。每个椭球都是旋转椭球，长轴沿所在的 $\langle100\rangle$ 轴，对应\textbf{纵向有效质量} $m_l$，垂直方向的两个轴等长，对应\textbf{横向有效质量} $m_t$\kj{1-4}{17}。以长轴沿 $k_z$ 的那一对为例：
+\[
+E(\bm k)=\Ec+\frac{\hbar^2}{2}\Big(\frac{k_x^2+k_y^2}{m_t}+\frac{(k_z-k_{0z})^2}{m_l}\Big),\qquad m_l=0.98m_0,\ m_t=0.19m_0 .
+\]
+代数看看这个椭球有多扁：长轴和短轴之比是 $\sqrt{m_l/m_t}=\sqrt{0.98/0.19}\approx2.3$，也就是说，沿长轴走的距离是沿短轴的两倍多，能量才升到同一个值。
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\draw[->] (0,0)--(3.2,0) node[right]{$k_y$};
+\draw[->] (0,0)--(0,2.9) node[above]{$k_z$};
+\draw[->] (0,0)--(-1.9,-1.45) node[below left]{$k_x$};
+\draw[gray] (-3.2,0)--(0,0); \draw[gray] (0,-2.9)--(0,0); \draw[gray] (0,0)--(1.9,1.45);
+\foreach \c/\r/\n in {{(2.2,0)}/0/3,{(-2.2,0)}/0/4,{(0,2.0)}/90/5,{(0,-2.0)}/90/6} {
+  \draw[thick,fill=gray!25,rotate around={\r:\c}] \c ellipse (0.62 and 0.27); \node at \c {\n};}
+\foreach \c/\n in {{(-1.3,-1.0)}/1,{(1.3,1.0)}/2} {
+  \draw[thick,fill=gray!25,rotate around={37:\c}] \c ellipse (0.55 and 0.25); \node at \c {\n};}
+\node[align=left,anchor=west] at (3.4,1.2) {每个椭球长轴沿所在的坐标轴：\\ 1、2 沿 $k_x$：$m_x=m_l,\ m_y=m_z=m_t$\\ 3、4 沿 $k_y$：$m_y=m_l,\ m_x=m_z=m_t$\\ 5、6 沿 $k_z$：$m_z=m_l,\ m_x=m_y=m_t$};
+\end{tikzpicture}
+
+{\small 硅导带底的 6 个等能椭球（示意，编号同课件 1-4 p17）。}
+\end{center}
+
+\subsection{锗：8 个半椭球}
+锗的导带底在 $\langle111\rangle$ 方向与布里渊区边界的交点，即 L 点。8 个 $\langle111\rangle$ 方向各有一个旋转椭球，但椭球中心恰好落在区边界上，只有一半在第一布里渊区内，所以 8 个半椭球合起来相当于 \textbf{4 个完整椭球}\kj{1-4}{21}。锗的 $m_l=1.64m_0$，$m_t=0.0819m_0$。
+
+\subsection{多能谷的两种平均有效质量}
+\begin{formula}[label=fml:mass-avg]{多能谷时的两种平均有效质量（为第 5、6 章准备）}
+设导带有 $s$ 个等价的旋转椭球（硅 $s=6$，锗 $s=4$），价带顶有重空穴、轻空穴两支，则
+\[
+\mdn=s^{2/3}\big(m_lm_t^2\big)^{1/3},\qquad
+\mdp=\Big[(m_p)_h^{3/2}+(m_p)_l^{3/2}\Big]^{2/3},\qquad
+\frac1{m_{\mathrm c}}=\frac13\Big(\frac1{m_l}+\frac2{m_t}\Big).
+\]
+$\mdn,\mdp$ 叫\textbf{状态密度有效质量}，计算态密度和 $\Nc,\Nv$ 时用（\pageref{sec:dos}）；$m_{\mathrm c}$ 叫\textbf{电导有效质量}，计算迁移率时用（\pageref{sec:drift}）。两者都是把几个形状各异的能谷换成一个假想的球形能谷，只是换的标准不同：状态密度有效质量要求假想能谷在同样的能量范围里装下同样多的状态，所以要把 $s$ 个谷的状态都算进去；电导有效质量要求在电场下给出同样的平均加速，所以是三个方向的 $1/m$ 取平均。把硅的数代进去，$\mdn=6^{2/3}(0.98\times0.19^2)^{1/3}m_0\approx1.08m_0$，与下表一致。
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $m_l/m_0$ & $m_t/m_0$ & $s$ & $\mdn/m_0$ & $m_{\mathrm c}/m_0$\\ \midrule
+Si & 0.98 & 0.19 & 6 & 1.08 & 0.26\\
+Ge & 1.64 & 0.0819 & 4 & 0.56 & 0.12\\
+\bottomrule
+\end{tabular}
+\end{center}
+价带：Si $(m_p)_h=0.53m_0$，$(m_p)_l=0.16m_0$，$\mdp=0.59m_0$；Ge $(m_p)_h=0.36m_0$，$(m_p)_l=0.044m_0$，$\mdp=0.37m_0$（与课件 3-2 p13 参数表一致）。
+\end{formula}
+
+% =====================================================================
+\section{回旋共振}\label{sec:cyclotron}\ix{回旋共振}
+
+\begin{idea}[用转圈的频率称出有效质量]
+把半导体放进恒定磁场 $B$ 里，载流子会绕着磁场转圈，转圈的角频率 $\omega_c=qB/m^*$ 只由有效质量决定。这时再加一束频率为 $\omega$ 的交变电磁波（微波），当 $\omega=\omega_c$ 时，能量会被强烈吸收。所以\textbf{测出吸收峰对应的 $B$ 和 $\omega$，也就测出了 $m^*$。}
+\end{idea}
+
+\subsection[各向同性：推导]{各向同性：推导（可以照抄）\kj{1-4}{9}\kj{1-4}{10}}
+设电子在垂直于 $B$ 的平面内以速度 $v$ 做半径为 $r$ 的圆周运动。它的向心加速度是 $v^2/r$，角频率 $\omega_c=v/r$，所需的向心力为 $m^*v^2/r=m^*\omega_cv$。这个向心力由洛伦兹力 $qvB$ 提供，令两者相等，$m^*\omega_cv=qvB$，就得到
+\begin{formula}[label=fml:cyclotron-iso]{回旋共振频率（各向同性）}
+\[
+\omega_c=\frac{qB}{m^*},\qquad m^*=\frac{qB}{\omega_c}.
+\]
+$B$ 的单位是特斯拉（T），$\omega_c$ 的单位是 rad/s，频率 $f_c=\omega_c/2\pi$。
+\end{formula}
+
+这个结果里最值得注意的是速度 $v$ 和半径 $r$ 都消掉了：跑得快的载流子转大圈，跑得慢的转小圈，\textbf{转一圈用的时间却一样}。所以样品里成千上万个速度各异的载流子，都以同一个频率转圈，它们会在同一个频率上一起吸收微波，吸收峰才清楚，读出的这个频率又只和 $m^*$ 有关。
+
+\begin{exam}{回旋频率有多大、为什么要低温}\label{ex:cyclotron-num}
+$B=0.1\,\mathrm T$，$m^*=0.19m_0$。
+
+\textbf{解}：$\omega_c=\frac{1.602\times10^{-19}\times0.1}{0.19\times9.109\times10^{-31}}=9.26\times10^{10}\,\mathrm{rad/s}$，$f_c=1.47\times10^{10}\,\mathrm{Hz}$，约 15 GHz，在微波波段。
+
+载流子要在两次散射之间至少转过一弧度（约六分之一圈），吸收峰才会清楚，也就是要求 $\omega_c\tau>1$，$\tau>1/\omega_c\approx1.1\times10^{-11}\,\mathrm s$。而室温下的散射时间通常在 $10^{-13}\,\mathrm s$ 量级，所以回旋共振实验要用\textbf{高纯样品，并在低温（液氦温度）下做}，以减少杂质散射和晶格散射，同时常用光照产生少量载流子。
+\end{exam}
+
+\subsection[各向异性：推导到行列式]{各向异性：推导到行列式\kj{1-4}{11} 到 \kj{1-4}{14}}
+取等能椭球的三个主轴为坐标轴，三个方向的有效质量分别是 $m_x^*,m_y^*,m_z^*$，磁场 $\bm B$ 的方向余弦为 $(\alpha,\beta,\gamma)$，即 $\bm B=B(\alpha,\beta,\gamma)$。
+\begin{enumerate}
+\item[(1)] 磁场力 $\bm F=-q\,\bm v\times\bm B$，其 $x$ 分量 $-qB(\gamma v_y-\beta v_z)$，其余轮换。
+\item[(2)] 沿主轴各自用牛顿定律：$m_x^*\frac{\dd v_x}{\dd t}=-qB(\gamma v_y-\beta v_z)$，$y$、$z$ 同理。
+\item[(3)] 载流子做周期运动，速度的每个分量都随时间来回振荡，和自由电子那一节一样，用复指数来写最方便，因为对时间求导只相当于乘上 $i\omega$。试解 $v_x=v_x'\ee^{i\omega t}$，$v_y=v_y'\ee^{i\omega t}$，$v_z=v_z'\ee^{i\omega t}$，$\frac{\dd}{\dd t}\to i\omega$。
+\item[(4)] 得到关于 $v_x',v_y',v_z'$ 的齐次线性方程组：
+\[
+\begin{cases}
+i\omega m_x^*v_x'+qB\gamma v_y'-qB\beta v_z'=0\\
+-qB\gamma v_x'+i\omega m_y^*v_y'+qB\alpha v_z'=0\\
+qB\beta v_x'-qB\alpha v_y'+i\omega m_z^*v_z'=0
+\end{cases}
+\qquad
+\begin{vmatrix}
+i\omega m_x^* & qB\gamma & -qB\beta\\
+-qB\gamma & i\omega m_y^* & qB\alpha\\
+qB\beta & -qB\alpha & i\omega m_z^*
+\end{vmatrix}=0 .
+\]
+要有非零解，系数行列式必须为零。这和克龙尼克-潘纳模型里的道理相同（\pageref{sec:kp}）：三个速度分量全为零的解总是有的，但那表示载流子不动；要让它真的转起来，$\omega$ 只能取让行列式为零的值，\textbf{这个值就是回旋频率}。
+\item[(5)] 展开行列式（交叉项 $\pm q^3B^3\alpha\beta\gamma$ 正好抵消）：
+\[
+i\omega\Big[-\omega^2m_x^*m_y^*m_z^*+q^2B^2\big(m_x^*\alpha^2+m_y^*\beta^2+m_z^*\gamma^2\big)\Big]=0 .
+\]
+\end{enumerate}
+
+\begin{formula}[label=fml:cyclotron-aniso]{回旋共振频率（各向异性）}
+\[
+\omega_c=\frac{qB}{m^*},\qquad
+\frac1{m^*}=\sqrt{\frac{m_x^*\alpha^2+m_y^*\beta^2+m_z^*\gamma^2}{m_x^*m_y^*m_z^*}} .
+\]
+旋转椭球（$m_x^*=m_y^*=m_t$，$m_z^*=m_l$，长轴与 $\bm B$ 夹角 $\theta$，$\gamma=\cos\theta$）：
+\[
+\frac1{m^*}=\sqrt{\frac{m_t\sin^2\theta+m_l\cos^2\theta}{m_t^2m_l}}\qquad
+\Big(\theta=0:\ m^*=m_t;\quad \theta=90^\circ:\ m^*=\sqrt{m_tm_l}\Big).
+\]
+\end{formula}
+
+\begin{warn}[方向余弦按谁的坐标取]
+$(\alpha,\beta,\gamma)$ 是 $\bm B$ 相对于\textbf{这个椭球的主轴}的方向余弦，不是相对实验室坐标的。硅的 6 个椭球主轴各不相同，同一个 $\bm B$ 对不同椭球的方向余弦也就不同，所以会出现几个吸收峰（下一节）。磁场方向写成晶向 $[hkl]$ 时，由于立方晶体里 $\bm k$ 空间的 $k_x,k_y,k_z$ 轴与实空间的 $x,y,z$ 轴方向一致，可以直接用晶向算方向余弦\kj{1-4}{17}。
+\end{warn}
+
+\begin{idea}[推导用到了哪些工具]
+课件 1-4 p14 总结了这段推导用到的工具：磁场力和力与速度的关系来自经典力学，速度的试解 $\ee^{i\omega t}$ 来自波动的思路，有非零解要求行列式为零则是线性代数。\textbf{整个推导没有新的物理}，只是把 $F=ma$ 换成了沿三个主轴各自写的 $F_i=m_i^*a_i$。
+\end{idea}
+
+% =====================================================================
+\section{硅中能测到几个吸收峰}\label{sec:peaks}\ix{回旋共振}
+
+\begin{recipe}[label=rcp:peaks]{数吸收峰（立方晶系、能谷沿 $\langle100\rangle$ 的硅）}
+\begin{enumerate}
+\item[①] 写出磁场方向 $[l\,m\,n]$，归一化：$\cos^2$ 的三个值是 $\frac{l^2}{l^2+m^2+n^2},\frac{m^2}{\cdot},\frac{n^2}{\cdot}$。
+\item[②] 沿 $\pm k_x$ 的一对椭球（1、2）与 $\bm B$ 夹角余弦平方为第一个值，$\pm k_y$（3、4）为第二个，$\pm k_z$（5、6）为第三个。
+\item[③] \textbf{三个 $\cos^2\theta$ 里有几个不同的值，就有几个吸收峰}；各峰的 $m^*$ 代入旋转椭球公式（\pageref{fml:cyclotron-aniso}所在框）。
+\end{enumerate}
+\end{recipe}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lllcl@{}}
+\toprule
+$\bm B$ 方向 & 三对椭球的 $\cos^2\theta$ & 分组 & 峰数 & $m^*/m_0$（$m_l=0.98$，$m_t=0.19$）\\ \midrule
+$[111]$ & $\frac13,\frac13,\frac13$ & 6 个椭球一样 & 1 & 0.279\\
+$[110]$ & $\frac12,\frac12,0$ & 1 到 4 一组，5、6 一组 & 2 & 0.246（4 个椭球），0.432（2 个）\\
+$[100]$ & $1,0,0$ & 1、2 一组，3 到 6 一组 & 2 & 0.190（$=m_t$），0.432（$=\sqrt{m_tm_l}$）\\
+任意方向 & 三个值都不同 & 三组 & 3 & 三个不同值\\
+\bottomrule
+\end{tabular}
+
+{\small 课件 1-4 p18 到 p20 的结论是：$[111]$ 一个峰，$[110]$ 两个，$[100]$ 两个，任意方向三个。表中数值由测试脚本 \texttt{tests/test\_mass.py} 核对过。}
+\end{center}
+
+\begin{exam}{为什么 $[111]$ 只有一个峰、$[100]$ 有两个峰 \kj{1-4}{18}\kj{1-4}{20}}\label{ex:peaks}
+\textbf{解}：$\bm B\parallel[111]$ 时，单位向量为 $\frac1{\sqrt3}(1,1,1)$，它与 $[100],[010],[001]$ 的夹角余弦都是 $\frac1{\sqrt3}$，$\cos^2\theta=\frac13$。在磁场看来，六个椭球完全一样，所以只有一个 $m^*$：
+\[
+\frac1{m^*}=\sqrt{\frac{0.19\times\frac23+0.98\times\frac13}{0.19^2\times0.98}}\frac1{m_0}=\frac{3.58}{m_0},\qquad m^*=0.279m_0 .
+\]
+$\bm B\parallel[100]$ 时，沿 $k_x$ 的两个椭球 $\cos^2\theta=1$，$m^*=m_t=0.19m_0$；其余四个 $\cos^2\theta=0$，$m^*=\sqrt{m_tm_l}=0.432m_0$。有两种 $m^*$，就有两个峰。
+
+\textbf{这个结论也可以反过来用}。在 $[100]$ 方向测出的两个峰直接给出 $m_t$ 和 $\sqrt{m_tm_l}$，由此就能解出 $m_l$ 和 $m_t$，这就是课件说的用回旋共振探究硅的导带结构\kj{1-4}{16}。
+\end{exam}
+
+\begin{idea}[补充：锗的情形（课件未讲，用来检查是否真懂）]
+锗的 4 个椭球长轴沿 $[111],[11\bar1],[1\bar11],[\bar111]$。$\bm B\parallel[100]$ 时，它与四个轴的 $\cos^2\theta$ 都是 $\frac13$，只有 1 个峰；$\bm B\parallel[111]$ 时，一个是 $1$、三个是 $\frac19$，有 2 个峰；$\bm B\parallel[110]$ 时，两个是 $\frac23$、两个是 $0$，也是 2 个峰；一般方向最多有 4 个峰。这和硅正好相反，\textbf{硅在 $[111]$ 只有一个峰，锗则在 $[100]$ 只有一个峰}。
+\end{idea}
+
+% =====================================================================
+\section{硅和锗的能带结构}\label{sec:si-ge}\ix{能带结构}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]\begin{axis}[width=5.6cm,height=6cm,xmin=-1,xmax=1,ymin=-1.6,ymax=3.6,xtick={-1,0,1},xticklabels={L,$\Gamma$,X},ytick={0,1,2,3},axis lines=left,clip=true,ylabel={$E$ (eV)},title={Si：间接，$\Eg=1.12$}]
+\addplot[thick,smooth] coordinates {(-1,2.0)(-0.6,2.6)(-0.2,3.25)(0,3.4)(0.25,2.9)(0.55,1.6)(0.85,1.12)(1,1.25)};
+\addplot[thick,domain=-1:1,samples=40] {-1.4*x^2};
+\addplot[thick,dashed,domain=-1:1,samples=40] {-3.5*x^2};
+\draw[<->] (axis cs:0.85,0)--(axis cs:0.85,1.12) node[midway,left]{$\Eg$};
+\draw[densely dotted] (axis cs:-1,0)--(axis cs:1,0);
+\end{axis}\end{tikzpicture}%
+\begin{tikzpicture}[font=\scriptsize]\begin{axis}[width=5.6cm,height=6cm,xmin=-1,xmax=1,ymin=-1.6,ymax=3.6,xtick={-1,0,1},xticklabels={L,$\Gamma$,X},ytick={0,1,2,3},axis lines=left,clip=true,yticklabels={},title={Ge：间接，$\Eg=0.67$}]
+\addplot[thick,smooth] coordinates {(-1,0.66)(-0.7,0.95)(-0.35,1.3)(0,0.8)(0.35,1.3)(0.7,1.05)(1,0.95)};
+\addplot[thick,domain=-1:1,samples=40] {-1.4*x^2};
+\addplot[thick,dashed,domain=-1:1,samples=40] {-4.5*x^2};
+\draw[<->] (axis cs:-0.97,0)--(axis cs:-0.97,0.66) node[midway,right]{$\Eg$};
+\draw[densely dotted] (axis cs:-1,0)--(axis cs:1,0);
+\end{axis}\end{tikzpicture}%
+\begin{tikzpicture}[font=\scriptsize]\begin{axis}[width=5.6cm,height=6cm,xmin=-1,xmax=1,ymin=-1.6,ymax=3.6,xtick={-1,0,1},xticklabels={L,$\Gamma$,X},ytick={0,1,2,3},axis lines=left,clip=true,yticklabels={},title={GaAs：直接，$\Eg=1.43$}]
+\addplot[thick,smooth] coordinates {(-1,1.71)(-0.6,2.25)(-0.25,2.1)(0,1.43)(0.25,2.1)(0.6,2.35)(1,1.90)};
+\addplot[thick,domain=-1:1,samples=40] {-1.4*x^2};
+\addplot[thick,dashed,domain=-1:1,samples=40] {-3.5*x^2};
+\draw[<->] (axis cs:0.05,0)--(axis cs:0.05,1.43) node[midway,right]{$\Eg$};
+\draw[densely dotted] (axis cs:-1,0)--(axis cs:1,0);
+\end{axis}\end{tikzpicture}
+
+{\small 示意图（不按比例）。横轴左半是 $\Gamma\to$L（$\langle111\rangle$ 方向），右半是 $\Gamma\to$X（$\langle100\rangle$ 方向），价带顶取作 0。上方曲线是导带，下方实线是重空穴带，虚线是轻空穴带。硅的导带底在 $\Gamma$X 线上约 0.85 处，锗在 L 点，砷化镓在 $\Gamma$ 点，三者的价带顶都在 $\Gamma$。}
+\end{center}
+
+\paragraph{导带\kj{1-4}{21}\kj{1-4}{23}。}
+硅的导带极小值在 $\langle100\rangle$ 方向上（$[100]$ 能谷），共有 6 个等价能谷，等能面是 6 个旋转椭球。锗的导带极小值则在 $\langle111\rangle$ 方向与布里渊区边界的交点，即 L 点（$[111]$ 能谷），等能面是 8 个半椭球。
+
+\begin{warn}[课件 1-4 p23 关于硅导带极小值位置的笔误]
+课件 1-4 p23 写的是硅的导带极小值位于布里渊区的 L 点（$\langle111\rangle$ 轴与区边界的交点）。这和同一份课件的 p21（硅以 $[100]$ 能谷为导带底、锗以 $[111]$ 能谷为导带底）矛盾，也和 p17 到 p20 的回旋共振分析（6 个椭球沿 $\langle100\rangle$）矛盾。按刘恩科教材和 p21，\textbf{位于 L 点的是锗，硅的导带极小值在 $\langle100\rangle$ 方向上、离 $\Gamma$ 约 0.85 倍 $\Gamma$X 距离处}，答题时按这个写。
+\end{warn}
+
+\paragraph{价带\kj{1-4}{22}。}
+价带极大值在布里渊区中心 $k=0$，也就是 $\Gamma$ 点。在 $k=0$ 处有两个价带的极大值重合（简并），曲率小的是\textbf{重空穴}带 $(m_p)_h$，曲率大的是\textbf{轻空穴}带 $(m_p)_l$。硅的 $(m_p)_h=0.53m_0$，$(m_p)_l=0.16m_0$；锗的 $(m_p)_h=0.36m_0$，$(m_p)_l=0.044m_0$。此外还有第三个价带，它由自旋-轨道耦合（电子的自旋和它绕核的轨道运动之间的一种磁相互作用）分裂出来，顶部低于价带顶（硅约低 0.044 eV，锗约低 0.29 eV），一般只关心前两个。
+
+\paragraph{禁带\kj{1-4}{24}。} 室温下硅的 $\Eg=1.12\,\mathrm{eV}$，锗的 $\Eg=0.67\,\mathrm{eV}$，两者都是间接带隙，而且 $\Eg$ 随温度升高而减小（\pageref{sec:eg-T}）。
+
+% =====================================================================
+\section{III-V 族化合物的能带}\label{sec:iii-v}\ix{能带结构}
+
+\paragraph{锑化铟 InSb\kj{1-4}{26}。}
+InSb 的导带极小值在 $k=0$，有效质量很小（约 $0.014m_0$），而且随能量增加迅速变大，说明\textbf{能带偏离了抛物线}。它的价带包含三个能带，其中重空穴带的极大值稍微偏离布里渊区中心，自旋-轨道耦合裂距约 0.9 eV。禁带宽度为 0.18 eV，近似是直接带隙。
+
+\paragraph{共同特征\kj{1-4}{27}。}
+III-V 族化合物的导带在 $[100]$ 方向、$[111]$ 方向和布里渊区中心都有极小值，只是各化合物的最低极小值位置不同。砷化镓的最低极小在 $\Gamma$，\textbf{所以是直接带隙}，L、X 能谷分别比它高出约 0.29 eV 和 0.48 eV。价带在布里渊区中心简并，包括一个重空穴带、一个轻空穴带和一个自旋-轨道分裂带，重空穴带的极大值可能略偏离中心，做题时一律按价带顶在 $\Gamma$ 处理。至于导带电子有效质量和禁带宽度，各化合物各不相同。
+
+\begin{formula}[label=fml:band-params]{常用材料能带参数（300 K）}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $\Eg$ (eV) & 带隙类型 & 导带底位置 & 导带有效质量 & $\mdn/m_0$ & $\mdp/m_0$\\ \midrule
+Si & 1.12 & 间接 & $\langle100\rangle$ 约 0.85X，6 谷 & $m_l=0.98$，$m_t=0.19$ & 1.08 & 0.59\\
+Ge & 0.67 & 间接 & L 点，8 个半谷 & $m_l=1.64$，$m_t=0.0819$ & 0.56 & 0.37\\
+GaAs & 1.43 & 直接 & $\Gamma$ & 0.068 & 0.068 & 0.47\\
+InSb & 0.18 & 直接 & $\Gamma$ & 约 0.014 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+表中的状态密度有效质量与课件 3-2 p13 的参数表一致；GaAs 的 $\Eg$ 在课件中也写作 1.428 或 1.42 eV。
+\end{formula}
+
+% =====================================================================
+\section{禁带宽度随温度变化}\label{sec:eg-T}\ix{禁带宽度}
+
+\begin{idea}[升温为什么让禁带变窄]
+温度升高时，晶格热膨胀，原子振动加剧，原子间距变大，能级分裂随之变弱（回想\pageref{sec:split}的能级分裂图），\textbf{禁带也就变窄了}。
+\end{idea}
+
+\begin{formula}[label=fml:varshni]{禁带宽度的温度关系 \kj{1-4}{25}}
+\[
+\Eg(T)=\Eg(0)-\frac{\alpha T^2}{T+\beta}
+\]
+式中 $\Eg(0)$ 是绝对零度时的禁带宽度，$\alpha$ 和 $\beta$ 是由实验数据拟合出来的两个材料参数，查下表即可。注意这里的 $\alpha$、$\beta$ 只是借用了字母，和上一章克龙尼克-潘纳模型里的 $\alpha$、本章回旋共振方向余弦里的 $\alpha$、$\beta$ \textbf{毫无关系}。
+\begin{center}\small
+\begin{tabular}{@{}lccc|c@{}}
+\toprule
+ & $\Eg(0)$ (eV) & $\alpha$ (eV/K) & $\beta$ (K) & $\Eg(300\,\mathrm K)$ (eV)\\ \midrule
+Si & 1.170 & $4.73\times10^{-4}$ & 636 & 1.12\\
+Ge & 0.7437 & $4.774\times10^{-4}$ & 235 & 0.66\\
+\bottomrule
+\end{tabular}
+\end{center}
+在高温下，禁带宽度近似线性下降，斜率 $\frac{\dd\Eg}{\dd T}\to-\alpha$，约为 $-0.5\,\mathrm{meV/K}$。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=5cm,xmin=0,xmax=600,ymin=0.5,ymax=1.25,xlabel={$T$ (K)},ylabel={$\Eg$ (eV)},font=\footnotesize,axis lines=left]
+\addplot[thick,domain=0:600,samples=60] {1.170-4.73e-4*x^2/(x+636)} node[pos=0.85,above,font=\scriptsize]{Si};
+\addplot[thick,dashed,domain=0:600,samples=60] {0.7437-4.774e-4*x^2/(x+235)} node[pos=0.85,above,font=\scriptsize]{Ge};
+\draw[densely dotted] (axis cs:300,0.5)--(axis cs:300,1.25);
+\end{axis}
+\end{tikzpicture}
+
+{\small 实线 Si，虚线 Ge，点线标 300 K。}
+\end{center}
+
+\begin{exam}{300 K 时的禁带宽度}\label{ex:varshni}
+\textbf{解}：Si：$\Eg=1.170-\frac{4.73\times10^{-4}\times300^2}{300+636}=1.170-0.0455=1.1245\approx1.12\,\mathrm{eV}$。
+Ge：$\Eg=0.7437-\frac{4.774\times10^{-4}\times300^2}{300+235}=0.7437-0.0803=0.663\,\mathrm{eV}$（课件常用 0.67 eV，差别来自参数取舍）。
+计算本征载流子浓度随温度的变化时要用到这个 $\Eg(T)$（\pageref{sec:intrinsic}）。课件 3-2 给的砷化镓例题假设 $\Eg$ 不随温度变化，\textbf{那是一种简化}。
+\end{exam}
+
+% =====================================================================
+\section*{本章小结}\addcontentsline{toc}{section}{本章小结}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}P{3.3cm}P{8.2cm}r@{}}
+\toprule
+要会的 & 要点 & 页码\\ \midrule
+有效质量 & $\men=\hbar^2/\frac{\dd^2E}{\dd k^2}$，曲率越小越重；带顶电子为负 & \pageref{sec:mass-def}\\
+速度、加速度 & $v=\frac1\hbar\frac{\dd E}{\dd k}$，$\hbar\dot k=F$，$a=F/\men$ & \pageref{sec:accel}\\
+判读 $E$-$k$ 曲线 & 开口宽的有效质量大 & \pageref{ex:mass-discuss}\\
+空穴 & $+q$，$\mep=-\men>0$，速度等于空状态电子速度，向下能量高 & \pageref{sec:hole}\\
+电导率 & $\sigma=nq\mu_n+pq\mu_p$ & \pageref{sec:sigma}\\
+等能面 & 椭球，质量大的方向长；Si 6 个，Ge 8 个半的 & \pageref{sec:ellipsoid}\\
+回旋共振 & $\omega_c=qB/m^*$；各向异性用方向余弦公式 & \pageref{sec:cyclotron}\\
+吸收峰数 & 数三个 $\cos^2\theta$ 有几个不同值：[111] 1，[110] 2，[100] 2，任意 3 & \pageref{sec:peaks}\\
+典型能带 & Si、Ge 间接，GaAs 直接；重轻空穴；Si 导带底在 $\langle100\rangle$ & \pageref{sec:si-ge}\\
+$\Eg(T)$ & $\Eg(0)-\alpha T^2/(T+\beta)$，升温变窄 & \pageref{sec:eg-T}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{自测}
+\begin{enumerate}
+\item 某导带 $E=\Ec+A k^2$，$A=2\times10^{-38}\,\mathrm{J\cdot m^2}$，求 $\men$。\hfill 答：$\men=\hbar^2/(2A)=0.305m_0$。
+\item 为什么满带不导电？\hfill 答：$v(-k)=-v(k)$ 两两抵消，电场下满带保持满带。
+\item 硅中磁场沿 $[100]$，两个吸收峰对应哪两个有效质量？\hfill 答：$m_t$ 与 $\sqrt{m_tm_l}$。
+\item 为什么价带顶附近的电子在电场中向电场方向加速？\hfill 答：$\men<0$，$a=-q\mathcal E/\men$ 与 $\mathcal E$ 同向。
+\end{enumerate}

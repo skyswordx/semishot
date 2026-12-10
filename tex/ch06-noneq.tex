@@ -1,0 +1,974 @@
+% =====================================================================
+% 第 6 章：非平衡载流子（对应课件第五章：5-1、5-2、5-3）
+% =====================================================================
+\chapter{非平衡载流子：注入、复合、扩散与连续性方程}\label{ch:noneq}
+\whereami{6}
+
+\begin{idea}[这一章在讲什么]
+前面几章算的都是\textbf{热平衡}：温度一定，没有光照，也没有外加电压，$n_0$、$p_0$ 不随时间变，各处有统一的费米能级。可是真正的器件（二极管、太阳能电池、光电探测器、晶体管）工作时都不在平衡态，光照或电压会额外造出一批电子和空穴，它们一边四处跑（扩散、漂移），一边成对消失（复合）。
+
+围绕这批多出来的载流子，这一章依次回答四个问题。首先是多出来多少，这要用过剩载流子 $\dn$、$\dpp$ 来描述，并区分小注入与大注入（\pageref{sec:injection}）。其次是它们能活多久，也就是寿命 $\tau$，以及寿命由哪种复合机制决定（\pageref{sec:lifetime}，\pageref{sec:rec-mech}）。
+
+第三是怎样描述它们的能量分布，答案是准费米能级 $\EFn$、$\EFp$（\pageref{sec:quasi-fermi}）。最后是它们在空间里怎么走，这部分讲扩散、漂移和爱因斯坦关系，最后汇总成连续性方程（\pageref{sec:diffusion}起）。
+
+建议先看每节的【直觉】框和图，再看【公式】框；考试的计算题按【套路】框来写。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,
+  bx/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,minimum height=0.9cm},
+  hd/.style={bx,fill=gray!18,font=\small\sffamily\bfseries}]
+\node[hd] (ext) at (0,0) {外界作用\\\scriptsize 光注入、电注入};
+\node[bx] (gen) at (3.3,0) {产生率 $g$\\\scriptsize 单位时间单位体积};
+\node[hd] (ex) at (6.8,0) {非平衡载流子\\$\dn=\dpp$};
+\node[bx] (rec) at (10.6,1.2) {复合：$U=\dpp/\tau$\\\scriptsize 直接、间接、表面、俄歇};
+\node[bx] (qf) at (10.6,0) {统计：准费米能级\\\scriptsize $\EFn$、$\EFp$};
+\node[bx] (mv) at (10.6,-1.2) {运动：扩散 $D$、漂移 $\mu$\\\scriptsize 爱因斯坦关系 $D/\mu=\kT/q$};
+\node[hd,text width=9.6cm] (ce) at (6.8,-2.8) {连续性方程：$\dfrac{\partial p}{\partial t}=-\dfrac1q\nabla\!\cdot\!\bm J_p-\dfrac{\dpp}{\tau_p}+g_p$\\\scriptsize 产生 $-$ 复合 $+$ 流进来的净粒子数，一个方程管住全部};
+\draw[->] (ext)--(gen); \draw[->] (gen)--(ex);
+\draw[->] (ex.east)--++(0.4,0)|-(rec.west); \draw[->] (ex.east)--(qf.west); \draw[->] (ex.east)--++(0.4,0)|-(mv.west);
+\draw[->] (rec.east)--++(0.3,0)|-(ce.east); \draw[->] (mv.east)--++(0.3,0); \draw[->] (gen.south)|-(ce.west);
+\end{tikzpicture}
+\end{center}
+\noindent 这张图对应课件第五章最后的总结页 \kj{5-3}{54}。课件这一章的目录是：5.1 注入与复合，5.2 寿命，5.3 准费米能级，5.4 复合理论，5.5 陷阱效应，5.6 扩散，5.7 漂移与爱因斯坦关系，5.8 连续性方程 \kj{5-1}{1}。
+
+% =====================================================================
+\section{非平衡载流子的注入}\label{sec:injection}\ix{非平衡载流子}\ix{注入}
+
+\begin{idea}[注入就是额外造出成对的载流子]
+\textbf{产生}和\textbf{复合}是贯穿全章的两个词。产生是指价带里的一个电子得到能量跳上导带，于是导带多了一个电子，价带同时多了一个空穴，一次出现一对；\textbf{复合}正好相反，是导带电子落回价带，填掉一个空穴，一对同时消失。
+
+平衡态里也一直有产生和复合，只是\textbf{两者速率相等}，生出来多少就消失多少，所以 $n_0$、$p_0$ 保持不变，这就像一个出入人数相等的商场，里面的人一直在换，总人数却不变。
+
+外界作用（光、电）会在这之外额外造出\textbf{成对}的电子和空穴，浓度于是变成
+\[ n=n_0+\dn,\qquad p=p_0+\dpp,\qquad \dn=\dpp. \]
+这里 $n$、$p$ 叫\textbf{非平衡载流子浓度}，$\dn$、$\dpp$ 是比平衡时多出来的那一部分，叫\textbf{过剩载流子}\ix{非平衡载流子}浓度；因为是成对造出来的，所以多出来的电子和空穴一样多。这时平衡态的标志 $n_0p_0=\nit^2$ 不再成立，因为注入时 $n$ 和 $p$ 都比平衡值大，乘积自然也比 $\nit^2$ 大，即 $np>\nit^2$；反过来，抽取（下面马上讲到）时两者都变少，$np<\nit^2$。
+\end{idea}
+
+\subsection[光注入和电注入]{光注入和电注入\kj{5-1}{4}\kj{5-1}{6}}
+最直接的是\textbf{光注入}\ix{注入}。价带电子要跳上导带，至少得一次拿到跨过禁带的那份能量 $\Eg$，所以只有光子能量 $h\nu\ge\Eg$ 的光才管用。这样的光子被吸收时把一个价带电子打上导带，一次产生一对电子和空穴，所以光注入天然满足 $\dn=\dpp$。
+
+另一种是\textbf{电注入}\ix{注入}，要借助 pn 结。pn 结就是同一块半导体一边掺成 n 型、一边掺成 p 型，交界处有一个自建电场；正偏指 p 端接电源正极，反偏反之，详细内容在器件课里讲。
+
+给 pn 结加正向电压，n 区的电子扩散进 p 区，p 区的空穴扩散进 n 区。对 p 区来说电子本来是少数，对 n 区来说空穴本来是少数，所以两边都多出了少子（$\dpp>0$）。加反向电压时情况正好相反，结附近的少子被电场拉走，浓度低于平衡值（$\dpp<0$），这叫\textbf{少子抽取}。除了这两种，碰撞电离、温度突变等也会破坏平衡。
+
+\subsection{小注入与大注入}\label{sec:small-inj}\ix{小注入、大注入}\ix{小注入、大注入}
+
+注入多少才算多？这要看拿什么来比。n 型材料里电子是多数载流子（多子），空穴是少数载流子（少子），两者的平衡浓度可以差十个数量级。同样多出 $10^{10}\,\mathrm{cm^{-3}}$，对多子来说微不足道，对少子却可能让它增加好几个数量级。
+
+区分小注入和大注入，就是\textbf{看过剩浓度和多子比起来是不是微不足道}：如果是，多子浓度基本不变，材料的导电类型和很多参数（比如后面的寿命）都可以当成不变，计算会简单得多。
+
+\begin{formula}[label=fml:smallinj]{小注入条件（以 n 型为例）}
+\[ \text{小注入：}\ \dpp=\dn\ \ll\ n_0 \qquad\Longrightarrow\qquad n\approx n_0 . \]
+\[ \text{通常还有 } \dpp\gg p_0 \qquad\Longrightarrow\qquad p=p_0+\dpp\approx\dpp . \]
+过剩浓度远小于\textbf{多子}平衡浓度时叫小注入，接近或超过多子浓度时叫大注入。第二行的 $\dpp\gg p_0$ 只是常见的情形，用来把 $p$ 简化成 $\dpp$，并不是小注入的定义。p 型把 $n$、$p$ 对调即可。
+\end{formula}
+
+\begin{idea}[为什么少子才是主角]
+小注入时多子的相对变化极小（几百万分之一），少子却可以翻好几个数量级。所以非平衡问题里\textbf{真正变化的是少子}，后面讲寿命、扩散长度和连续性方程时，主角几乎都是它：n 型看空穴，p 型看电子。
+\end{idea}
+
+\begin{exam}{小注入的例子 \kj{5-1}{9}}\label{ex:smallinj}
+室温 n 型硅，$\ND=1.5\times10^{15}\,\mathrm{cm^{-3}}$，$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$，光照产生 $\dn=\dpp=10^{10}\,\mathrm{cm^{-3}}$。比较多子和少子的变化。
+
+\textbf{解}\quad 先求光照前的平衡浓度。室温下杂质强电离，每个施主都贡献一个电子，所以 $n_0=\ND=1.5\times10^{15}$；少子再由平衡时的 $n_0p_0=\nit^2$ 求出，$p_0=\nit^2/n_0=(1.5\times10^{10})^2/1.5\times10^{15}=1.5\times10^{5}\,\mathrm{cm^{-3}}$。
+
+光照后多子变成 $n=n_0+\dn=1.5\times10^{15}+10^{10}\approx1.5\times10^{15}$，相对变化 $\dn/n_0\approx7\times10^{-6}$，几乎不变；少子则变成 $p=p_0+\dpp=1.5\times10^5+10^{10}\approx10^{10}$，是原来的约 $7\times10^4$ 倍。
+
+由于 $\dpp\ll n_0$，这属于小注入；可是对少子而言，注入的量远远超过了它原来的数目。
+\end{exam}
+
+\subsection{附加光电导}\label{sec:photocond}\ix{附加光电导}\ix{附加光电导}
+
+\begin{idea}[光照让电导率多出一份]
+电导率衡量材料导电有多容易，它取决于两样东西：能动的电荷有多少，以及每个电荷在电场里跑得多快。写成式子是 $\sigma=nq\mu_n+pq\mu_p$，其中 $nq$、$pq$ 是单位体积里电子和空穴带的电量，$\mu$ 是迁移率，表示单位电场下载流子跑多快（见\pageref{sec:drift}）。光照只改变载流子的\textbf{数目}而不改变迁移率，于是电导率多出一份 $\Delta\sigma$，测出这一份，也就间接测到了 $\dpp$。
+\end{idea}
+
+\begin{formula}[label=fml:photocond]{附加光电导 \kj{5-1}{10}}
+\[ \Delta\sigma=\dpp\,q\,(\mu_n+\mu_p),\qquad
+\Delta\rho\approx-\frac{\Delta\sigma}{\sigma_0^2}\ \ (\Delta\sigma\ll\sigma_0). \]
+第一个式子来自把 $n=n_0+\dn$、$p=p_0+\dpp$ 代进 $\sigma$ 再减去暗电导率 $\sigma_0$，并用上 $\dn=\dpp$。第二个式子说的是电阻率 $\rho=1/\sigma$ 怎么跟着变：$\sigma$ 增大一点点，$\rho$ 就减小一点点，按求导 $\dd(1/\sigma)=-\dd\sigma/\sigma^2$ 得到这个近似，所以前面是负号。
+
+怎样把 $\Delta\sigma$ 测出来？样品电阻 $r=\dfrac{1}{\sigma}\dfrac{l}{S}$（$l$ 是长度，$S$ 是截面积）。给样品串一个大电阻 $R\gg r$，电路的总电阻几乎全由 $R$ 决定，样品电阻变一点也不影响大局，电流 $I$ 就基本不变。于是样品两端的电压只随样品电阻变化，电压的变化为
+\[ \Delta V=I\,\frac{l}{S}\left(-\frac{\Delta\sigma}{\sigma_0^2}\right)\ \propto\ \dpp . \]
+式中 $I$、$l$、$S$、$\sigma_0$ 都是定值，只有 $\Delta\sigma$ 在变，而它又正比于 $\dpp$，所以示波器上看到的电压变化随时间怎么走，$\dpp$ 就随时间怎么走。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.9]
+\draw (0,0) rectangle (3,2);
+\draw[fill=gray!20] (-0.25,0.7) rectangle (0.25,1.3); \node[left] at (-0.3,1) {样品 $r$};
+\draw[fill=white] (2.75,0.7) rectangle (3.25,1.3); \node[right] at (3.3,1) {$R\gg r$};
+\draw[thick] (1.3,2.15)--(1.3,1.85); \draw[thick] (1.6,2.3)--(1.6,1.7); \node[above] at (1.45,2.3) {电源};
+\draw[->,decorate,decoration={snake,amplitude=1pt,segment length=5pt}] (-1.8,1.6)--(-0.35,1.15); \node[above] at (-1.6,1.6) {$h\nu$};
+\draw[<->] (0.6,0.7)--(0.6,1.3); \node[right] at (0.6,1) {$V$};
+\node[align=left,font=\scriptsize] at (7.3,1) {① 光照 $\to$ $\dpp=\dn$\\② $\Delta\sigma=\dpp q(\mu_n+\mu_p)$\\③ $R\gg r$，电流 $I$ 不变\\④ $\Delta V=I\,\Delta r\propto-\Delta\sigma\propto\dpp$\\⑤ 示波器看 $\Delta V(t)$，就是 $\dpp(t)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{exam}{附加光电导的数量级}
+室温 n 型硅，$n_0=10^{15}\,\mathrm{cm^{-3}}$，取 $\mu_n=1350$、$\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$。光照产生 $\dpp=10^{14}\,\mathrm{cm^{-3}}$，求 $\sigma_0$ 与 $\Delta\sigma$。
+
+\textbf{解}\quad $\sigma_0\approx n_0q\mu_n=10^{15}\times1.602\times10^{-19}\times1350=0.216\,\mathrm{S/cm}$（$p_0$ 的贡献可忽略）。
+$\Delta\sigma=\dpp q(\mu_n+\mu_p)=10^{14}\times1.602\times10^{-19}\times1830=0.0293\,\mathrm{S/cm}$，约为 $\sigma_0$ 的 13.6\%。电子和空穴是成对产生的，所以算 $\Delta\sigma$ 时\textbf{两者都要算}。这里 $\dpp/n_0=0.1$，$\Delta\sigma/\sigma_0$ 已经到 13.6\%，上面电路里 $\Delta V\propto\dpp$ 的线性关系要求 $\Delta\sigma\ll\sigma_0$，误差会变大，实验里会把光调弱。
+\end{exam}
+
+% =====================================================================
+\section{非平衡载流子的寿命}\label{sec:lifetime}\ix{寿命}\ix{寿命}
+
+\begin{idea}[多出来的载流子平均能活多久]
+撤掉光照以后，多出来的电子空穴对不会立刻消失，而是一边复合一边减少，大致按指数衰减。指数衰减的意思是每过相同的一段时间，剩下的都按同一个比例减少，而不是每次减少同样多的个数。
+
+衰减到原来的 $1/\ee$（约 37\%）所用的时间就是\textbf{寿命} $\tau$，再过一个 $\tau$ 剩约 13.5\%，过三个 $\tau$ 只剩约 5\%。$\tau$ 同时也是一个过剩载流子从出生到复合的平均存活时间。小注入时寿命由少子决定，所以常叫\textbf{少子寿命}。
+\end{idea}
+
+\subsection[寿命的推导]{寿命的推导（可抄）\kj{5-1}{12}\kj{5-1}{13}}
+先写出浓度怎样随时间减少。设单位时间内每个过剩载流子被复合掉的几率是 $P$（小注入时是常数），可以把它想成每个载流子每秒都要掷一次骰子，掷中就消失，掷中的机会对谁都一样。
+
+那么 $t$ 时刻单位时间、单位体积内复合掉的数目，就是现有的数目乘上每一个的几率，即 $P\,\dpp(t)$。浓度的减少速度等于这个数，于是得到左边的方程；\textbf{导数与自身成正比的函数只有指数函数}，所以解是
+\[ \frac{\dd\dpp(t)}{\dd t}=-P\,\dpp(t)\quad\Longrightarrow\quad \dpp(t)=(\dpp)_0\,\ee^{-Pt}=(\dpp)_0\,\ee^{-t/\tau},\qquad \tau=\frac1P. \]
+这里 $(\dpp)_0$ 是撤光那一刻的过剩浓度。
+
+再来算平均存活时间，思路是把每个载流子活了多久加起来，再除以总数。在 $t\to t+\dd t$ 内复合掉的有 $P\dpp(t)\dd t$ 个，也就是浓度在这段时间里减少的量 $-\dd\dpp$，它们各活了 $t$，于是
+\[ \bar t=\frac{\int_0^\infty t\,\big[-\dd\dpp(t)\big]}{\int_0^\infty \big[-\dd\dpp(t)\big]}
+=\frac{\int_0^\infty t\,\ee^{-t/\tau}\dd t}{\int_0^\infty \ee^{-t/\tau}\dd t}=\frac{\tau^2}{\tau}=\tau . \]
+
+\begin{formula}[label=fml:lifetime]{寿命与净复合率}
+\[ \dpp(t)=(\dpp)_0\,\ee^{-t/\tau},\qquad U=\frac{\dpp}{\tau}\quad(\mathrm{cm^{-3}\,s^{-1}}). \]
+$U$ 是\textbf{净复合率}，即单位时间、单位体积内净复合掉的电子空穴对数；$P=1/\tau$ 则是复合几率（$\mathrm{s^{-1}}$）。
+\end{formula}
+
+\begin{warn}[复合率与复合几率]
+$U$（净复合率）和后面的 $R$（总复合率）都是率，单位 $\mathrm{cm^{-3}s^{-1}}$；$P=1/\tau$ 是每个载流子的几率，单位 $\mathrm{s^{-1}}$；后面直接复合里的 $r$ 是复合系数，单位 $\mathrm{cm^{3}s^{-1}}$。\textbf{三者量纲不同}，写答案时单位要对上。
+\end{warn}
+
+\subsection{寿命的典型数值与测量}
+\paragraph{典型数值}\kj{5-1}{14} 高纯硅约 $10^3\,\mu\mathrm s$，高纯锗约 $10^4\,\mu\mathrm s$，砷化镓约 $10^{-3}\sim10^{-2}\,\mu\mathrm s$。\textbf{寿命对材料纯度和缺陷极其敏感}，同一种材料的寿命可以相差好几个数量级（原因见间接复合，\pageref{sec:srh}）。寿命长，载流子才来得及跑到电极，所以太阳能电池、探测器要求长寿命；高速开关器件反而要短寿命（掺金，\pageref{sec:au-si}）。
+
+\paragraph{测量：光电导衰减法}\kj{5-1}{15}\ix{寿命}
+用脉冲光照射样品，按\pageref{fml:photocond}的电路在示波器上观察 $\Delta V(t)\propto\dpp(t)$。对指数衰减取对数，得到 $\ln\dpp=\ln(\dpp)_0-t/\tau$，这是 $t$ 的一次函数，所以把纵轴取成对数（半对数坐标）时，\textbf{衰减曲线是一条直线}，斜率为 $-1/\tau$；也可以直接读出从峰值降到 $1/\ee$ 所用的时间。
+
+\subsection{恒定光照下的建立过程}\label{sec:gen-steady}\ix{寿命}
+
+\begin{idea}[产生和复合最后打成平手]
+光照开着时，单位体积内每秒造出 $g$ 个载流子，同时又按 $\dpp/\tau$ 复合掉。一开始复合很少，于是 $\dpp$ 上升；可是 $\dpp$ 越大复合越快，最后造出的和复合掉的相等，\textbf{停在 $g\tau$ 不再变化}。这就像往漏水的桶里匀速加水，水位最后停在进水等于漏水的高度。
+
+这个类比只在定性上准确：真实水桶漏水的快慢随水深增长得比正比慢，而复合率严格正比于 $\dpp$，所以下面的曲线是精确的指数形状。
+\end{idea}
+
+\begin{formula}[label=fml:gtau]{恒定光照：增加量 = 产生率 $-$ 复合率 \kj{5-1}{19}}
+\[ \frac{\dd\dpp}{\dd t}=g-\frac{\dpp}{\tau}\quad\Longrightarrow\quad
+\dpp(t)=g\tau\left(1-\ee^{-t/\tau}\right),\qquad \dpp(\infty)=g\tau . \]
+左边的方程就是记账：浓度每秒的增加量，等于每秒造出的 $g$ 减去每秒复合掉的 $\dpp/\tau$。右边的解可以直接代回去验证，它满足开光瞬间 $\dpp(0)=0$；稳态值 $g\tau$ 则可以不解方程直接得到，令增加量为零，$g=\dpp/\tau$ 即可。开光后经过一个 $\tau$，浓度到达稳态值的 $1-\ee^{-1}\approx63\%$。关光以后，浓度从 $g\tau$ 起按 $\ee^{-t/\tau}$ 衰减，\textbf{上升和下降的时间常数都是 $\tau$}。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.3cm,xmin=0,xmax=10,ymin=0,ymax=1.2,axis lines=left,
+  xlabel={$t/\tau$},ylabel={$\dpp/(g\tau)$},xtick={0,1,5,6,10},ytick={0,0.632,1},
+  yticklabel style={font=\scriptsize},xticklabel style={font=\scriptsize},label style={font=\small}]
+\addplot[thick,domain=0:5,samples=60]{1-exp(-x)};
+\addplot[thick,dashed,domain=5:10,samples=60]{(1-exp(-5))*exp(-(x-5))};
+\draw[dotted] (axis cs:1,0)--(axis cs:1,0.632)--(axis cs:0,0.632);
+\node[font=\scriptsize,anchor=west] at (axis cs:1.6,0.6) {开光：$1-\ee^{-t/\tau}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:6.4,0.5) {关光：$\ee^{-(t-t_{\text{关}})/\tau}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 例题见连续性方程一节的例 2（\pageref{ex:cont2}）。
+
+% =====================================================================
+\section{准费米能级}\label{sec:quasi-fermi}\ix{准费米能级}
+
+\begin{idea}[一个费米能级拆成两个]
+\textbf{费米能级可以理解成一条刻度线}，它的高低告诉我们能级被电子填得有多满：$\EF$ 越靠近导带，导带电子越多，空穴越少。平衡态有统一的费米能级 $\EF$，用它一个数就能写出 $n_0$ 和 $p_0$，而且这样写出来的两个数一定满足 $n_0p_0=\nit^2$，因为 $\EF$ 往上挪让 $n_0$ 变大多少倍，就让 $p_0$ 变小多少倍。
+
+注入以后电子和空穴\textbf{同时}变多，$np>\nit^2$，这是一个 $\EF$ 做不到的：它往上挪，空穴就该变少；往下挪，电子就该变少。一个 $\EF$ 写不下这样的两个数，于是给导带电子和价带空穴\textbf{各配一个}费米能级，记作 $\EFn$ 和 $\EFp$，电子浓度用 $\EFn$ 算，空穴浓度用 $\EFp$ 算。两者的间距 $\EFn-\EFp$ 衡量的就是系统离平衡有多远。
+\end{idea}
+
+\subsection[为什么可以这样做：两个时间尺度]{为什么可以这样做：两个时间尺度\kj{5-1}{22}\kj{5-1}{23}}
+给电子和空穴各配一个费米能级，前提是它们各自的能量分布仍然是费米分布的形状，否则费米能级就无从谈起。这个前提靠的是\textbf{两个快慢相差悬殊的过程}。
+
+刚注入的载流子，能量分布是乱的。不过同一能带里的电子彼此散射、和晶格交换能量都极快，约 $10^{-10}\,\mathrm s$ 以内\textbf{就在能带内部达到平衡分布}（形状又是费米分布）；而导带和价带之间要靠复合才能交换粒子，这需要一个寿命 $\tau$（微秒量级），比前者慢上万倍。
+
+打个比方，导带和价带像两个大厅，每个大厅里的人走动换位很快，可两个大厅之间只有一扇很窄的门；人刚涌进来时，每个大厅里很快就站匀了，但两个大厅的人数要过很久才能调到平衡。比方不准确的地方在于，电子穿过这扇门时并不是走过去，而是一对电子空穴同时消失。
+
+两个时间尺度差得很远，于是在 $10^{-10}\,\mathrm s\ll t\lesssim\tau$ 这段时间里，情况如下表：
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+阶段 & 数量 & 能量分布 & 时间\\\midrule
+刚注入 & 不平衡 & 不平衡 & $t=0$\\
+晶格弛豫后（准平衡） & 不平衡 & 带内平衡，可用 $\EFn$、$\EFp$ & $<10^{-10}\,\mathrm s$\\
+复合后（热平衡） & 平衡 & 平衡，统一 $\EF$ & $\sim\tau$\\\bottomrule
+\end{tabular}
+\end{center}
+所以非平衡指的是\textbf{数量}上不平衡，能量分布仍然是平衡的（严格说是准平衡）。既然每个能带内部的分布仍是费米分布的形状，平衡时那套浓度公式就可以原样搬过来，只把 $\EF$ 换成各自的准费米能级：
+
+\subsection{用准费米能级写浓度}
+\begin{formula}[label=fml:quasif]{准费米能级下的浓度 \kj{5-1}{25}}
+\[ n=\Nc\exp\!\left(-\frac{\Ec-\EFn}{\kT}\right)=\nit\exp\!\left(\frac{\EFn-\Ei}{\kT}\right),\qquad
+p=\Nv\exp\!\left(-\frac{\EFp-\Ev}{\kT}\right)=\nit\exp\!\left(\frac{\Ei-\EFp}{\kT}\right). \]
+反过来写成
+\[ \EFn=\Ei+\kT\ln\frac{n}{\nit},\qquad \EFp=\Ei-\kT\ln\frac{p}{\nit},\qquad
+np=\nit^2\exp\!\left(\frac{\EFn-\EFp}{\kT}\right). \]
+第三个式子是把前两个相乘得到的，它\textbf{把离平衡多远这件事变成了一个能量差}：$\EFn-\EFp$ 每增加一个 $\kT$，$np$ 就比 $\nit^2$ 多乘一个 $\ee$。比如室温下 $\EFn-\EFp=0.1\,\mathrm{eV}$，$np$ 约是 $\nit^2$ 的 48 倍。平衡时 $\EFn=\EFp=\EF$，$np=\nit^2$；注入时 $\EFn>\EF>\EFp$；抽取时则反过来，$\EFn<\EFp$。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\foreach \dx/\tt in {0/{(a) 平衡 n 型},4.6/{(b) 小注入 n 型},9.2/{(c) 抽取 n 型}} {
+  \draw[thick] (\dx,3)--(\dx+3,3) node[right,font=\scriptsize]{$\Ec$};
+  \draw[thick] (\dx,0)--(\dx+3,0) node[right,font=\scriptsize]{$\Ev$};
+  \draw[dotted] (\dx,1.5)--(\dx+3,1.5) node[right,font=\scriptsize]{$\Ei$};
+  \node[font=\scriptsize] at (\dx+1.5,-0.45) {\tt};
+}
+\draw[dashed,thick] (0,2.55)--(3,2.55) node[midway,above,font=\scriptsize]{$\EF$};
+\draw[dashed,thick] (4.6,2.58)--(7.6,2.58) node[midway,above,font=\scriptsize]{$\EFn\approx\EF$};
+\draw[dash dot,thick] (4.6,0.85)--(7.6,0.85) node[midway,above,font=\scriptsize]{$\EFp$};
+\draw[<->] (7.25,0.85)--(7.25,2.58); \node[font=\scriptsize,fill=white,inner sep=1pt] at (7.25,1.75) {$\propto\ln\frac{np}{n_i^2}$};
+\draw[dashed,thick] (9.2,2.55)--(12.2,2.55) node[midway,below,font=\scriptsize]{$\EFn\approx\EF$};
+\draw[dash dot,thick] (9.2,2.8)--(12.2,2.8) node[midway,above,font=\scriptsize]{$\EFp$};
+\end{tikzpicture}
+\end{center}
+
+\begin{idea}[小注入时谁动得多]
+平衡时 $\EF=\Ei+\kT\ln(n_0/\nit)$，拿它去减 $\EFn$ 的式子，$\Ei$ 和 $\nit$ 就消掉了，得到 $\EFn-\EF=\kT\ln(n/n_0)$；同样得到 $\EF-\EFp=\kT\ln(p/p_0)$。这两个式子说，准费米能级偏离 $\EF$ 多少，只看浓度变成了原来的几倍。n 型小注入时 $n/n_0\approx1$，所以 $\EFn$ 几乎贴着原来的 $\EF$；而 $p/p_0$ 可以达到 $10^5$ 倍，$\EFp$ 因此大幅下移。也就是说，\textbf{多子准费米能级几乎不动，少子准费米能级偏离很大}。
+
+课件的例子 \kj{5-1}{27} 取 $n_0=10^{15}$、$p_0=10^5$、$\dpp=10^{10}\,\mathrm{cm^{-3}}$，这时 $\EF-\EFp=\kT\ln(10^{10}/10^5)\approx0.30\,\mathrm{eV}$，而 $\EFn$ 与 $\EF$ 几乎重合。
+\end{idea}
+
+\subsection{求准费米能级的步骤与例题}
+\begin{recipe}[label=rcp:quasif]{求准费米能级}
+① 由掺杂求平衡 $n_0,p_0$（强电离 $n_0=\ND$，$p_0=\nit^2/n_0$）。\quad
+② 加上过剩：$n=n_0+\dn$，$p=p_0+\dpp$。\quad
+③ 代 \pageref{fml:quasif}：$\EFn-\Ei=\kT\ln(n/\nit)$，$\Ei-\EFp=\kT\ln(p/\nit)$。\quad
+④ 画图：$\EFn$ 在 $\Ei$ 上方多少、$\EFp$ 在 $\Ei$ 下方多少，与平衡 $\EF$ 对比，指出哪一个基本不动。
+\end{recipe}
+
+\begin{exam}{求准费米能级 \kj{5-1}{29}}\label{ex:quasif}
+$T=300\,\mathrm K$，n 型半导体 $n_0=10^{15}\,\mathrm{cm^{-3}}$，$\nit=10^{10}\,\mathrm{cm^{-3}}$，$p_0=10^5\,\mathrm{cm^{-3}}$。非平衡时 $\dn=\dpp=10^{13}\,\mathrm{cm^{-3}}$，求平衡费米能级和两个准费米能级。
+
+\textbf{解}\quad $\kT=0.0259\,\mathrm{eV}$。按\pageref{rcp:quasif}的套路，平衡费米能级用平衡浓度 $n_0$ 算，两个准费米能级用加上过剩以后的总浓度算，三个都以 $\Ei$ 为参考：
+\begin{align*}
+\EF-\Ei&=\kT\ln\frac{n_0}{\nit}=0.0259\ln10^{5}=0.2982\,\mathrm{eV},\\
+\EFn-\Ei&=\kT\ln\frac{n_0+\dn}{\nit}=0.0259\ln(1.01\times10^{5})=0.2984\,\mathrm{eV},\\
+\Ei-\EFp&=\kT\ln\frac{p_0+\dpp}{\nit}=0.0259\ln(10^{3})=0.179\,\mathrm{eV}.
+\end{align*}
+可见电子准费米能级只比 $\EF$ 高 $0.2\,\mathrm{meV}$。空穴准费米能级则不同：平衡时 $\EFp$ 与 $\EF$ 重合，在 $\Ei$ 上方 $0.298\,\mathrm{eV}$；注入后空穴浓度 $10^{13}$ 已经超过 $\nit$，而 $\EFp$ 只要在 $\Ei$ 上方，算出来的 $p$ 就小于 $\nit$，所以它必定\textbf{越过 $\Ei$，降到 $\Ei$ 下方 $0.179\,\mathrm{eV}$}，一共下移了 $0.298+0.179=0.477\,\mathrm{eV}$。可以验证一下：$np/\nit^2=\exp(0.477/0.0259)\approx10^8$，与 $(1.01\times10^{15})(10^{13})/10^{20}$ 一致。
+\end{exam}
+
+\begin{warn}[准费米能级的常见错误]
+\begin{itemize}
+\item 平衡态用 $n_0$、$p_0$ 和 $\EF$；非平衡态用 $n$、$p$ 和 $\EFn$、$\EFp$。$n_0p_0=\nit^2$ 只在平衡成立，非平衡要写 $np=\nit^2\ee^{(\EFn-\EFp)/\kT}$。
+\item 算 $\EFp$ 时用的是\textbf{总空穴} $p=p_0+\dpp$，不是 $\dpp$ 本身（小注入下二者常近似相等，但要写出这一步）。
+\item 准费米能级不一定处处相等，它的空间变化推动电流：$J_n=n\mu_n\,\dd\EFn/\dd x$（\pageref{fml:jquasi}）。课件的说法是，$\EF$ 在各处不一样，正是系统从非平衡向平衡转变的动力 \kj{5-1}{26}。
+\end{itemize}
+\end{warn}
+
+% =====================================================================
+\section{复合理论}\label{sec:recomb}
+\subsection{复合机理的三种分法}\label{sec:rec-mech}\ix{复合}
+
+\begin{idea}[同一个复合事件的三个角度]
+电子从导带落回价带，要放掉大约一个禁带宽度的能量。同一个复合事件可以从三个角度归类：电子怎么跳（直接跳回价带，还是经过禁带中的台阶），在哪里发生（体内还是表面），以及多余的能量给了谁（光子、声子，还是另一个载流子）。声子是晶格振动的能量小份，能量交给\textbf{声子}，就是让晶格振得更厉害，也就是发热。
+\end{idea}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+分法 & 种类 & 说明\\\midrule
+按跃迁过程 & 直接复合\ix{直接复合} & 导带电子直接跳回价带空位（\pageref{sec:direct-rec}）\\
+ & 间接复合\ix{间接复合} & 经禁带中的复合中心能级 $\Et$ 分两步完成（\pageref{sec:srh}）\\
+按发生位置 & 体内复合 & 在半导体内部\\
+ & 表面复合\ix{表面复合} & 在表面的表面态上，本质是间接复合（\pageref{sec:surface-rec}）\\
+按能量去向 & 辐射复合 & 放出光子，直接带隙材料为主（发光二极管）\\
+ & 非辐射复合 & 放出声子（发热），间接带隙材料为主\\
+ & 俄歇复合\ix{俄歇复合} & 能量交给第三个载流子（\pageref{sec:auger}）\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent 表格内容见课件 \kj{5-1}{36}\kj{5-1}{39}。间接带隙材料（硅）之所以很少直接复合，是因为它的导带底和价带顶不在同一个 $\kv$，电子跳回去\textbf{还得同时交换动量}，这要声子帮忙，几率很小（\pageref{sec:direct}）。
+
+\subsection{直接复合}\label{sec:direct-rec}\ix{直接复合}
+
+\begin{idea}[复合靠相遇，产生只看温度]
+直接复合要一个电子碰上一个空穴，所以\textbf{复合率正比于 $n\times p$}。这和盒子里乱撞的红球、蓝球一样：红球多一倍，每个蓝球碰到红球的机会就多一倍；红球蓝球都多一倍，红蓝相撞的总次数就多到四倍。
+
+产生则不同，它是价带电子被热运动踢上导带，只要价带电子足够多、导带空位也足够多，踢上去的快慢就\textbf{只看温度}，是个常数。平衡时两者相等，由此就能定出产生率 $G=r\nit^2$，其中 $r$ 是复合系数（下面定义）。小球的类比只管相遇的次数，没有反映相遇以后也不一定复合，这一层由 $r$ 打包进去。
+\end{idea}
+
+\paragraph{推导（可抄）}\kj{5-1}{41}\kj{5-1}{44}
+复合率写成 $R=r\,np$，其中 $r$ 是\textbf{电子空穴复合系数}（$\mathrm{cm^3s^{-1}}$），它是不同热运动速度下复合几率的平均，非简并时只与温度有关，与 $n$、$p$ 无关。产生率 $G$ 正比于价带里可被激发的电子数和导带里的空位数，二者都远大于被激发的数目，所以 $G$ 也只与温度有关，\textbf{平衡和非平衡时都一样}。
+
+既然如此，就可以用平衡态来定它：平衡时 $G=R_0=r n_0p_0=r\nit^2$。净复合率是复合减去产生；把 $n$、$p$ 写成平衡值加过剩，展开乘积，$n_0p_0$ 被减掉，剩下 $(n_0+p_0)\dpp+\dpp^2$，提出一个 $\dpp$，于是非平衡时的净复合率为
+\[ U_d=R-G=r(np-\nit^2)=r\big[(n_0+\dn)(p_0+\dpp)-n_0p_0\big]=r(n_0+p_0+\dpp)\,\dpp\quad(\dn=\dpp). \]
+再由 $U=\dpp/\tau$ 就得到寿命。
+
+\begin{formula}[label=fml:direct]{直接复合寿命}
+\[ \tau=\frac{\dpp}{U_d}=\frac{1}{r\,(n_0+p_0+\dpp)} . \]
+\begin{tabular}{@{}lll@{}}
+小注入 $\dpp\ll n_0+p_0$ & $\tau\approx\dfrac{1}{r(n_0+p_0)}$ & n 型 $\approx\dfrac1{rn_0}$，p 型 $\approx\dfrac1{rp_0}$，本征 $=\dfrac1{2r\nit}$\\[2ex]
+大注入 $\dpp\gg n_0+p_0$ & $\tau\approx\dfrac{1}{r\,\dpp}$ & 不再是常数，注入越强寿命越短
+\end{tabular}
+\end{formula}
+
+\begin{idea}[直接复合寿命取决于什么]
+直接复合的寿命与三样东西有关 \kj{5-1}{45}。一是多子浓度，\textbf{掺得越重寿命越短}，因为少子更容易碰到多子。比如同一个 $r$ 下，n 型材料的 $n_0$ 增大 10 倍，小注入寿命 $1/(rn_0)$ 就缩短到十分之一。二是复合系数 $r$，它由能带结构和温度决定，直接带隙材料的复合系数大。三是注入水平，不过它只在大注入时出现，小注入时 $\tau$ 是常数。
+\end{idea}
+
+\begin{exam}{本征材料的直接复合寿命 \kj{5-1}{45}}\label{ex:direct}
+室温本征锗 $r=6.5\times10^{-14}\,\mathrm{cm^3/s}$，$\nit=2.4\times10^{13}\,\mathrm{cm^{-3}}$；本征硅 $r=10^{-11}\,\mathrm{cm^3/s}$，$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$。求直接复合决定的寿命。
+
+\textbf{解}\quad 本征材料 $n_0=p_0=\nit$，小注入时 $\tau=1/(2r\nit)$。
+对锗，$\tau=1/(2\times6.5\times10^{-14}\times2.4\times10^{13})=0.32\,\mathrm s$；
+对硅，$\tau=1/(2\times10^{-11}\times1.5\times10^{10})=3.3\,\mathrm s$。
+
+可是实测的寿命只有毫秒以下（高纯硅约 $10^{-3}\,\mathrm s$）。课件由此得出结论：实际上 $\tau<10^{-3}\,\mathrm s$ 时，寿命不是由直接复合决定的，还有其他复合在起作用，\textbf{主要是间接复合}。
+\end{exam}
+
+\begin{warn}[课件这一页的数字]
+课件 \kj{5-1}{45} 把锗的复合系数印成了 $6.5\times10^{-4}\,\mathrm{cm^3/s}$，指数漏了 1，应为 $6.5\times10^{-14}$，代入这个值才得到页上的 $\tau=0.3\,\mathrm s$。同页硅的寿命也印成 $0.3\,\mathrm s$，而按 $r=10^{-11}$、$\nit=1.5\times10^{10}$ 算出来约是 $3\,\mathrm s$（刘恩科教材给的也是秒量级）。不过\textbf{结论不受影响}：直接复合给出的寿命比实测长几个数量级。
+\end{warn}
+
+\subsection{间接复合（复合中心）}\label{sec:srh}\ix{间接复合}\ix{复合中心}\ix{间接复合}
+
+\begin{idea}[禁带中间的踏脚石]
+禁带中间的杂质或缺陷能级 $\Et$ 就像河中间的一块踏脚石。电子先从导带跳到石头上（被复合中心俘获），再从石头跳进价带填掉一个空穴（等价于石头俘获了一个空穴）。每次只跳一段，放出的能量也只是禁带宽度的一部分，晶格可以把它化成热吸收掉，所以\textbf{分两步走比一步跳过整个禁带容易得多}。
+
+踏脚石的比方有一处要留意：石头不一定在河正中，$\Et$ 可以偏上也可以偏下，后面会看到它的位置决定了这块石头好不好用。描述这一过程的理论叫\textbf{肖克莱-里德-霍尔（SRH）理论}。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+\draw[thick] (0,3)--(10,3) node[right]{$\Ec$};
+\draw[thick] (0,0)--(10,0) node[right]{$\Ev$};
+\draw[dashed] (0,1.3)--(10,1.3) node[right]{$\Et$，浓度 $\Nt$，其中有电子的 $n_t$};
+\foreach \x/\lab in {1.2/{① 俘获电子},3.7/{② 发射电子},6.2/{③ 俘获空穴},8.7/{④ 发射空穴}} \node[font=\scriptsize] at (\x,-0.45) {\lab};
+\draw[->,thick] (1.2,3)--(1.2,1.35); \fill (1.2,3) circle (2pt);
+\draw[->,thick] (3.7,1.3)--(3.7,2.95); \fill (3.7,1.3) circle (2pt);
+\draw[->,thick] (6.2,1.3)--(6.2,0.05); \fill (6.2,1.3) circle (2pt); \draw (6.2,0) circle (2.3pt);
+\draw[->,thick] (8.7,0)--(8.7,1.25); \fill (8.7,0) circle (2pt);
+\node[font=\scriptsize,align=left] at (1.2,2.2) [right] {$r_n n(\Nt-n_t)$};
+\node[font=\scriptsize,align=left] at (3.7,2.2) [right] {$s_-n_t$};
+\node[font=\scriptsize,align=left] at (6.2,0.65) [right] {$r_p p\,n_t$};
+\node[font=\scriptsize,align=left] at (8.7,0.65) [right] {$s_+(\Nt-n_t)$};
+\end{tikzpicture}
+\end{center}
+\noindent 图中箭头画的是\textbf{电子}移动的方向。过程 ③ 是电子从 $\Et$ 落进价带填掉空穴，相当于复合中心俘获一个空穴；过程 ④ 是价带电子跳上 $\Et$，相当于复合中心向价带发射一个空穴 \kj{5-2}{9}\kj{5-2}{12}。
+
+写这四个过程的速率时，用的是和直接复合一样的想法：\textbf{速率等于一个系数乘上参与者的数量}。
+
+设单位体积里有 $\Nt$ 个复合中心，其中 $n_t$ 个上面有电子，剩下 $\Nt-n_t$ 个空着。俘获需要两方相遇，比如俘获电子既要有导带电子，又要有空着的中心，所以速率正比于两者的乘积；发射则只是中心自己被热运动激发，只要中心处在合适的状态就可能发生，速率只正比于这种中心的数目。下表把四个速率和每一个这样写的理由列在一起。
+
+\begin{formula}[label=fml:srh4]{间接复合的四个过程}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+过程 & 速率 & 为什么这样写 & 系数\\\midrule
+① 俘获电子 & $r_n\,n\,(\Nt-n_t)$ & 要有导带电子 $n$，还要有空着的中心 $\Nt-n_t$ & $r_n$ 电子俘获系数，$\mathrm{cm^3s^{-1}}$\\
+② 发射电子 & $s_-\,n_t$ & 只要中心上有电子 & $s_-$ 电子激发几率，$\mathrm{s^{-1}}$\\
+③ 俘获空穴 & $r_p\,p\,n_t$ & 要有价带空穴 $p$，还要中心上有电子 & $r_p$ 空穴俘获系数\\
+④ 发射空穴 & $s_+(\Nt-n_t)$ & 只要中心空着 & $s_+$ 空穴激发几率\\\bottomrule
+\end{tabular}
+\end{center}
+\end{formula}
+
+\paragraph{第一步：用平衡态求 $s_-$、$s_+$}\kj{5-2}{13}
+四个速率里，俘获系数 $r_n$、$r_p$ 一般由实验给出，两个发射几率 $s_-$、$s_+$ 却还不知道。这一步的思路是：$s_\pm$ 描述的是中心自己被热激发，只与温度有关，不管系统平衡不平衡都一样，所以\textbf{可以借最简单的平衡态把它们求出来}，再拿到非平衡里去用。
+
+平衡时满足\textbf{细致平衡}，意思是不光总的进出相等，每一个过程都和它的逆过程各自抵消，即 ① = ②，③ = ④。这里取复合中心能级的简并度为 1，与课件一致；和第 5 章的施主（$g_D=2$）不同，这样取是为了式子简洁，取别的简并度只是把 $n_1$、$p_1$ 各乘上一个常数，结论不变。
+
+于是中心上的电子数按普通的费米分布为 $n_{t0}=\Nt f(\Et)$，空着的是 $\Nt(1-f)$，二者之比为 $(1-f)/f=\ee^{(\Et-\EF)/\kT}$。代入 ① = ②，再用 $n_0=\Nc\ee^{-(\Ec-\EF)/\kT}$ 把 $\EF$ 消掉，得
+\[ s_-\,n_{t0}=r_n n_0(\Nt-n_{t0})\ \Rightarrow\ s_-=r_n n_0\frac{1-f(\Et)}{f(\Et)}=r_n n_0\,\ee^{(\Et-\EF)/\kT}=r_n\Nc\ee^{-(\Ec-\Et)/\kT}\equiv r_n n_1 . \]
+同理 ③ = ④ 给出 $s_+=r_p p_1$，其中
+\begin{formula}[label=fml:n1p1]{$n_1$、$p_1$ 的定义与意义}
+\[ n_1=\Nc\exp\!\left(-\frac{\Ec-\Et}{\kT}\right)=\nit\ee^{(\Et-\Ei)/\kT},\qquad
+p_1=\Nv\exp\!\left(-\frac{\Et-\Ev}{\kT}\right)=\nit\ee^{(\Ei-\Et)/\kT}, \]
+\[ n_1p_1=\nit^2 . \]
+它们的意义是：\textbf{假如费米能级恰好落在 $\Et$ 上}，导带电子浓度和价带空穴浓度就分别是 $n_1$ 和 $p_1$。因此 $\Et$ 越靠近 $\Ec$，$n_1$ 越大；$\Et$ 在禁带中线时 $n_1=p_1=\nit$。$\EF$ 在最后的结果里消失了，这正说明 $s_-=r_nn_1$ 只由温度和 $\Et$ 的位置决定，和前面的判断一致。
+
+举个数：室温硅取 $\nit=10^{10}\,\mathrm{cm^{-3}}$，若 $\Et$ 在 $\Ei$ 上方 $0.3\,\mathrm{eV}$，则 $n_1=10^{10}\ee^{0.3/0.0259}\approx1.1\times10^{15}\,\mathrm{cm^{-3}}$，和轻掺杂 n 型材料的电子浓度相当，这么大的 $n_1$ 说明这样的中心抓到电子后很容易又把它放回导带。
+\end{formula}
+
+\paragraph{第二步：非平衡稳态求 $n_t$}\kj{5-2}{14}
+现在回到非平衡，但只看稳态，也就是各处浓度已经不随时间变的情形。这时复合中心上的电子数不变，\textbf{流入等于流出}。让中心多一个电子的是 ①（抓来导带电子）和 ④（价带电子跳上来），让它少一个电子的是 ②（电子回到导带）和 ③（电子落进价带），所以 ① + ④ = ② + ③。把 $s_-=r_nn_1$、$s_+=r_pp_1$ 代进去，含 $n_t$ 的项移到一边，就解出 $n_t$：
+\[ r_n n(\Nt-n_t)+r_p p_1(\Nt-n_t)=r_n n_1 n_t+r_p p\,n_t
+\quad\Longrightarrow\quad
+n_t=\Nt\,\frac{r_n n+r_p p_1}{r_n(n+n_1)+r_p(p+p_1)} . \]
+
+\paragraph{第三步：净复合率}
+净复合率就是导带每秒净失去的电子数，也就是 ① 减去 ②。稳态下中心上的电子不增不减，所以导带净失去的电子都转交给了价带的空穴，导带净失去的电子、价带净失去的空穴和净复合率\textbf{三者相等}：$U=\text{①}-\text{②}=\text{③}-\text{④}$。把 $n_t$ 代入 $U=r_n n(\Nt-n_t)-r_n n_1 n_t$ 化简，得到
+\begin{formula}[label=fml:srhU]{间接复合净复合率（一般式）}
+\[ U=\frac{\Nt\,r_nr_p\,(np-\nit^2)}{r_n(n+n_1)+r_p(p+p_1)} . \]
+再代入 $n=n_0+\dn$，$p=p_0+\dpp$，$\dn=\dpp$，寿命为
+\[ \tau=\frac{\dpp}{U}=\frac{r_n(n_0+n_1+\dpp)+r_p(p_0+p_1+\dpp)}{\Nt\,r_nr_p\,(n_0+p_0+\dpp)} . \]
+\end{formula}
+
+\begin{idea}[一般式的分子和分母]
+分子 $np-\nit^2$ 说的是\textbf{离平衡多远，复合就多快}：平衡时它为零，抽取（$np<\nit^2$）时为负，表示净产生。分母说的是踏脚石能不能两头都踩得上。分母里的 $n_1$、$p_1$ 代表中心把刚抓到的载流子又热发射回去的倾向，它们越大，分母越大，复合就越慢，好比石头太滑，踩上去的人又被弹回岸边。
+
+另外 $\tau\propto1/\Nt$，\textbf{复合中心越多寿命越短} \kj{5-2}{19}，所以控制寿命，主要就是控制深能级杂质和缺陷。
+\end{idea}
+
+\begin{warn}[化简这一步最容易漏]
+在 $U=r_nn(\Nt-n_t)-r_nn_1n_t$ 中代入 $n_t$ 时，分子会出现 $r_nr_p(np-n_1p_1)$，要用 $n_1p_1=\nit^2$ 才能写成 $np-\nit^2$。答卷里要把这一步写出来。
+\end{warn}
+
+\subsection{间接复合分情况讨论}\label{sec:srh-cases}\ix{间接复合}\ix{间接复合}
+
+\paragraph{一、小注入}\kj{5-2}{19}\kj{5-2}{22}
+小注入时 $\dpp\ll n_0+p_0$，分子分母里的 $\dpp$ 都可以去掉。先定义两个基本时间
+\[ \tau_p=\frac1{\Nt r_p},\qquad \tau_n=\frac1{\Nt r_n}, \]
+其中 $\tau_n$ 是复合中心全空着时电子的俘获时间，$\tau_p$ 是复合中心全占满时空穴的俘获时间。以 $\tau_n$ 为例：中心全空着时，$\Nt$ 个中心都能抓电子，每个导带电子每秒被抓走的几率是 $\Nt r_n$，平均要等的时间就是它的倒数，这和寿命一节里 $\tau=1/P$ 是同一个道理。把寿命式的分子拆成两项，各自和分母约掉 $r_n$ 或 $r_p$，就能写成这两个时间的组合：
+\begin{formula}[label=fml:srhsmall]{间接复合小注入寿命}
+\[ \tau=\frac{r_n(n_0+n_1)+r_p(p_0+p_1)}{\Nt r_nr_p(n_0+p_0)}
+=\tau_p\,\frac{n_0+n_1}{n_0+p_0}+\tau_n\,\frac{p_0+p_1}{n_0+p_0} . \]
+这时 $\tau$ 是常数，与 $\dpp$ 无关，它的取值由 $n_0,p_0,n_1,p_1$ 中\textbf{最大的那个}决定，归根到底是由 $\Ec,\Ev,\Et,\EF$ 的相对位置决定。
+\end{formula}
+
+之所以是\textbf{最大的那个说了算}，看第二种写法就明白：分母是 $n_0+p_0$，分子里谁大，比值就由谁决定。比如强 n 型时 $n_0$ 远大于其余三个，第一项的比值 $(n_0+n_1)/(n_0+p_0)\approx1$，第二项的比值近似为零，于是 $\tau\approx\tau_p$。
+
+下面设 $\Et$ 在禁带下半部（$p_1>n_1$）。表里要用到一个参考位置：$\Et$ 关于 $\Ei$ 的镜像位置，也就是在 $\Ei$ 上方、与 $\Ei$ 的距离和 $\Et$ 相同的那一点。$\EF$ 恰好在那里时 $n_0=p_1$，所以它是 $n_0$ 和 $p_1$ 谁大谁小的分界。按 $\EF$ 的位置可以分成四种情形：
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}P{4.4cm}lP{2.4cm}P{5.4cm}@{}}
+\toprule
+材料 & 最大的量 & 寿命 & 读法\\\midrule
+强 n 型（$\EF$ 远高于 $\Et$ 关于 $\Ei$ 的镜像位置，即 $n_0\gg p_1$） & $n_0$ & $\tau\approx\tau_p=\dfrac1{\Nt r_p}$ & 中心被电子填满，等空穴（少子）来，由少子俘获决定\\
+强 p 型（$\EF$ 远低于 $\Et$，即 $p_0\gg p_1$） & $p_0$ & $\tau\approx\tau_n=\dfrac1{\Nt r_n}$ & 中心是空的，等电子（少子）来\\
+高阻（弱 n 型，$p_1\gg n_0$） & $p_1$ & $\tau\approx\tau_n\dfrac{p_1}{n_0}$ & 比两者都长，寿命出现极大\\
+高阻（弱 p 型，$p_1\gg p_0$） & $p_1$ & $\tau\approx\tau_n\dfrac{p_1}{p_0}$ & 同上\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=5cm,xmin=-14,xmax=14,ymin=0,ymax=3,axis lines=left,
+  xlabel={$(\EF-\Ei)/\kT$\quad（左：p 型，右：n 型）},ylabel={$\lg(\tau/\tau_0)$},
+  label style={font=\small},tick label style={font=\scriptsize},samples=200]
+% r_n=r_p，tau_n=tau_p=tau_0；E_t-E_i=-6k0T，p1=e^6，n1=e^-6
+\addplot[thick,domain=-14:14]{log10((exp(x)+exp(-6)+exp(-x)+exp(6))/(exp(x)+exp(-x)))};
+\draw[dashed] (axis cs:-6,0)--(axis cs:-6,3); \node[font=\scriptsize,anchor=south west] at (axis cs:-6,2.45) {$\EF=\Et$};
+\draw[dashed] (axis cs:6,0)--(axis cs:6,3); \node[font=\scriptsize,anchor=south east] at (axis cs:6,2.45) {镜像位置};
+\node[font=\scriptsize] at (axis cs:-11,0.35) {强 p：$\tau_n$};
+\node[font=\scriptsize] at (axis cs:11,0.35) {强 n：$\tau_p$};
+\node[font=\scriptsize] at (axis cs:0,2.25) {高阻区：$\tau$ 极大};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 上图取 $r_n=r_p$（$\tau_n=\tau_p=\tau_0$），$\Et=\Ei-6\kT$。$\EF$ 落在 $\Et$ 与它关于 $\Ei$ 的镜像位置之间时，$p_1$ 是最大的量，寿命因此升高；往两侧走，寿命都回到少子的俘获时间。
+
+\begin{idea}[为什么深能级才是有效复合中心]
+取 $r_n=r_p=r$，小注入的净复合率可以写成
+\[ U=\frac{\Nt r\,(n_0+p_0)\,\dpp}{n_0+p_0+2\nit\cosh\!\big((\Et-\Ei)/\kT\big)} . \]
+这里用到 $n_1+p_1=\nit\big(\ee^{y}+\ee^{-y}\big)$，其中 $y=(\Et-\Ei)/\kT$；双曲余弦 $\cosh y=(\ee^{y}+\ee^{-y})/2$ 正是为这种两头对称的组合起的名字，它在 $y=0$ 时等于 1，往两边都迅速增大。$\cosh$ 在 $\Et=\Ei$ 时最小，分母也就最小，因此\textbf{复合中心越靠近禁带中央，复合越强}。
+
+反过来，$\Et$ 靠近 $\Ec$ 时 $n_1$ 很大，电子刚被俘获就又被热发射回导带，好比踏脚石太靠岸，起不到中转作用。浅施主、浅受主（$\ED$、$\EA$ 靠近带边）因此基本不起复合中心作用，真正起作用的是金、铜、铁、锰这类\textbf{深能级杂质} \kj{5-2}{28}。
+\end{idea}
+
+\paragraph{二、大注入}\kj{5-2}{23}
+大注入时 $\dpp\gg n_0,p_0,n_1,p_1$，一般寿命式里的每个括号都只剩下 $\dpp$，分子分母的 $\dpp$ 约掉，寿命化为
+\[ \tau\approx\frac{r_n+r_p}{\Nt r_nr_p}=\tau_n+\tau_p , \]
+它又是一个常数，但与小注入时的值不同。注入水平介于二者之间时，$\tau$ 随 $\dpp$ 变化。
+
+\paragraph{三、载流子被抽走（$\dn,\dpp<0$，接近耗尽）}\kj{5-2}{24}\kj{5-2}{25}
+载流子几乎被抽空时 $n\approx0$，$p\approx0$。代入一般式，分子 $np-\nit^2$ 只剩 $-\nit^2$，分母只剩 $n_1$、$p_1$ 两项，于是
+\[ U=-\frac{\Nt r_nr_p\nit^2}{r_nn_1+r_pp_1}<0,\qquad G=-U . \]
+负号表示复合中心这时在\textbf{产生}载流子，反偏 pn 结的产生电流就是这样来的。$\Et$ 在上半部（$n_1\gg p_1$）时 $G\approx\Nt r_p\nit^2/n_1=\Nt r_pp_1$，在下半部时 $G\approx\Nt r_nn_1$；和复合一样，$\Et$ 越靠近禁带中央，产生率越大。
+
+\begin{recipe}[label=rcp:srh]{间接复合求寿命}
+① 判注入水平：$\dpp$ 与 $n_0+p_0$ 比，小注入、大注入还是抽取。\quad
+② 由 $\Et$ 算 $n_1,p_1$（\pageref{fml:n1p1}），由掺杂算 $n_0,p_0$。\quad
+③ 在 $n_0,p_0,n_1,p_1$ 中找最大的，代 \pageref{fml:srhsmall}；一般就是少子俘获：n 型 $\tau=1/(\Nt r_p)$，p 型 $\tau=1/(\Nt r_n)$。\quad
+④ 写清是\textbf{哪种载流子的俘获系数}决定寿命，并说明理由（中心被填满还是空着）。
+\end{recipe}
+
+\subsection{实际材料：金在硅中}\label{sec:au-si}\ix{深能级}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\draw[thick] (0,2.4)--(5,2.4) node[right]{$\Ec$};
+\draw[thick] (0,0)--(5,0) node[right]{$\Ev$};
+\draw[dashed] (0,1.24)--(5,1.24) node[right]{$E_{tA}=\Ec-0.54\,\mathrm{eV}$（受主能级）};
+\draw[dashed] (0,0.75)--(5,0.75) node[right]{$E_{tD}=\Ev+0.35\,\mathrm{eV}$（施主能级）};
+\end{tikzpicture}
+\end{center}
+\noindent（图中只示意相对位置。）金在硅中有两个能级，但两者不会同时起作用 \kj{5-2}{29}\kj{5-2}{30}，哪一个起作用取决于费米能级的位置。在 \textbf{n 型硅}中，$\EF$ 靠近 $\Ec$，金的能级基本被电子填满，多抓了一个电子的金原子带负电，记作 $\mathrm{Au^-}$，这时只有受主能级起复合作用；少子是空穴，寿命由 $\mathrm{Au^-}$ 对空穴的俘获系数 $r_p$ 决定。
+
+在 \textbf{p 型硅}中，$\EF$ 靠近 $\Ev$，金的能级基本是空的，成为 $\mathrm{Au^+}$，起施主作用，寿命则由 $\mathrm{Au^+}$ 对电子的俘获系数 $r_n$ 决定。
+
+\begin{exam}{掺金硅的少子寿命 \kj{5-2}{30}}\label{ex:ausi}
+硅中金浓度 $N_{\mathrm{Au}}=5\times10^{15}\,\mathrm{cm^{-3}}$，$\mathrm{Au^+}$ 对电子的俘获系数 $r_n=6.3\times10^{-8}\,\mathrm{cm^3/s}$，$\mathrm{Au^-}$ 对空穴的俘获系数 $r_p=1.15\times10^{-7}\,\mathrm{cm^3/s}$。分别求 n 型和 p 型硅的少子寿命。
+
+\textbf{解}\quad n 型硅的少子是空穴，$\tau_p=1/(\Nt r_p)=1/(5\times10^{15}\times1.15\times10^{-7})=1.7\times10^{-9}\,\mathrm s$。
+p 型硅的少子是电子，$\tau_n=1/(\Nt r_n)=1/(5\times10^{15}\times6.3\times10^{-8})=3.2\times10^{-9}\,\mathrm s$。
+
+两者都比高纯硅的毫秒级寿命短了六个数量级。高速开关二极管和晶体管要\textbf{掺金}，原因就在这里：少子很快复合，器件关断得快。
+\end{exam}
+
+\subsection{表面复合}\label{sec:surface-rec}\ix{表面复合}\ix{表面复合}
+
+\begin{idea}[表面态就是长在表面上的复合中心]
+晶格在表面突然中断，留下悬挂键，再加上吸附和损伤，表面在禁带中有大量能级（\textbf{表面态}），它们就是长在表面上的复合中心。表面附近的过剩载流子因此被吃得特别快，浓度比体内低，于是体内的载流子不断向表面扩散过来补充。
+\end{idea}
+
+\begin{formula}[label=fml:surface]{表面复合率与边界条件 \kj{5-2}{32}\kj{5-2}{33}}
+\[ U_s=s\,(\dpp)_s\qquad(\mathrm{cm^{-2}s^{-1}}), \]
+$U_s$ 是单位时间在\textbf{单位表面积}上复合掉的对数，$(\dpp)_s$ 是表面处的过剩浓度，$s$ 叫\textbf{表面复合速度}（$\mathrm{cm/s}$），意思是表面附近的过剩载流子仿佛以速度 $s$ 冲向表面并在那里消失。
+
+单位可以这样核对：浓度（$\mathrm{cm^{-3}}$）乘速度（$\mathrm{cm/s}$）正好是每秒穿过每平方厘米的个数。举个数，$s=10^3\,\mathrm{cm/s}$、表面过剩浓度 $10^{12}\,\mathrm{cm^{-3}}$ 时，每平方厘米表面每秒复合掉 $10^{15}$ 对。用与体内同样的方法可以得到
+\[ U_s=N_{st}\frac{r_nr_p(n_sp_s-\nit^2)}{r_n(n_s+n_{s1})+r_p(p_s+p_{s1})} . \]
+无外场时，扩散到表面的流等于表面复合掉的流，这就是解扩散方程时用的\textbf{边界条件}。下式左边是扩散流（菲克定律见\pageref{fml:fick}）：表面吃掉载流子，浓度在表面低、往里高，斜率为正，空穴就朝 $-x$ 方向流向表面，流向表面的流量正是 $D_p$ 乘这个斜率：
+\[ D_p\left.\frac{\dd\dpp}{\dd x}\right|_{x=0}=s\,(\dpp)_{x=0}\quad(\text{表面在 } x=0\text{，样品在 } x>0). \]
+\end{formula}
+
+\begin{warn}[表面复合怎么用]
+表面复合不是体内的复合率，两者单位不同（$\mathrm{cm^{-2}s^{-1}}$ 对 $\mathrm{cm^{-3}s^{-1}}$），所以它一般不进连续性方程本身，而是作为\textbf{边界条件}出现。$s\to0$ 时边界条件变成 $\dd\dpp/\dd x=0$，表示表面不吃载流子；$s\to\infty$ 时变成 $\dpp=0$，表示表面是理想的抽取面。边界条件的符号随表面朝向而变，用的时候自己按流的方向检查一次。
+\end{warn}
+
+\subsection{俄歇复合}\label{sec:auger}\ix{俄歇复合}
+
+\begin{idea}[能量交给第三个载流子]
+电子和空穴复合时，多余的能量既不发光，也不直接交给晶格，而是交给附近的\textbf{第三个}载流子，把它踢到更高的能量上，它再一级级放出声子回到带边。这个过程需要三个载流子凑在一起，所以只有载流子浓度高时（重掺杂、大注入、窄禁带、高温）才重要 \kj{5-2}{34}。
+\end{idea}
+
+\begin{formula}[label=fml:auger]{俄歇复合的净复合率 \kj{5-2}{35}}
+俄歇复合有两种过程：能量给电子（e-e-h）时 $R_{ee}=r_en^2p$，能量给空穴（e-h-h）时 $R_{hh}=r_hnp^2$。它们的逆过程是\textbf{碰撞电离}，产生率分别为 $G_{ee}=g_en$ 和 $G_{hh}=g_hp$。平衡时各自相等，由此定出 $g_e=r_e\nit^2$，$g_h=r_h\nit^2$（做法和直接复合一样，用平衡态定产生的系数）。净复合率是总复合减总产生，把电子那两项凑成 $r_en(np-\nit^2)$，空穴那两项凑成 $r_hp(np-\nit^2)$，于是
+\[ U=(R_{ee}+R_{hh})-(G_{ee}+G_{hh})=(r_en+r_hp)(np-\nit^2) . \]
+小注入时（$n=n_0+\dpp$，$p=p_0+\dpp$），和直接复合一样 $np-\nit^2\approx(n_0+p_0)\dpp$，前面的因子取平衡值。重掺 n 型时 $n_0$ 远大于 $p_0$，只留 $r_en_0\cdot n_0\dpp$，于是寿命约为 $1/(r_en_0^2)$：
+\[ U\approx(r_en_0+r_hp_0)(n_0+p_0)\dpp=\frac{R_{ee0}+R_{hh0}}{\nit^2}(n_0+p_0)\dpp,\qquad
+\text{重掺 n 型：}\ \tau_{\mathrm{Auger}}\approx\frac1{r_en_0^2}. \]
+\end{formula}
+
+\begin{idea}[三种复合的浓度依赖]
+以小注入的 n 型材料为例，直接复合的寿命 $\tau\propto1/n_0$，间接复合的 $\tau\approx1/(\Nt r_p)$ 与 $n_0$ 无关，俄歇复合则是 $\tau\propto1/n_0^2$。所以\textbf{掺杂越重，俄歇复合越占上风}。带间俄歇主要在窄禁带和高温时重要，而与杂质缺陷相关的俄歇过程常常决定发光器件的效率。
+\end{idea}
+
+\subsection{陷阱效应}\label{sec:trap}\ix{陷阱效应}\ix{陷阱效应}
+
+\begin{idea}[只收不复合的能级]
+有些杂质能级只爱抓一种载流子，比如很容易俘获电子，却很难俘获空穴。电子被它抓住以后等不到空穴来复合，只能待着，过一阵再被热激发回导带。这种只收不复合的能级叫\textbf{陷阱}，它把一部分非平衡载流子暂时扣下，使恢复平衡的时间大大拉长 \kj{5-2}{38}\kj{5-2}{40}。
+\end{idea}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & 俘获系数 & 结果\\\midrule
+复合中心 & $r_n\approx r_p$ & 两种载流子都能抓，抓一个电子再抓一个空穴，完成复合\\
+电子陷阱 & $r_n\gg r_p$ & 只抓电子，电子困在能级上（陷住），再发射回导带\\
+空穴陷阱 & $r_p\gg r_n$ & 只抓空穴\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hbneed{6\baselineskip}% 排版：框标题不单独留在页底
+\begin{formula}[label=fml:trap]{陷阱积累的电子 \kj{5-2}{41}}
+平衡时杂质能级上的电子浓度为 $n_{t0}$，注入后它的增量记作 $\Delta n_t$。光照造出的电子和空穴一样多，空穴都还在价带，电子却分成了两部分，一部分在导带自由运动，一部分被陷在杂质能级上，于是 $\dpp=\dn+\Delta n_t$。$\Delta n_t>0$ 的是\textbf{电子陷阱}，$\Delta n_t<0$ 的是\textbf{空穴陷阱}。对电子陷阱（$r_n\gg r_p$），由 $n_t$ 的稳态式（\pageref{sec:srh}）得到
+\[ \Delta n_t=\frac{\Nt n_1}{(n_0+n_1)^2}\,\dn,\qquad
+(\Delta n_t)_{\max}=\frac{\Nt}{4n_0}\,\dn\quad(n_1=n_0,\ \text{即 } \Et=\EF). \]
+\end{formula}
+
+\paragraph{两个式子说明什么}
+第一个式子里，$n_1$ 只出现在 $n_1/(n_0+n_1)^2$ 这个因子中。$n_1$ 太小时分子小，$n_1$ 太大时分母大，中间有一个最大值，求导可知在 $n_1=n_0$ 处，此时因子等于 $1/(4n_0)$，这就是第二个式子。
+
+要成为有效陷阱，$\Delta n_t$ 得能和 $\dn$ 相比，甚至更大。由 $(\Delta n_t)_{\max}=\frac{\Nt}{4n_0}\dn$ 可知，这需要 $\Nt$ 与 $n_0$ 可比。对多子来说 $n_0$ 很大，陷阱作用不显著，所以一般说的陷阱都是\textbf{少数载流子的陷阱}，也就是 p 型中的电子陷阱、n 型中的空穴陷阱。
+
+\textbf{陷阱作用在能级与平衡费米能级重合时最强}。$\Et$ 在 $\EF$ 以下很多时，能级已被电子填满，不能再陷电子；在 $\EF$ 以上很多时，能级基本空着，适于做陷阱，但越靠近导带，陷住的电子越容易被热激发回去，陷阱作用也随之减弱。
+
+至于复合中心和陷阱的联系，两者通常都由深能级杂质或缺陷引起，区别只在于对两种载流子的俘获能力是否相近。
+
+\begin{warn}[陷阱对寿命测量的影响]
+有陷阱时，光电导衰减曲线后面会拖一条长尾巴，按 $1/\ee$ 读出的时间会比真实的复合寿命长，所以\textbf{读寿命要用衰减曲线前段的直线部分}。
+\end{warn}
+
+% =====================================================================
+\section{载流子的扩散运动}\label{sec:diffusion}\ix{扩散}\ix{扩散}
+
+\begin{idea}[浓处流向稀处]
+往一杯清水里滴一滴墨水，不用搅拌，墨水也会慢慢散开。每个墨水分子都在乱跑，浓的地方往外跑的多、往里跑的少，净效果就是从浓处流向稀处。半导体里载流子分布不均匀时也是这样，热运动让它们\textbf{从浓度高处流向浓度低处}，这就是扩散。扩散不需要电场，只需要浓度梯度 \kj{5-2}{44}。
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{axis}[width=8.5cm,height=4cm,xmin=0,xmax=5,ymin=0,ymax=1.15,axis lines=left,
+  xlabel={$x$},ylabel={$\dpp(x)$},xtick=\empty,ytick=\empty,label style={font=\small}]
+\addplot[thick,domain=0:5,samples=60]{exp(-x)};
+\end{axis}
+\draw[->,thick] (2.2,1.75)--(4.4,1.75) node[right,font=\scriptsize,align=left]{扩散流 $S_p$\\（沿浓度下降的方向）};
+\node[font=\scriptsize] at (1.1,2.6) {光照面 $x=0$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{扩散流密度与扩散电流}
+\begin{formula}[label=fml:fick]{扩散流密度（菲克定律）与扩散电流 \kj{5-2}{45}\kj{5-2}{50}}
+\[ S_p=-D_p\frac{\dd\dpp}{\dd x},\qquad S_n=-D_n\frac{\dd\dn}{\dd x}\qquad(\text{三维：}\bm S_p=-D_p\nabla p,\ \bm S_n=-D_n\nabla n), \]
+\[ (J_p)_{\text{扩}}=qS_p=-qD_p\frac{\dd p}{\dd x},\qquad (J_n)_{\text{扩}}=-qS_n=+qD_n\frac{\dd n}{\dd x}. \]
+$S$ 是粒子流密度，即单位时间穿过单位面积的粒子数（$\mathrm{cm^{-2}s^{-1}}$）；$D$ 是\textbf{扩散系数}（$\mathrm{cm^2/s}$），反映有浓度梯度时载流子运动的难易；
+
+负号表示流向浓度减小的方向：比如浓度沿 $+x$ 越来越低，斜率 $\dd\dpp/\dd x$ 是负的，乘上负号以后 $S_p$ 为正，粒子就朝 $+x$ 流，正好是从浓处流向稀处。浓度变化越陡，斜率的绝对值越大，流得越多。平衡浓度 $p_0$ 均匀时 $\dd p/\dd x=\dd\dpp/\dd x$，所以式子里写 $p$ 或 $\dpp$ 都可以。
+\end{formula}
+
+\begin{warn}[电子扩散电流前面是正号]
+空穴带正电，电流方向与粒子流相同，$J_p=+qS_p=-qD_p\,\dd p/\dd x$；电子带负电，电流方向与粒子流\textbf{相反}，$J_n=-qS_n=+qD_n\,\dd n/\dd x$。两个式子差一个符号，最容易写反。检查的办法是想一想：电子往右扩散时，电流应该向左。
+\end{warn}
+
+\subsection{一维扩散方程}
+\paragraph{推导（可抄）}\kj{5-2}{46}\kj{5-2}{47}
+载流子在扩散时，某一处的浓度会怎样随时间变化？办法是盯住一个很薄的层，数清流进和流出的载流子。取 $x\to x+\dd x$ 的一薄层，截面积为 1。单位时间从左面流进的空穴是 $S_p(x)$，从右面流出的是 $S_p(x+\dd x)$，进的减去出的再除以薄层体积 $\dd x$，就是单位体积的净增加；两端流量之差除以 $\dd x$ 正是导数，再代入菲克定律 $S_p=-D_p\,\partial\dpp/\partial x$，得到
+\[ \frac{S_p(x)-S_p(x+\dd x)}{\dd x}=-\frac{\dd S_p}{\dd x}=D_p\frac{\partial^2\dpp}{\partial x^2}\quad(\text{单位体积、单位时间}). \]
+与此同时，层内每单位体积每秒复合掉 $\dpp/\tau_p$ 个。两者合起来，就是浓度的变化率：
+\begin{formula}[label=fml:diffeq]{扩散方程（无电场、无产生）}
+\[ \frac{\partial\dpp}{\partial t}=D_p\frac{\partial^2\dpp}{\partial x^2}-\frac{\dpp}{\tau_p}. \]
+稳态（$\partial/\partial t=0$）时
+\[ D_p\frac{\dd^2\dpp}{\dd x^2}=\frac{\dpp}{\tau_p},\qquad
+\dpp(x)=A\,\ee^{-x/L_p}+B\,\ee^{x/L_p},\qquad L_p=\sqrt{D_p\tau_p}. \]
+稳态方程说的是，浓度的二阶导数与浓度本身成正比，满足这一点的是 $\ee^{-x/L_p}$ 和 $\ee^{x/L_p}$ 这两个指数函数（求两次导各带出一个 $1/L_p^2$，代回去就能验证 $L_p^2=D_p\tau_p$），通解是二者的任意组合，$A$、$B$ 留给边界条件去定。$L_p$ 叫空穴的\textbf{扩散长度}\ix{扩散长度}，电子的扩散长度同理为 $L_n=\sqrt{D_n\tau_n}$。
+\end{formula}
+
+\begin{idea}[扩散长度是什么]
+少子一边扩散一边复合，平均能活 $\tau$ 那么久，它在这段时间里乱跑的平均距离就是 $L=\sqrt{D\tau}$。要注意这里是\textbf{根号}，因为乱跑（随机行走）的每一步方向都是随机的，前后的步子会互相抵消一部分，走出的距离只与时间的平方根成正比，跑 4 倍的时间只走远 2 倍。
+
+硅里扩散长度的典型值是几十到几百微米，比如后面例题里 $D_p=12.4\,\mathrm{cm^2/s}$、$\tau_p=1\,\mu\mathrm s$，算出 $L_p$ 约 35 微米（\pageref{ex:diffthick}）。
+\end{idea}
+
+\subsection{稳态扩散的三种情形}\label{sec:diff-cases}
+下面三种情形都从同一个通解出发，区别只在边界条件 \kj{5-2}{51}。
+
+\paragraph{情形 1：样品很厚}\kj{5-2}{52}\kj{5-2}{54}
+样品厚度远大于 $L_p$，光从 $x=0$ 一面注入，非平衡少子还没走到另一端就复合光了。所以边界条件是 $\dpp(0)=(\dpp)_0$ 和 $\dpp(\infty)=0$。由第二条得 $B=0$（否则 $\ee^{x/L_p}$ 发散），再由第一条得 $A=(\dpp)_0$：
+\begin{formula}[label=fml:thick]{厚样品：指数衰减}
+\[ \dpp(x)=(\dpp)_0\,\ee^{-x/L_p},\qquad
+S_p(x)=\frac{D_p}{L_p}\,\dpp(x),\qquad
+(J_p)_{\text{扩}}(0)=q\frac{D_p}{L_p}(\dpp)_0 . \]
+平均扩散距离 $\bar x=\dfrac{\int_0^\infty x\,\dpp\dd x}{\int_0^\infty\dpp\dd x}=L_p$，扩散长度的名字就是这么来的。$D_p/L_p$ 有速度的量纲，可以理解为过剩少子以扩散速度 $D_p/L_p$ 向前流动。
+\end{formula}
+
+\paragraph{情形 2：样品厚度为 $w$，另一端被抽走}\kj{5-2}{55}\kj{5-2}{56}
+这时边界条件是 $\dpp(0)=(\dpp)_0$ 和 $\dpp(w)=0$，例如 $x=w$ 处是反偏结或金属接触，到达这里的少子全被抽走。样品是有限长的，$\ee^{x/L_p}$ 不会发散，$B$ 不能再直接扔掉。把 $x=0$ 和 $x=w$ 分别代入通解，得到关于 $A$、$B$ 的两个一次方程，联立解出
+\[ A+B=(\dpp)_0,\qquad A\ee^{-w/L_p}+B\ee^{w/L_p}=0\ \Longrightarrow\
+A=\frac{(\dpp)_0\,\ee^{w/L_p}}{2\sinh(w/L_p)},\quad B=-\frac{(\dpp)_0\,\ee^{-w/L_p}}{2\sinh(w/L_p)}. \]
+\begin{formula}[label=fml:thin]{有限厚度与薄样品}
+\[ \dpp(x)=(\dpp)_0\,\frac{\sinh\!\big((w-x)/L_p\big)}{\sinh(w/L_p)}
+\ \xrightarrow{\ w\ll L_p\ }\ (\dpp)_0\Big(1-\frac{x}{w}\Big),\qquad S_p=\frac{D_p(\dpp)_0}{w}\ \text{（处处相同）}. \]
+$w\ll L_p$ 时浓度线性下降，流密度是常数，因为少子来不及复合就穿过了样品。晶体管\textbf{基区很薄}时就是这种情况。
+\end{formula}
+
+\paragraph{情形 3：探针注入，沿半径扩散}\kj{5-2}{57}\kj{5-2}{58}
+用半径 $r_0$ 的探针向大块样品注入时，载流子沿半径向四周扩散，要用球坐标来写。稳态方程是
+\[ D_p\frac{1}{r^2}\frac{\dd}{\dd r}\Big(r^2\frac{\dd\dpp}{\dd r}\Big)=\frac{\dpp}{\tau_p}. \]
+这个方程看着复杂，有一个标准的换元技巧：令 $\dpp=f(r)/r$，左边的求导恰好化成 $D_pf''/r$，两边约掉 $1/r$ 后变成 $f''=f/L_p^2$，和一维的方程一模一样，取不发散的解 $f=A\ee^{-r/L_p}$，再用 $\dpp(r_0)=(\dpp)_0$ 定出 $A$：
+\begin{formula}[label=fml:probe]{探针注入：球对称}
+\[ \dpp(r)=(\dpp)_0\,\frac{r_0}{r}\,\ee^{-(r-r_0)/L_p},\qquad
+S_p(r_0)=D_p(\dpp)_0\left(\frac1{r_0}+\frac1{L_p}\right). \]
+与情形 1 相比多了一个 $r_0/r$，浓度下降得更快。这是因为除了复合以外，载流子还在向越来越大的球面摊开，\textbf{几何形状本身也让浓度变稀}。扩散速度里的 $D_p/r_0$ 就是这一项的贡献，另一项 $D_p/L_p$ 则是一维时的扩散速度。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5cm,xmin=0,xmax=3,ymin=0,ymax=1.05,axis lines=left,
+  xlabel={$x/L_p$（情形 3 为 $(r-r_0)/L_p$）},ylabel={$\dpp/(\dpp)_0$},
+  legend style={font=\scriptsize,draw=none,at={(0.98,0.97)},anchor=north east},
+  label style={font=\small},tick label style={font=\scriptsize}]
+\addplot[thick,domain=0:3,samples=80]{exp(-x)};
+\addlegendentry{情形 1：厚样品 $\ee^{-x/L_p}$}
+\addplot[thick,dashed,domain=0:0.5,samples=20]{1-x/0.5};
+\addlegendentry{情形 2：$w=0.5L_p$，近似直线}
+\addplot[thick,densely dotted,domain=0:3,samples=80]{0.3/(0.3+x)*exp(-x)};
+\addlegendentry{情形 3：探针 $r_0=0.3L_p$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{recipe}[label=rcp:diff]{稳态扩散题}
+① 判断谁是少子，写稳态方程 $D\,\dd^2\dpp/\dd x^2=\dpp/\tau$（有表面复合、产生项就补上）。\\
+② 写通解 $A\ee^{-x/L}+B\ee^{x/L}$，算出 $L=\sqrt{D\tau}$（$D$ 不给就用爱因斯坦关系 $D=\mu\kT/q$，\pageref{sec:einstein}）。\\
+③ 写两条边界条件：注入面给定浓度；远端为零（厚样品）、被抽走为零（有限厚）、或表面复合 $D\,\dd\dpp/\dd x=s\,\dpp$（\pageref{sec:surface-rec}）。\\
+④ 解出 $A,B$，写出 $\dpp(x)$。\\
+⑤ 要电流就求导：$J_p=-qD_p\,\dd\dpp/\dd x$，$J_n=qD_n\,\dd\dn/\dd x$。\\
+⑥ 检查极限：$w\gg L$ 回到指数，$w\ll L$ 回到直线。
+\end{recipe}
+
+\begin{exam}{厚 n 型硅一面光照的扩散}\label{ex:diffthick}
+室温 n 型硅，空穴迁移率 $\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$，少子寿命 $\tau_p=1\,\mu\mathrm s$。样品很厚，光照面 $x=0$ 处稳定维持 $(\dpp)_0=10^{12}\,\mathrm{cm^{-3}}$。求 $L_p$、$x=L_p$ 处的浓度和 $x=0$ 处的空穴扩散电流密度。
+
+\textbf{解}\quad 先由爱因斯坦关系求扩散系数，$D_p=\mu_p\kT/q=480\times0.0259=12.4\,\mathrm{cm^2/s}$，于是
+$L_p=\sqrt{D_p\tau_p}=\sqrt{12.4\times10^{-6}}=3.53\times10^{-3}\,\mathrm{cm}=35\,\mu\mathrm m$。
+距光照面一个扩散长度处，$\dpp(L_p)=(\dpp)_0/\ee=3.7\times10^{11}\,\mathrm{cm^{-3}}$。
+光照面的扩散电流密度为 $J_p(0)=qD_p(\dpp)_0/L_p=1.602\times10^{-19}\times12.4\times10^{12}/3.53\times10^{-3}=5.6\times10^{-4}\,\mathrm{A/cm^2}$，方向沿 $+x$。
+\end{exam}
+
+% =====================================================================
+\section{漂移运动与迁移率（课件未收录的最少必备）}\label{sec:drift}\ix{漂移与迁移率}\ix{漂移与迁移率}\ix{电导率}
+
+\begin{warn}[这一节的来源]
+课件没有第 4 章（载流子的漂移运动、迁移率与散射），可是第 5 章的爱因斯坦关系、连续性方程和光电导都要用到迁移率 $\mu$。所以这里按刘恩科《半导体物理学》第 4 章补上最少必备的内容，只讲做题要用的部分。
+\end{warn}
+
+\begin{idea}[一边被推，一边被撞]
+加电场以后，载流子在乱跑的同时被电场推着走，但每跑一小段就要撞一下（撞晶格振动、撞电离杂质），速度又被打乱。结果是形成一个\textbf{平均的}定向速度，它和电场成正比，$v_d=\mu\mathcal E$（电场记作花体的 $\mathcal E$，和第零章一致，以便和能量 $E$ 区分开），比例系数 $\mu$ 就是\textbf{迁移率}，衡量载流子在电场中跑得有多顺。
+
+这就像人群在拥挤的走廊里被往前推，推力越大走得越快，人越挤（散射越多）走得越慢。
+\end{idea}
+
+\begin{formula}[label=fml:drift]{漂移速度、漂移电流与电导率}
+\[ v_{dn}=-\mu_n\mathcal E,\quad v_{dp}=\mu_p\mathcal E,\qquad
+J_{\text{漂}}=(nq\mu_n+pq\mu_p)\mathcal E=\sigma\mathcal E,\qquad
+\sigma=nq\mu_n+pq\mu_p,\quad \rho=\frac1\sigma . \]
+单位上，$\mu$ 为 $\mathrm{cm^2/(V\cdot s)}$，$\sigma$ 为 $\mathrm{S/cm}=(\Omega\cdot\mathrm{cm})^{-1}$。电子漂移方向与电场相反，但它带负电，所以电子电流和空穴电流都沿电场方向，\textbf{两项相加}。n 型强电离时 $\sigma\approx\ND q\mu_n$。
+\end{formula}
+
+\subsection{迁移率从哪来：散射}
+两次碰撞之间的平均时间叫\textbf{平均自由时间} $\tau_m$。在这段时间里，电场让载流子以 $a=q\mathcal E/m_{\mathrm c}$ 加速（$m_{\mathrm c}$ 是电导有效质量，\pageref{sec:ellipsoid}），获得的定向速度约为 $q\mathcal E\tau_m/m_{\mathrm c}$，所以
+\[ \mu=\frac{q\tau_m}{m_{\mathrm c}}. \]
+\textbf{有效质量越小、碰撞越少，迁移率就越大}，GaAs 电子的 $m_{\mathrm c}=0.068m_0$ 很小，所以迁移率很高。反过来也可以从迁移率估出碰撞有多频繁：硅中电子 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$，取 $m_{\mathrm c}=0.26m_0$，得 $\tau_m=\mu m_{\mathrm c}/q\approx2\times10^{-13}\,\mathrm s$，也就是说电子每秒要被撞好几万亿次。
+
+碰撞主要来自两种散射。一种是\textbf{晶格散射}\ix{散射}（声子散射），温度越高晶格振动越厉害，$\mu_L\propto T^{-3/2}$。另一种是\textbf{电离杂质散射}\ix{散射}，电离的施主、受主用库仑力把载流子拉偏，杂质越多越厉害；而载流子越快（温度越高）越不容易被拉偏，所以 $\mu_I\propto T^{3/2}/N_I$。
+
+几种散射同时存在时，每秒被撞的次数是各种散射分别贡献的次数之和，也就是散射几率相加；而迁移率正比于两次碰撞之间的时间，即正比于散射几率的倒数，所以要相加的是迁移率的倒数，$\dfrac1\mu=\dfrac1{\mu_L}+\dfrac1{\mu_I}+\cdots$。结果总迁移率比其中最小的那个还小，\textbf{由最厉害的那种散射说了算}。于是低温时以杂质散射为主，高温时以晶格散射为主；掺杂越重，迁移率越低。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+300 K，轻掺杂 & Si & Ge & GaAs\\\midrule
+$\mu_n$（$\mathrm{cm^2/(V\cdot s)}$） & 1350 & 3900 & 8500\\
+$\mu_p$（$\mathrm{cm^2/(V\cdot s)}$） & 480 & 1900 & 400\\
+$D_n=\mu_n\kT/q$（$\mathrm{cm^2/s}$） & 35 & 101 & 220\\
+$D_p=\mu_p\kT/q$（$\mathrm{cm^2/s}$） & 12.4 & 49 & 10.4\\\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize 数值为常用教材的典型值，题目给了就用题目的。}
+
+\begin{exam}{n 型硅的电阻率}\label{ex:rho}
+室温硅掺磷 $\ND=10^{16}\,\mathrm{cm^{-3}}$，取 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$。求电阻率。
+
+\textbf{解}\quad 强电离时 $n_0=\ND$，而 $p_0=\nit^2/\ND\approx2\times10^4\,\mathrm{cm^{-3}}$ 可以忽略，所以
+$\rho=\dfrac1{nq\mu_n}=\dfrac1{10^{16}\times1.602\times10^{-19}\times1350}=0.46\,\Omega\cdot\mathrm{cm}$。
+（实际上 $10^{16}$ 的掺杂已经让电离杂质散射把 $\mu_n$ 降到约 $1200$，电阻率约为 $0.5\,\Omega\cdot\mathrm{cm}$。）
+\end{exam}
+
+% =====================================================================
+\section{爱因斯坦关系}\label{sec:einstein}\ix{爱因斯坦关系}
+
+\begin{idea}[扩散和漂移受同样的碰撞阻挡]
+扩散和漂移都是载流子在乱跑中被推着走，只是推它的一个是浓度差，一个是电场，而挡住它的都是同样的碰撞。所以\textbf{扩散系数 $D$ 和迁移率 $\mu$ 必然成正比}，比值只由温度决定：$D/\mu=\kT/q$，室温约 $0.0259\,\mathrm V$。知道其中一个，就知道了另一个。
+\end{idea}
+
+\subsection[物理过程：扩散电流和漂移电流抵消]{物理过程：扩散电流和漂移电流抵消\kj{5-3}{28}}
+设想一块 n 型半导体，掺杂左浓右稀，热平衡时 $n_0(x)$ 不均匀。浓度差使电子向右扩散，形成扩散电流。电子走了以后，左边留下不动的正电施主，右边多了电子，电中性被破坏，于是产生一个由左指向右的\textbf{自建电场}。
+
+这个电场又把电子往回拉，形成反向的漂移电流。热平衡时两者恰好抵消，总电流为零，但\textbf{载流子浓度并没有因此变均匀}。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+\draw[thick] (0,2.4) .. controls (3,2.4) and (4,3.2) .. (7,3.2) node[right]{$\Ec(x)$};
+\draw[thick] (0,0.4) .. controls (3,0.4) and (4,1.2) .. (7,1.2) node[right]{$\Ev(x)$};
+\draw[dashed] (0,2.1)--(7,2.1) node[right]{$\EF$（统一）};
+\foreach \x in {0.3,0.7,1.1,1.5,1.9,2.4} \fill (\x,2.55) circle (1.6pt);
+\foreach \x in {4.9,6.2} \fill (\x,3.35) circle (1.6pt);
+\draw[->] (2.6,3.9)--(4.4,3.9) node[midway,above,font=\scriptsize]{扩散流（电子向右）};
+\draw[<-] (2.6,-0.3)--(4.4,-0.3) node[midway,below,font=\scriptsize]{自建电场把电子拉回左边（漂移）};
+\node[font=\scriptsize,align=left,anchor=north west] at (8.0,0.9) {左边 $\Ec-\EF$ 小，$n_0$ 大\\右边 $\Ec-\EF$ 大，$n_0$ 小\\能带倾斜 = 自建电场，\\电场由左指向右};
+\end{tikzpicture}
+\end{center}
+
+\subsection[爱因斯坦关系的推导]{爱因斯坦关系的推导（可抄）\kj{5-3}{29}\kj{5-3}{30}}
+推导的思路是把上面的物理过程翻译成式子：先写出平衡时浓度怎样随位置变，再令扩散电流和漂移电流相抵，$D$ 和 $\mu$ 的关系就自己冒出来了。
+
+自建电场对应静电势 $V(x)$，$\mathcal E=-\dd V/\dd x$。电子带电 $-q$，所以在电势 $V$ 处多了一份势能 $-qV(x)$，整个能带跟着上下平移，导带底变成 $\Ec(x)=\Ec^{0}-qV(x)$。热平衡时费米能级统一，玻尔兹曼统计仍然成立。写出浓度以后对 $x$ 求导，指数函数求导会把指数里的导数带下来，再用 $\dd V/\dd x=-\mathcal E$ 换掉：
+\[ n_0(x)=\Nc\exp\!\left(-\frac{\Ec^{0}-qV(x)-\EF}{\kT}\right)
+\quad\Longrightarrow\quad
+\frac{\dd n_0}{\dd x}=\frac{q}{\kT}\,n_0\frac{\dd V}{\dd x}=-\frac{q}{\kT}\,n_0\mathcal E . \]
+再令总电子电流（漂移加扩散，\pageref{fml:jtotal}）为零，把上式代进扩散项，两项都含 $n_0\mathcal E$，可以约掉：
+\[ J_n=n_0q\mu_n\mathcal E+qD_n\frac{\dd n_0}{\dd x}=n_0q\mu_n\mathcal E-\frac{q^2D_n}{\kT}n_0\mathcal E=0
+\quad\Longrightarrow\quad \frac{D_n}{\mu_n}=\frac{\kT}{q}. \]
+空穴的推导与此相同。
+
+\begin{formula}[label=fml:einstein]{爱因斯坦关系 \kj{5-3}{32}}
+\[ \frac{D_n}{\mu_n}=\frac{D_p}{\mu_p}=\frac{\kT}{q}\qquad(300\,\mathrm K\text{ 时 }0.0259\,\mathrm V). \]
+它适用于\textbf{非简并}半导体，对平衡和非平衡载流子都成立。刚注入的载流子能量虽然与平衡时不同，但在比寿命短得多的时间内就和晶格达到了能量上的平衡 \kj{5-3}{32}。
+\end{formula}
+
+\begin{warn}[适用条件]
+\begin{itemize}
+\item 推导用了玻尔兹曼统计，\textbf{简并}时浓度公式要改成费米积分，$D/\mu$ 也就不再等于 $\kT/q$。
+\item 推导隐含了统一的能带和统一的分布函数，所以高度无序的体系不能用 \kj{5-3}{30}。
+\item 单位上，$\kT/q$ 用伏特，$\mu$ 用 $\mathrm{cm^2/(V\cdot s)}$，得到的 $D$ 是 $\mathrm{cm^2/s}$。$\kT$ 写成 eV 时，$\kT/q$ 的伏特数和它的 eV 数相同（室温 0.0259 V），直接乘 $\mu$ 就行；如果 $\kT$ 用焦耳，就要再除以 $1.6\times10^{-19}$。两种做法只能选一种，\textbf{不要用了 eV 又除一次 $q$}。
+\end{itemize}
+\end{warn}
+
+\subsection{扩散加漂移：总电流}
+\begin{formula}[label=fml:jtotal]{电子、空穴的总电流密度 \kj{5-2}{60}}
+\[ J_n=nq\mu_n\mathcal E+qD_n\frac{\dd n}{\dd x},\qquad
+J_p=pq\mu_p\mathcal E-qD_p\frac{\dd p}{\dd x},\qquad J=J_n+J_p . \]
+\end{formula}
+
+\begin{formula}[label=fml:jquasi]{用准费米能级写电流}
+把 $n=\nit\exp\big[(\EFn-\Ei)/\kT\big]$ 求导，注意 $\dd\Ei/\dd x=q\mathcal E$（能带随静电势倾斜：$\Ei$ 和 $\Ec$ 一样带着 $-qV$，求导得 $-q\,\dd V/\dd x=q\mathcal E$），再用上爱因斯坦关系，漂移项和扩散项就合并成了一项：
+\[ J_n=n\mu_n\frac{\dd\EFn}{\dd x},\qquad J_p=p\mu_p\frac{\dd\EFp}{\dd x}. \]
+可见\textbf{准费米能级的梯度就是推动电流的总驱动力}。热平衡时 $\EF$ 处处相同，电流为零；只要 $\EFn$ 或 $\EFp$ 有坡度，就会有电流（\pageref{sec:quasi-fermi}）。
+\end{formula}
+
+\paragraph{推导这一步}
+第一行是对 $n$ 求导，指数里 $\EFn$ 和 $\Ei$ 都随位置变，所以括号里是两者导数之差；第二行把它代进 $J_n$ 的扩散项，并用爱因斯坦关系把 $qD_n/\kT$ 换成 $\mu_n$，含 $\mathcal E$ 的两项一正一负正好抵消：
+\begin{align*}
+\frac{\dd n}{\dd x}&=\frac{n}{\kT}\Big(\frac{\dd\EFn}{\dd x}-q\mathcal E\Big),\\
+J_n&=nq\mu_n\mathcal E+qD_n\frac{n}{\kT}\Big(\frac{\dd\EFn}{\dd x}-q\mathcal E\Big)
+=nq\mu_n\mathcal E+n\mu_n\frac{\dd\EFn}{\dd x}-nq\mu_n\mathcal E=n\mu_n\frac{\dd\EFn}{\dd x}.
+\end{align*}
+
+\begin{idea}[丹倍效应]
+光照一块样品的一面，电子和空穴成对向里扩散。但电子的扩散系数比空穴大，跑得快，于是前面电子多、后面空穴多，中间就产生一个电场，这叫\textbf{丹倍效应} \kj{5-3}{30}。这个电场把快的电子往回拉，把慢的空穴往前推，最后两者以同一个速度一起扩散，这叫\textbf{双极扩散}。
+\end{idea}
+
+\begin{exam}{由迁移率求扩散系数}\label{ex:einstein}
+室温硅 $\mu_n=1350$，$\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$，求 $D_n$、$D_p$；若 $\tau_n=10\,\mu\mathrm s$，求 p 型硅中电子的扩散长度。
+
+\textbf{解}\quad 由爱因斯坦关系，$D_n=0.0259\times1350=35.0\,\mathrm{cm^2/s}$，$D_p=0.0259\times480=12.4\,\mathrm{cm^2/s}$。于是
+$L_n=\sqrt{D_n\tau_n}=\sqrt{35.0\times10^{-5}}=1.87\times10^{-2}\,\mathrm{cm}=187\,\mu\mathrm m$。
+\end{exam}
+
+% =====================================================================
+\section{连续性方程}\label{sec:continuity}\ix{连续性方程}
+
+\begin{idea}[给少子记一本账]
+\textbf{连续性方程做的就是记账}：某处少子浓度每秒的变化，等于流进来的净数目（扩散 + 漂移）$-$ 复合掉的 $+$ 外界产生的。这一个式子把本章前面的内容全部装在一起，是研究器件的基本方程之一 \kj{5-3}{42}。
+\end{idea}
+
+\subsection[连续性方程的推导]{连续性方程的推导（可抄）\kj{5-3}{38}\kj{5-3}{41}}
+做法和推导扩散方程时一样，仍取 $x\to x+\dd x$ 的薄层（截面积为 1）数进出，只是现在流动既有扩散也有漂移，所以直接用总电流来数。空穴粒子流 $S_p=J_p/q$，按扩散方程那里的道理，单位时间单位体积内流进的净数目是 $-\dfrac1q\dfrac{\partial J_p}{\partial x}$。
+
+把总电流的式子代进去，漂移项 $pq\mu_p\mathcal E$ 是 $p$ 和 $\mathcal E$ 两个随位置变化的量相乘，按乘积求导拆成两项，一项来自浓度不均匀，一项来自电场不均匀：
+\[ J_p=pq\mu_p\mathcal E-qD_p\frac{\partial p}{\partial x}\ \Rightarrow\
+-\frac1q\frac{\partial J_p}{\partial x}=D_p\frac{\partial^2p}{\partial x^2}-\mu_p\mathcal E\frac{\partial p}{\partial x}-\mu_pp\frac{\partial \mathcal E}{\partial x}. \]
+流进来的算完了，再减去复合 $\dpp/\tau_p$，加上产生 $g_p$，三笔账合在一起就是浓度每秒的变化，这就是空穴的方程。电子带负电，电流方向和粒子流方向相反，所以由 $J_n$ 算出的流进净数目是 $+\dfrac1q\dfrac{\partial J_n}{\partial x}$。
+
+\begin{formula}[label=fml:continuity]{连续性方程 \kj{5-3}{41}\kj{5-3}{42}}
+一维：
+\[ \frac{\partial p}{\partial t}=D_p\frac{\partial^2p}{\partial x^2}-\mu_p\mathcal E\frac{\partial p}{\partial x}-\mu_pp\frac{\partial \mathcal E}{\partial x}-\frac{\dpp}{\tau_p}+g_p, \]
+\[ \frac{\partial n}{\partial t}=D_n\frac{\partial^2n}{\partial x^2}+\mu_n\mathcal E\frac{\partial n}{\partial x}+\mu_nn\frac{\partial \mathcal E}{\partial x}-\frac{\dn}{\tau_n}+g_n . \]
+三维、写成电流的形式：
+\[ \frac{\partial p}{\partial t}=-\frac1q\nabla\cdot\bm J_p-\frac{\dpp}{\tau_p}+g_p,\qquad
+\frac{\partial n}{\partial t}=+\frac1q\nabla\cdot\bm J_n-\frac{\dn}{\tau_n}+g_n . \]
+\end{formula}
+
+\subsection{常见条件下的简化形式}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}P{3.6cm}P{5.2cm}P{5.6cm}@{}}
+\toprule
+每一项 & 含义 & 什么时候删掉\\\midrule
+$\partial p/\partial t$ & 浓度随时间的变化 & 稳态\\
+$D_p\,\partial^2p/\partial x^2$ & 扩散带进来的净数目 & 浓度均匀（均匀光照、均匀掺杂）\\
+$-\mu_p\mathcal E\,\partial p/\partial x$ & 漂移带进来的净数目（浓度不均匀） & 无电场，或浓度均匀\\
+$-\mu_pp\,\partial \mathcal E/\partial x$ & 漂移带进来的净数目（电场不均匀） & 无电场或均匀电场\\
+$-\dpp/\tau_p$ & 复合掉的 & 不考虑复合（极薄、极快）\\
+$g_p$ & 外界产生的 & 无光照、光照已停止\\\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize 课件 \kj{5-3}{42} 列的简化条件：稳态、无浓度梯度、无电场、无复合、无外界作用。}
+
+\begin{recipe}[label=rcp:cont]{用连续性方程解题}
+① 判断少子是谁，写出它的一维连续性方程全式。\\
+② 读题干逐项删：均匀 $\to$ 删扩散项；无电场 $\to$ 删两个漂移项；均匀电场 $\to$ 只删 $\partial \mathcal E/\partial x$ 项；稳态 $\to$ 删 $\partial/\partial t$；光照停止 $\to$ 删 $g$。\\
+③ 剩下的是常微分方程（只含 $t$ 或只含 $x$）或简单的偏微分方程，写出通解。\\
+④ 用初始条件（$t=0$ 时的分布）或边界条件定常数。\\
+⑤ 写出结果并检查 $t\to\infty$、$x\to\infty$ 的极限是否合理。
+\end{recipe}
+
+\subsection{三个典型解}\label{sec:cont-examples}
+
+\begin{exam}{例 1：均匀光照停止后的衰减 \kj{5-3}{43}}\label{ex:cont1}
+均匀半导体，光照在内部均匀产生 $\dpp$，无电场。求光照停止后少子的变化。
+
+\textbf{解}\quad 以光照停止的时刻为 $t=0$。材料均匀，所以 $\partial^2\dpp/\partial x^2=0$；无电场，漂移项为零；光照已停止，$g_p=0$。方程简化为
+\[ \frac{\dd\dpp}{\dd t}=-\frac{\dpp}{\tau_p}\quad\Longrightarrow\quad \dpp(t)=(\dpp)_0\,\ee^{-t/\tau_p}. \]
+这正是寿命一节得到的结果（\pageref{sec:lifetime}）。
+\end{exam}
+
+\begin{exam}{例 2：突然开始的持续光照 \kj{5-3}{44}\kj{5-3}{45}}\label{ex:cont2}
+室温均匀掺杂 n 型硅，$\ND=10^{15}\,\mathrm{cm^{-3}}$，$\tau_p=10^{-6}\,\mathrm s$。$t=0$ 起光照，整块样品内每秒每立方厘米均匀产生 $g_L=10^{17}$ 对电子空穴。求 $t>0$ 的 $\dpp(t)$；若光照很久以后停止，之后如何变化？
+
+\textbf{解}\quad (1) 先按\pageref{rcp:cont}逐项删。掺杂和吸收都均匀，$\dpp$ 处处相同，没有浓度差就没有扩散，也没有外加电场，漂移项也删掉，只剩产生和复合，方程为
+\[ \frac{\dd\dpp}{\dd t}=g_L-\frac{\dpp}{\tau_p}. \]
+(2) 通解 $\dpp(t)=g_L\tau_p+A\,\ee^{-t/\tau_p}$。它由两部分组成：常数 $g_L\tau_p$ 是最终的稳态值（令左边为零即得），$A\,\ee^{-t/\tau_p}$ 是从初始状态走向稳态的过渡部分，代回方程可以验证两部分合起来满足方程，$A$ 由初始条件定。\\
+(3) 初始条件：$t<0$ 时为平衡态，$n_0=\ND=10^{15}$，$p_0=\nit^2/\ND=2.25\times10^5\,\mathrm{cm^{-3}}$，且 $\dpp(0)=0$，由此得 $A=-g_L\tau_p$。\\
+(4) 结果为
+\[ \dpp(t)=g_L\tau_p\left(1-\ee^{-t/\tau_p}\right),\qquad g_L\tau_p=10^{17}\times10^{-6}=10^{11}\,\mathrm{cm^{-3}}. \]
+$t=\tau_p$ 时达到稳态值的 63\%，$t=3\tau_p$ 时达到 95\%，稳态时产生率等于复合率。由于 $10^{11}\ll n_0$，这是小注入，$\tau_p$ 为常数的假设成立。\\
+(5) 光照在 $t_1$（$\gg\tau_p$）停止后，按例 1 的结果，$\dpp(t)=10^{11}\,\ee^{-(t-t_1)/\tau_p}$。
+\end{exam}
+
+\begin{exam}{例 3：少子脉冲在电场中的漂移 \kj{5-3}{46}\kj{5-3}{51}}\label{ex:cont3}
+均匀 n 型样品，$t=0$ 时一个很窄的光脉冲照在 $x=0$ 处，单位面积上产生 $N_p$ 个空穴。求 (A) 无外电场、(B) 有均匀外电场 $\mathcal E$ 时，光照停止后的 $\dpp(x,t)$。
+
+\textbf{解}\quad (A) 无电场，光照也已停止，方程为
+\[ \frac{\partial\dpp}{\partial t}=D_p\frac{\partial^2\dpp}{\partial x^2}-\frac{\dpp}{\tau_p}. \]
+复合项和扩散项混在一起不好解，先把复合单独剥出来。复合只让总量按 $\ee^{-t/\tau_p}$ 缩小，不改变形状，所以令 $\dpp=f(x,t)\,\ee^{-t/\tau_p}$：对 $t$ 求导时 $\ee^{-t/\tau_p}$ 带出的那一项正好和 $-\dpp/\tau_p$ 抵消，这时 $f$ 满足纯扩散方程 $\partial f/\partial t=D_p\,\partial^2f/\partial x^2$，它的解是逐渐展宽的高斯函数 $f=\dfrac{B}{\sqrt t}\exp\!\big(-\frac{x^2}{4D_pt}\big)$。
+
+这个解可以代回去验证；它的形状是一个钟形的峰，$t$ 越大峰越宽越矮，而峰下的面积不变，正好对应\textbf{扩散只搬运、不消灭粒子}。再用 $t\to0$ 时 $\int\dpp\dd x=N_p$（单位面积上的总空穴数）定出 $B=N_p/\sqrt{4\pi D_p}$，得到
+\[ \dpp(x,t)=\frac{N_p}{\sqrt{4\pi D_pt}}\exp\!\left(-\frac{x^2}{4D_pt}-\frac{t}{\tau_p}\right). \]
+(B) 加均匀电场时 $\partial \mathcal E/\partial x=0$，方程只多出一项 $-\mu_p\mathcal E\,\partial\dpp/\partial x$。均匀电场让所有空穴都以同一个速度 $\mu_p\mathcal E$ 往前漂，好比整团空穴坐在一列匀速行驶的火车上。坐在车上看（换到随脉冲一起以 $\mu_p\mathcal E$ 运动的坐标 $x'=x-\mu_p\mathcal Et$），漂移看不见了，只剩扩散和复合，方程就变回了 (A)，所以
+\[ \dpp(x,t)=\frac{N_p}{\sqrt{4\pi D_pt}}\exp\!\left(-\frac{(x-\mu_p\mathcal Et)^2}{4D_pt}-\frac{t}{\tau_p}\right). \]
+这个结果可以这样读：脉冲中心以漂移速度 $\mu_p\mathcal E$ 前进（迁移率 × 电场 × 时间 = 漂移距离），同时因扩散而展宽（宽度约 $\sqrt{2D_pt}$），总面积则因复合按 $\ee^{-t/\tau_p}$ 减少。
+
+\textbf{数值}\quad 取 $D_p=12.4\,\mathrm{cm^2/s}$，$\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$，$\mathcal E=100\,\mathrm{V/cm}$，$t=1\,\mu\mathrm s$，则中心移动 $\mu_p\mathcal Et=480\,\mu\mathrm m$，宽度 $\sqrt{2D_pt}=50\,\mu\mathrm m$。反过来，测出中心移动的距离和展宽，就能同时得到 $\mu_p$ 和 $D_p$，测少子迁移率的海恩斯-肖克利实验就是按这个原理做的。
+\end{exam}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xmin=-1.5,xmax=7,ymin=0,ymax=1.05,axis lines=left,
+  xlabel={$x$（任意单位）},ylabel={$\dpp$},ytick=\empty,
+  legend style={font=\scriptsize,draw=none,at={(0.99,0.97)},anchor=north east},
+  label style={font=\small},tick label style={font=\scriptsize}]
+\addplot[thick,domain=-1.5:7,samples=200]{exp(-(x)^2/(4*0.05))};
+\addlegendentry{$t_1$}
+\addplot[thick,dashed,domain=-1.5:7,samples=200]{exp(-(x-2.5)^2/(4*0.25))*sqrt(0.05/0.25)*exp(-0.4)};
+\addlegendentry{$t_2>t_1$}
+\addplot[thick,densely dotted,domain=-1.5:7,samples=200]{exp(-(x-5)^2/(4*0.45))*sqrt(0.05/0.45)*exp(-0.8)};
+\addlegendentry{$t_3>t_2$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 上图是有均匀电场的情形，脉冲一边走、一边变宽、一边变矮。无电场时三条曲线的中心都停在 $x=0$，只是变宽变矮。
+
+% =====================================================================
+\section{器件计算的三组基本方程}\label{sec:device-eqs}
+
+\begin{idea}[器件仿真用的就是本章的方程]
+器件仿真软件（TCAD，计算机辅助设计软件）计算晶体管时，用的就是本章的东西，再加一个静电学方程。具体是三组：输运方程说明电流怎么由浓度和电场决定，泊松方程说明电荷怎么决定电势，连续性方程说明浓度怎么随产生、复合和电流变化。三组方程联立求解，未知量是静电势 $\psi$ 以及电子和空穴浓度（或两个准费米势）\kj{5-3}{55}\kj{5-3}{57}。
+\end{idea}
+
+\begin{formula}[label=fml:device]{漂移扩散模型}
+\textbf{① 输运方程}：用准费米势 $\phi_n=-\EFn/q$、$\phi_p=-\EFp/q$ 写
+\[ n=n_{ie}\exp\frac{q(\psi-\phi_n)}{\kT},\quad p=n_{ie}\exp\frac{q(\phi_p-\psi)}{\kT},\qquad
+\bm J_n=-q\mu_nn\nabla\phi_n,\quad \bm J_p=-q\mu_pp\nabla\phi_p . \]
+这就是\pageref{fml:jquasi}的式子，电流由准费米能级的梯度推动，其中 $n_{ie}$ 是有效本征浓度，即把重掺杂时禁带变窄（\pageref{sec:degenerate} 末尾的易错框）算进去后的本征浓度，轻掺杂时就是 $\nit$。\\[2pt]
+\textbf{② 泊松方程}：
+\[ \nabla\cdot(\varepsilon\nabla\psi)=-q\left(p-n+\ND^{+}-\NA^{-}\right)-Q_T . \]
+其中 $Q_T$ 是陷阱和缺陷上的电荷，陷阱和缺陷很少时可以忽略。\\[2pt]
+\textbf{③ 连续性方程}：
+\[ \frac{\partial n}{\partial t}=\frac1q\nabla\cdot\bm J_n+G_n-R_n,\qquad
+\frac{\partial p}{\partial t}=-\frac1q\nabla\cdot\bm J_p+G_p-R_p . \]
+式中的 $R$ 用本章讲过的复合模型（SRH、俄歇、辐射）。
+\end{formula}
+
+% =====================================================================
+\section*{本章公式一页纸}\addcontentsline{toc}{section}{本章公式一页纸}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}P{3.4cm}P{8.4cm}r@{}}
+\toprule
+要算的 & 公式 & 页码\\\midrule
+\endhead
+小注入（n 型） & $p_0\ll\dpp\ll n_0$，$n\approx n_0$ & \pageref{sec:small-inj}\\
+附加光电导 & $\Delta\sigma=\dpp q(\mu_n+\mu_p)$ & \pageref{sec:photocond}\\
+衰减、建立 & $\dpp=(\dpp)_0\ee^{-t/\tau}$；$\dpp=g\tau(1-\ee^{-t/\tau})$ & \pageref{sec:lifetime}\\
+准费米能级 & $n=\nit\ee^{(\EFn-\Ei)/\kT}$，$p=\nit\ee^{(\Ei-\EFp)/\kT}$，$np=\nit^2\ee^{(\EFn-\EFp)/\kT}$ & \pageref{sec:quasi-fermi}\\
+直接复合 & $U=r(np-\nit^2)$；小注入 $\tau=\dfrac1{r(n_0+p_0)}$；大注入 $\tau=\dfrac1{r\dpp}$ & \pageref{sec:direct-rec}\\
+间接复合 & $U=\dfrac{\Nt r_nr_p(np-\nit^2)}{r_n(n+n_1)+r_p(p+p_1)}$；强 n 型 $\tau_p=\dfrac1{\Nt r_p}$，强 p 型 $\tau_n=\dfrac1{\Nt r_n}$ & \pageref{sec:srh}\\
+表面复合 & $U_s=s\,(\dpp)_s$，边界条件 $D_p\,\dd\dpp/\dd x|_s=s\,(\dpp)_s$ & \pageref{sec:surface-rec}\\
+扩散 & $J_p=-qD_p\,\dd p/\dd x$，$J_n=qD_n\,\dd n/\dd x$，$L=\sqrt{D\tau}$ & \pageref{sec:diffusion}\\
+稳态扩散解 & 厚：$\ee^{-x/L}$；薄：$1-x/w$；探针：$\frac{r_0}{r}\ee^{-(r-r_0)/L}$ & \pageref{sec:diff-cases}\\
+漂移 & $J=(nq\mu_n+pq\mu_p)\mathcal E$，$\mu=q\tau_m/m_{\mathrm c}$ & \pageref{sec:drift}\\
+爱因斯坦关系 & $D/\mu=\kT/q$ & \pageref{sec:einstein}\\
+准费米能级电流 & $J_n=n\mu_n\,\dd\EFn/\dd x$ & \pageref{fml:jquasi}\\
+连续性方程 & $\partial p/\partial t=-\frac1q\nabla\cdot\bm J_p-\dpp/\tau_p+g_p$ & \pageref{sec:continuity}\\
+光脉冲 & $\dfrac{N_p}{\sqrt{4\pi D_pt}}\exp\!\Big[-\dfrac{(x-\mu_p\mathcal Et)^2}{4D_pt}-\dfrac{t}{\tau_p}\Big]$ & \pageref{sec:cont-examples}\\
+\bottomrule
+\end{longtable}}

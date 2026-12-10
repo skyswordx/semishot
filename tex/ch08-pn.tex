@@ -1,0 +1,894 @@
+% =====================================================================
+% 第 7 章：pn 结（依据课件 6-1；课件未讲到的部分依据刘恩科《半导体物理学》第 6 章补充，节标题注明）
+% 数值全部在 tests/test_pn.py 里核对过。
+% 常数：q=1.602e-19 C，eps0=8.854e-14 F/cm，硅 eps_r=11.9，ni(Si)=1.5e10、ni(Ge)=2.4e13 cm^-3，300 K 时 k0T=0.0259 eV。
+% =====================================================================
+\chapter{pn 结}\label{ch:pn}
+\whereami{6}
+
+\begin{warn}[这一章的来源]
+本章依据课件 6-1。它的前 5 页是第 5 章（本书第 6 章）的总结，从 \kj{6-1}{6} 起进入 pn 结：先讲 pn 结的形成、空间电荷区、能带图、接触电势差和载流子分布（6.1 节），中间穿插两道课堂练习，讨论异质结、界面量子阱和超晶格，然后讲突变结与线性缓变结的电场和电势、加偏压以后的非平衡 pn 结，到理想 pn 结模型的开头为止（6.2 节）。
+
+课件提纲里还有电容、击穿和隧道效应（6.3 到 6.5 节），这份课件没有展开。
+
+凡是课件讲到的内容，本章按课件的讲法、记号和顺序写，结论旁标课件页码；课件没有讲、但入门必需的部分，即结定律的定量形式、肖克莱方程、偏离理想的因素、电容、击穿和隧道二极管，依据\textbf{刘恩科《半导体物理学》第 6 章补充}，节标题后注明补充，标注教材节号的地方写作刘恩科 6.2 节这样的形式。
+\end{warn}
+
+\begin{idea}[这一章在讲什么]
+把一块 p 型半导体和一块 n 型半导体做成一体，交界处就是 pn 结。它是二极管本身，也是晶体管、太阳能电池、发光二极管和光电探测器的基本单元。\textbf{前几章的知识到这里第一次合在一起用}：用第 5 章的统计算出两边各有多少载流子，用统一费米能级定出交界处的电势差，再用第 6 章的扩散、准费米能级和连续性方程分析加电压以后的情形。
+
+本章按课件的顺序走。先看 pn 结怎样做出来、交界处为什么会出现空间电荷区（\pageref{sec:pn-form}），由扩散和漂移的平衡推出费米能级处处相同、画出能带图（\pageref{sec:pn-band}），算出接触电势差（\pageref{sec:pn-vd}）和势垒区里的载流子分布（\pageref{sec:pn-carrier}）；接着是课堂练习里的异质结和超晶格（\pageref{sec:pn-hetero}）；再解泊松方程求突变结和线性缓变结的电场、电势和势垒宽度（\pageref{sec:pn-depl}），然后加上电压，看势垒和准费米能级怎么变（\pageref{sec:pn-bias}）。
+
+后面几节是补充：理想二极管的电流电压方程（\pageref{sec:pn-iv}）、实际器件为什么偏离它（\pageref{sec:pn-nonideal}）、电容（\pageref{sec:pn-cap}）、击穿（\pageref{sec:pn-break}）和隧道二极管（\pageref{sec:pn-tunnel}）。\textbf{数值例题大多用同一个硅 pn 结}，可以连起来看。
+\end{idea}
+
+% =====================================================================
+\section{pn 结的形成、杂质分布与空间电荷区}\label{sec:pn-form}\ix{pn 结}
+
+\paragraph{为什么先学 pn 结}
+课件开头统计过，半导体器件的主要种类有 67 种，另外还有 110 个相关的变种，可是它们都由少数几种基本模块搭成：pn 结、金属与半导体的接触、MOS 结构、异质结和超晶格等 \kj{6-1}{7}。双极型晶体管、晶闸管是几个 pn 结背靠背叠起来的，太阳能电池、光电二极管、发光二极管和半导体激光器的核心也是 pn 结或异质结 \kj{6-1}{8}，所以课件说 \textbf{pn 结是集成电路的心脏}。
+
+\subsection{pn 结怎么做出来}
+在一块 n 型（或 p 型）半导体单晶上，用特定的工艺把 p 型（或 n 型）杂质掺进去，使这块单晶相连的两个区域分别成为 p 型和 n 型，两者交界面附近的过渡区就叫 pn 结 \kj{6-1}{11}。所以实际的 pn 结不是把两块材料粘在一起，而是\textbf{在同一块单晶里改变掺杂}。
+
+课件介绍了两种工艺：合金法（把含受主的金属在 n 型硅片上熔化再结晶）和扩散法（在高温下让受主原子从表面扩散进 n 型硅片，用到第 4 章讲的补偿，\pageref{sec:compensation}）\kj{6-1}{12}。
+
+\subsection{突变结和缓变结}
+按交界处杂质浓度怎样变化，pn 结分成两类 \kj{6-1}{13}。\textbf{突变结}的 n 区和 p 区杂质基本均匀分布，在交界面 $x_j$ 处杂质类型由施主突然变为受主，合金法做出的 pn 结就是突变结。扩散法做出的是\textbf{缓变结}：杂质从表面扩散进去，浓度随深度逐渐减小，净杂质浓度 $\ND-\NA$ 在结深 $x_j$ 处平滑地经过零 \kj{6-1}{14}。
+
+实际的缓变结一般用两种模型近似。表面杂质浓度较低、结深较深时，交界附近的净杂质浓度近似随位置线性变化，叫\textbf{线性缓变结}\ix{线性缓变结}，写成
+\[ \ND-\NA=\alpha_j(x-x_j),\qquad \alpha_j=\frac{\dd N(x)}{\dd x}\bigg|_{x=x_j}, \]
+$\alpha_j$ 是结处的杂质浓度梯度，单位 $\mathrm{cm^{-4}}$ \kj{6-1}{15}；表面杂质浓度较高、结深较浅时，浓度在结附近变化极陡，可以直接当作突变结 \kj{6-1}{16}。
+
+\begin{warn}[杂质梯度的写法]
+课件第 15 页的公式写 $a_j$，图里标 $\alpha_j$，第 39 页推线性缓变结的电场时又写成 $\alpha$，\textbf{三者是同一个量}，本书统一写 $\alpha_j$。另外，第 14 页缓变结的文字说明照搬了第 13 页突变结的那句杂质类型由施主突变为受主，缓变结应按图和下面的线性近似来理解，即净杂质浓度在结附近逐渐过零。
+\end{warn}
+
+\subsection{空间电荷区是怎样形成的}
+设想两块材料刚接触的一瞬间。p 区空穴多，n 区空穴极少，浓度差使空穴从 p 区向 n 区扩散；同样，电子从 n 区向 p 区扩散。空穴离开以后，p 区交界附近留下带负电的电离受主 $\NA^-$；电子离开以后，n 区交界附近留下带正电的电离施主 $\ND^+$。
+
+这些电离杂质固定在晶格里不能动，于是原来处处电中性的材料在交界两侧出现了一层正负电荷，叫\textbf{空间电荷区}，它产生一个由 n 区指向 p 区的电场，叫\textbf{内建电场}或自建电场（与第 6 章非均匀掺杂里的自建电场是同一回事，\pageref{sec:einstein}）。
+
+这个电场把空穴往 p 区推回去、把电子往 n 区拉回去，形成与扩散方向相反的漂移电流。扩散越多，空间电荷越多，电场越强，漂移也越强，最后\textbf{两者达到动态平衡}，净电流为零。课件把这一串因果写成：载流子浓度梯度，扩散，破坏电中性，自建电场，漂移电流，动态平衡，零净电流 \kj{6-1}{17}，平衡时
+\[ J_n=J_{n,\mathrm{diff}}+J_{n,\mathrm{dr}}=0,\qquad J_p=J_{p,\mathrm{diff}}+J_{p,\mathrm{dr}}=0, \]
+电子和空穴各自的扩散电流与漂移电流分别抵消，不只是总电流为零。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+\fill[gray!15] (5.4,0) rectangle (8.2,1.8);
+\draw[thick] (0,0) rectangle (12,1.8);
+\draw[dashed] (5.4,0)--(5.4,1.8); \draw[dashed] (8.2,0)--(8.2,1.8); \draw (6.2,0)--(6.2,1.8);
+\node at (2.6,2.1) {p 区（中性）}; \node at (10.1,2.1) {n 区（中性）}; \node at (6.8,2.1) {空间电荷区};
+\foreach \x in {0.6,1.5,2.4,3.3,4.2,5.0} \foreach \y in {0.5,1.3} \draw (\x,\y) circle (2.2pt);
+\foreach \x in {8.7,9.5,10.3,11.1} \foreach \y in {0.5,1.3} \fill (\x,\y) circle (2.2pt);
+\foreach \x in {5.65,5.95} \foreach \y in {0.35,0.7,1.05,1.4} \node[circle,draw,inner sep=0.2pt,font=\tiny] at (\x,\y) {$-$};
+\foreach \x in {6.7,7.7} \foreach \y in {0.35,0.7,1.05,1.4} \node[circle,draw,inner sep=0.2pt,font=\tiny] at (\x,\y) {$+$};
+\draw[->,thick] (8.0,-0.35)--(5.6,-0.35) node[midway,below,font=\scriptsize]{内建电场 $\mathcal E$（n 指向 p）};
+\node[font=\scriptsize] at (5.4,-1.25) {$-x_p$}; \node[font=\scriptsize] at (6.2,-1.25) {$0$}; \node[font=\scriptsize] at (8.2,-1.25) {$x_n$};
+\node[font=\scriptsize,align=left,anchor=west] at (0,-0.75) {空穴（空心圈）向右扩散，\\被电场推回左边};
+\node[font=\scriptsize,align=right,anchor=east] at (12,-0.75) {电子（实心点）向左扩散，\\被电场拉回右边};
+\end{tikzpicture}
+\end{center}
+\noindent 圈住的 $-$、$+$ 是电离受主和电离施主，它们不能移动。坐标取冶金结（掺杂类型改变的地方）为 $x=0$，空间电荷区占 $-x_p\le x\le x_n$。
+
+\subsection{对称结和单边突变结}
+p 区和 n 区掺杂浓度相同时叫\textbf{对称结}。如果一边掺杂浓度大（重掺杂）、一边掺杂浓度小（轻掺杂），就叫不对称结或\textbf{单边突变结}，用 $\mathrm P^+\mathrm N$ 或 $\mathrm{PN}^+$ 表示，$+$ 号标在重掺杂的一侧 \kj{6-1}{18}。
+
+两侧的正负电荷总量必须相等，同样多的电荷在重掺杂一侧挤在很窄的一层里就够了，轻掺杂一侧却要伸得很宽，所以\textbf{耗尽区主要伸向轻掺杂区一边}。上图 p 侧掺杂比 n 侧重，空间电荷区就更多地伸进 n 侧，定量的关系见\pageref{sec:pn-depl}。
+
+% =====================================================================
+\section{pn 结的能带图}\label{sec:pn-band}
+
+\subsection{能带图：统一的费米能级}
+接触前，n 型材料的费米能级 $E_{\mathrm{Fn}}$ 靠近导带，p 型材料的费米能级 $E_{\mathrm{Fp}}$ 靠近价带，前者比后者高。接触以后电子从费米能级高的地方流向低的地方，这就是上一节说的扩散。第 5 章讲过，\textbf{热平衡的系统只有一个统一的费米能级}（\pageref{sec:fermi}），所以电子一直流到两边的费米能级拉平为止 \kj{6-1}{19}。
+
+拉平的办法是整条能带弯曲：n 区相对 p 区带正电、电势升高，而电势高的地方电子能量低（\pageref{sec:p-elec}），于是 n 区的能带整体下移，p 区的能带相对上移，交界处的能带弯成一个坡\ix{能带弯曲}。这个坡对 n 区的电子是一道需要往上爬的势垒，所以空间电荷区也叫\textbf{势垒区}；坡的高度记作 $qV_D$，下一节专门计算它。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+% (a) 接触前
+\draw[thick] (0,3)--(2.6,3) node[right,font=\scriptsize]{$\Ec$};
+\draw[thick] (0,0.8)--(2.6,0.8) node[right,font=\scriptsize]{$\Ev$};
+\draw[dashed,thick] (0,1.2)--(2.6,1.2);
+\node[font=\scriptsize,anchor=south] at (1.3,1.2) {$E_{\mathrm{Fp}}$};
+\draw[thick] (3.9,3)--(6.5,3) node[right,font=\scriptsize]{$\Ec$};
+\draw[thick] (3.9,0.8)--(6.5,0.8) node[right,font=\scriptsize]{$\Ev$};
+\draw[dashed,thick] (3.9,2.6)--(6.5,2.6);
+\node[font=\scriptsize,anchor=north] at (5.2,2.6) {$E_{\mathrm{Fn}}$};
+\draw[dotted] (2.6,1.2)--(3.5,1.2); \draw[dotted] (3.5,2.6)--(3.9,2.6);
+\draw[<->] (3.25,1.2)--(3.25,2.6); \node[font=\scriptsize,fill=white,inner sep=1pt] at (3.25,1.9) {$qV_D$};
+\node[font=\scriptsize] at (1.3,0.35) {p 型}; \node[font=\scriptsize] at (5.2,0.35) {n 型};
+\node at (3.25,-0.35) {(a) 接触前};
+% (b) 接触后
+\begin{scope}[xshift=8.3cm]
+\draw[thick,domain=0:7,samples=70] plot (\x,{3.0-0.7*tanh(max(-4,min(4,(\x-3.5)/0.45)))});
+\draw[thick,domain=0:7,samples=70] plot (\x,{0.8-0.7*tanh(max(-4,min(4,(\x-3.5)/0.45)))});
+\node[right,font=\scriptsize] at (7,2.3) {$\Ec$}; \node[right,font=\scriptsize] at (7,0.1) {$\Ev$};
+\draw[dashed,thick] (0,1.9)--(7,1.9); \node[font=\scriptsize,anchor=south] at (1.2,1.9) {$\EF$（统一）};
+\draw[dotted] (2.6,-0.25)--(2.6,3.9); \draw[dotted] (4.4,-0.25)--(4.4,3.9);
+\draw[dotted] (3.6,3.7)--(7.3,3.7);
+\draw[<->] (6.9,2.3)--(6.9,3.7); \node[font=\scriptsize,fill=white,inner sep=1pt] at (6.9,3.0) {$qV_D$};
+\node[font=\scriptsize] at (1.2,4.0) {p 区}; \node[font=\scriptsize] at (3.5,4.0) {势垒区}; \node[font=\scriptsize] at (5.8,4.0) {n 区};
+\node[font=\scriptsize] at (2.6,-0.45) {$-x_p$}; \node[font=\scriptsize] at (4.4,-0.45) {$x_n$};
+\node at (3.5,-0.95) {(b) 接触后，热平衡};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{由电流为零推出费米能级处处相同}
+课件没有把统一费米能级当成现成的结论，而是从上一节的 $J_n=0$ 把它推了出来 \kj{6-1}{19}。电子电流是漂移和扩散两项之和（漂移和扩散电流见\pageref{sec:einstein}）：
+\[ J_n=qn_0\mu_n\mathcal E+qD_n\frac{\dd n_0}{\dd x}. \]
+平衡时 $n_0=\nit\exp\big[(\EF-\Ei)/\kT\big]$，对 $x$ 求导，
+\[ \frac{\dd n_0}{\dd x}=-\frac{n_0}{\kT}\frac{\dd\Ei}{\dd x}+\frac{n_0}{\kT}\frac{\dd\EF}{\dd x}. \]
+$\Ei$ 和导带底一样随电势弯曲，$\Ei$ 比电势能多一个常数，所以 $\dd\Ei/\dd x=-q\,\dd V/\dd x=q\mathcal E$，代回去得
+\[ \frac{\dd n_0}{\dd x}=-n_0\frac{q\mathcal E}{\kT}+\frac{n_0}{\kT}\frac{\dd\EF}{\dd x}. \]
+把它代进 $J_n$，再用爱因斯坦关系 $D_n/\mu_n=\kT/q$（\pageref{fml:einstein}），含 $\mathcal E$ 的漂移项和扩散项正好抵消 \kj{6-1}{20}：
+\[ J_n=qn_0\mu_n\mathcal E-qD_nn_0\frac{q\mathcal E}{\kT}+n_0\frac{qD_n}{\kT}\frac{\dd\EF}{\dd x}=n_0\mu_n\frac{\dd\EF}{\dd x}. \]
+平衡时 $J_n=0$，而 $n_0\mu_n\neq0$，于是 $\dd\EF/\dd x=0$。这个推导说明，电子电流是被费米能级的坡推动的，\textbf{费米能级有坡就有电流}；反过来，没有电流就说明费米能级是平的。
+
+\begin{formula}[label=fml:pn-eq]{平衡 pn 结的能带 \kj{6-1}{20}}
+\[ \frac{\dd\EF}{\dd x}=0,\qquad qV_D=E_{\mathrm{Fn}}-E_{\mathrm{Fp}},\qquad \Ec(x)=\Ec(-x_p)-qV(x). \]
+$V(x)$ 是静电势（单位 V），取 p 区中性区为零，n 区中性区为 $V_D$；能带上任一点比 p 区低 $qV(x)$。势垒区以外的中性区里能带是平的，\textbf{所有的弯曲都集中在势垒区}。
+\end{formula}
+
+\begin{warn}[$E_{\mathrm{Fn}}$ 和 $\EFn$ 不是一回事]
+这里的 $E_{\mathrm{Fn}}$、$E_{\mathrm{Fp}}$ 是课件的记号（\kj{6-1}{21}），指 n 型、p 型材料\textbf{各自在接触前}的平衡费米能级，n、p 写在\textbf{下标}。第 6 章的准费米能级本书写成 $\EFn$、$\EFp$（\pageref{sec:quasi-fermi}），n、p 写在\textbf{上标}，是同一块材料在非平衡时电子和空穴各自的费米能级。
+
+课件第 43 到 45 页讲加偏压的 pn 结时，也把准费米能级写成 $E_{\mathrm{Fn}}$、$E_{\mathrm{Fp}}$，读课件时要看上下文：说接触前、说接触电势差时是前一种，说加偏压时是后一种。接触以后、热平衡时，全结只有一个 $\EF$；\textbf{只有加了电压，才需要准费米能级}。
+\end{warn}
+
+% =====================================================================
+\section{pn 结接触电势差}\label{sec:pn-vd}\ix{内建电势}\ix{接触电势差}
+
+\paragraph{定义}
+平衡 pn 结空间电荷区两端的电势差 $V_D$ 叫 pn 结的\textbf{接触电势差}或\textbf{内建电势差}，相应的能带弯曲量 $qV_D$ 叫 pn 结的\textbf{势垒高度} \kj{6-1}{21}。由上一节，势垒高度正好等于接触前两边费米能级之差，$qV_D=E_{\mathrm{Fn}}-E_{\mathrm{Fp}}$。
+
+\paragraph{由费米能级之差求 $V_D$}
+浓度的第一个下标表示在哪个区，第二个下标 0 表示平衡，所以 $n_{n0}$ 是 n 区的平衡电子浓度（多子），$n_{p0}$ 是 p 区的平衡电子浓度（少子），单位都是 $\mathrm{cm^{-3}}$。由第 5 章的 $n_0=\nit\ee^{(\EF-\Ei)/\kT}$（\pageref{sec:intrinsic}，\pageref{sec:Ei}），两边的电子浓度分别是 \kj{6-1}{21}
+\[ n_{n0}=\nit\exp\frac{E_{\mathrm{Fn}}-\Ei}{\kT},\qquad n_{p0}=\nit\exp\frac{E_{\mathrm{Fp}}-\Ei}{\kT}. \]
+接触前两块材料的 $\Ei$ 在同一高度（同一种半导体），两式相除，$\Ei$ 消掉，得到 $\ln(n_{n0}/n_{p0})=(E_{\mathrm{Fn}}-E_{\mathrm{Fp}})/\kT$ \kj{6-1}{22}。室温下杂质基本全部电离（强电离区，\pageref{sec:n-regions}），$n_{n0}\approx\ND$，$n_{p0}\approx\nit^2/\NA$，代进去就是下面的公式。
+
+\begin{formula}[label=fml:vd]{接触电势差 \kj{6-1}{22}}
+\[ V_D=\frac1q\big(E_{\mathrm{Fn}}-E_{\mathrm{Fp}}\big)=\frac{\kT}{q}\ln\frac{n_{n0}}{n_{p0}}=\frac{\kT}{q}\ln\frac{\ND\NA}{\nit^2}. \]
+$V_D$ 与 pn 结两边的掺杂浓度、温度和禁带宽度有关。温度一定时，掺杂浓度越高，$V_D$ 越大；$\Eg$ 越大，$\nit$ 越小，$V_D$ 越大。也可以写成 $V_D=(\kT/q)\ln(p_{p0}/p_{n0})$，室温硅结一般在 $0.6\sim0.9\,\mathrm V$。
+\end{formula}
+
+\begin{exam}{课件例题：硅和锗 pn 结的接触电势差}\label{ex:pn-vd}
+300 K 突变结，p 区 $\NA=10^{17}\,\mathrm{cm^{-3}}$，n 区 $\ND=10^{15}\,\mathrm{cm^{-3}}$ \kj{6-1}{22}。(1) 分别求硅和锗的 $V_D$，硅取 $\nit=1.5\times10^{10}$，锗取 $\nit=2.4\times10^{13}\,\mathrm{cm^{-3}}$，$\kT=0.0259\,\mathrm{eV}$；(2) 求硅结接触前两边费米能级相对 $\Ei$ 的位置；(3) 补充：硅结改为 $\NA=10^{18}$、$\ND=10^{16}\,\mathrm{cm^{-3}}$，$V_D$ 变为多少？
+
+\textbf{解}\quad (1) 室温强电离，$\NA\ND=10^{32}\,\mathrm{cm^{-6}}$。硅：
+\[ V_D=0.0259\ln\frac{10^{32}}{2.25\times10^{20}}=0.0259\times26.82=0.695\,\mathrm V, \]
+与课件的 $0.70\,\mathrm V$ 相差不到 1\%，是 $\nit$ 和 $\kT$ 取值上的舍入差别。
+锗：$V_D=0.0259\ln\big(10^{32}/5.76\times10^{26}\big)=0.0259\times12.06=0.312\,\mathrm V$，课件给的是 $0.32\,\mathrm V$，差别的来历见下面的易错框。同样的掺杂，锗的 $V_D$ 不到硅的一半，因为锗的禁带窄、$\nit$ 大了三个数量级。
+
+(2) n 区 $n_{n0}=\ND$，p 区 $p_{p0}=\NA$：
+\begin{align*}
+E_{\mathrm{Fn}}-\Ei&=0.0259\ln\frac{10^{15}}{1.5\times10^{10}}=0.0259\times11.11=0.288\,\mathrm{eV},\\
+\Ei-E_{\mathrm{Fp}}&=0.0259\ln\frac{10^{17}}{1.5\times10^{10}}=0.0259\times15.71=0.407\,\mathrm{eV},
+\end{align*}
+两者相加 $qV_D=0.695\,\mathrm{eV}$，与 (1) 一致。
+
+(3) $\NA\ND=10^{34}\,\mathrm{cm^{-6}}$，$V_D=0.0259\ln\big(10^{34}/2.25\times10^{20}\big)=0.0259\times31.43=0.814\,\mathrm V$。两边各重掺 10 倍，乘积大 100 倍，$V_D$ 只增加 $\kT\ln100=0.119\,\mathrm V$，因为它随掺杂只按对数变化。
+
+最后检验一下：硅的 $V_D$ 小于 $\Eg/q=1.12\,\mathrm V$，这是合理的，因为非简并时两边的费米能级都在禁带内，它们的差不可能超过禁带宽度。
+\end{exam}
+
+\begin{warn}[锗结的 0.32 V]
+课件给出锗结 $V_D=0.32\,\mathrm V$ \kj{6-1}{22}，刘恩科教材里同一个例子也是这个数。用本书常数表的 $\nit=2.4\times10^{13}\,\mathrm{cm^{-3}}$ 和 $\kT=0.0259\,\mathrm{eV}$ 算得 $0.31\,\mathrm V$，差的 $0.01\,\mathrm V$ 来自 $\nit$ 的取值：$V_D$ 里是 $\ln\nit^2$，$\nit$ 取 $2.0\times10^{13}\,\mathrm{cm^{-3}}$ 时就得到 $0.32\,\mathrm V$。考试按课件写 $0.32\,\mathrm V$，自己用题目给的 $\nit$ 算出 $0.31\,\mathrm V$ 也算对，写明\textbf{所取的 $\nit$} 即可。
+\end{warn}
+
+\begin{idea}[内建电势为什么量不出来（补充）]
+用电压表直接接在 pn 结两端，\textbf{读数是零。这是因为}电压表的表笔和半导体之间也会形成接触电势差，整个回路里所有接触电势差加起来正好抵消，否则一个不通电的二极管就能对外供电，违反热平衡。$V_D$ 只能间接测，例如用后面的电容电压关系（\pageref{sec:pn-cap}）。
+\end{idea}
+
+% =====================================================================
+\section{pn 结的载流子分布}\label{sec:pn-carrier}
+
+\paragraph{势垒区里的电子和空穴浓度}
+势垒区里各处费米能级相同，只是能带被抬高或压低，所以\textbf{玻尔兹曼统计在每一点都照样成立} \kj{6-1}{23}。
+
+取 p 区中性区为电势零点，$x$ 处的电势为 $V(x)$，那里的导带底比 n 区中性区的导带底 $E_{\mathrm{cn}}$ 高 $qV_D-qV(x)$，比 p 区的导带底低 $qV(x)$。从 p 区一侧看，电子浓度就是 p 区少子 $n_{p0}$ 乘上玻尔兹曼因子；从 n 区一侧看，是 n 区多子 $n_{n0}$ 按势垒高度衰减，两种写法相同。空穴也一样。
+
+\begin{formula}[label=fml:pn-carrier]{平衡 pn 结的载流子分布 \kj{6-1}{23}}
+\[ n(x)=n_{p0}\exp\frac{qV(x)}{\kT}=n_{n0}\exp\frac{qV(x)-qV_D}{\kT},\qquad
+p(x)=p_{p0}\exp\left[-\frac{qV(x)}{\kT}\right]. \]
+走到势垒区两端：$x=-x_p$ 处 $V=0$，$n=n_{p0}$；$x=x_n$ 处 $V=V_D$，$p=p_{p0}\ee^{-qV_D/\kT}=p_{n0}$。所以 $n_{p0}=n_{n0}\ee^{-qV_D/\kT}$，$p_{n0}=p_{p0}\ee^{-qV_D/\kT}$，与 \pageref{fml:vd} 等价。
+\end{formula}
+
+这个式子说明，\textbf{势垒每升高 $\kT$，能翻过去的电子就少到 $1/\ee$}；n 区的大量电子里只有极少数能爬到 p 区，这些电子恰好就是 p 区的少子。
+
+课件的图里，电子浓度从 n 区的 $n_{n0}$ 穿过势垒区一路降到 p 区的 $n_{p0}$，空穴浓度从 $p_{p0}$ 降到 $p_{n0}$，两条曲线在势垒区中间交叉。电导率 $\sigma=qn\mu_n+qp\mu_p$ 也就在势垒区里跌到很低，电阻率 $\rho=1/\sigma$ 在那里出现一个高峰 \kj{6-1}{23}。\textbf{势垒区是整个结里电阻最大的一段}，加上外电压以后电压主要降在这里（\pageref{sec:pn-bias}）。
+
+\begin{exam}{课件例题：势垒区里的载流子能不能忽略}\label{ex:pn-est}
+300 K 的 pn 结，$V_D=0.7\,\mathrm V$，取 $\kT=0.026\,\mathrm{eV}$。势垒区里某一点 $x$ 的导带底只比 n 区导带底高 $0.1\,\mathrm{eV}$，即 $\Ec(x)=E_{\mathrm{cn}}+0.1\,\mathrm{eV}$。估算那里的电子和空穴浓度 \kj{6-1}{24}；再代入前面的硅结（$\NA=10^{17}$，$\ND=10^{15}\,\mathrm{cm^{-3}}$）给出具体数值。
+
+\textbf{解}\quad 导带底比 n 区高 $0.1\,\mathrm{eV}$，说明这一点的电势比 n 区低 $0.1\,\mathrm V$，$V(x)=V_D-0.1=0.6\,\mathrm V$。由 \pageref{fml:pn-carrier}，
+\[ n(x)=n_{n0}\exp\Big(-\frac{0.1}{0.026}\Big)=0.0214\,n_{n0}\approx\frac{\ND}{50}, \]
+\[ p(x)=p_{p0}\exp\Big(-\frac{0.6}{0.026}\Big)=9.5\times10^{-11}\,p_{p0}\approx10^{-10}\NA. \]
+代入硅结：$n(x)\approx0.0214\times10^{15}=2.1\times10^{13}\,\mathrm{cm^{-3}}$，$p(x)\approx9.5\times10^{6}\,\mathrm{cm^{-3}}$。这一点的电离施主浓度是 $\ND=10^{15}\,\mathrm{cm^{-3}}$，电子只有它的 2\%，空穴更是微不足道，所以空间电荷密度几乎就等于 $q\ND$。
+
+再看这个结果说明什么。这里选的点离 n 区边缘很近，势垒才爬了 $0.1\,\mathrm{eV}$，载流子就已经只剩 2\%；再往里走，势垒每升高 $0.06\,\mathrm{eV}$ 浓度再降 10 倍。所以\textbf{整个势垒区里载流子浓度都可以忽略}，空间电荷密度就等于电离杂质浓度。课件由此引出\textbf{耗尽层近似}\ix{耗尽层近似} \kj{6-1}{24}，势垒区因此也叫耗尽层\ix{耗尽层}，下面解泊松方程时就用它。
+\end{exam}
+
+\begin{warn}[例题里的两个小出入]
+课件第 24 页把这一点的空穴浓度写成 $p(x)\approx10^{-10}N_D$。按 \pageref{fml:pn-carrier}，前面的系数是 $p_{p0}$，强电离时 $p_{p0}\approx\NA$，所以应为 $10^{-10}\NA$；不论写哪一个，空穴都比电离杂质少十个数量级，\textbf{结论不变}。另外，课件写 $V_D=0.7\,\mathrm{eV}$，电势差的单位应是伏特，$0.7\,\mathrm{eV}$ 指的是势垒高度 $qV_D$。
+\end{warn}
+
+% =====================================================================
+\section{课堂练习：异质结、界面量子阱与超晶格}\label{sec:pn-hetero}\ix{异质结}
+
+课件在 6.1 节末尾安排了两道课堂练习，把 pn 结的能带图推广到两种不同材料组成的结 \kj{6-1}{25}。前面的 pn 结两边是同一种半导体，叫\textbf{同质结}；两边是禁带宽度不同的两种半导体时，叫\textbf{异质结}。导电类型相反的异质结叫反型异质结，例如 p 型窄禁带材料和 n 型宽禁带材料组成的 pn 型异质结；导电类型相同的叫同型异质结。
+
+\subsection{异质结能带图由什么决定}
+同质结两边的 $\Ec$、$\Ev$ 在接触前本来就对齐，只需要把费米能级拉平。异质结两边的禁带宽度不同，导带底和价带顶在交界处还会各有一个台阶，所以先要知道接触前两种材料的能带怎样对齐。
+
+课件指出，决定异质结能带图的是三个量：\textbf{电子亲和能} $\chi$（导带底到真空能级的距离）、\textbf{禁带宽度} $\Eg$ 和\textbf{功函数} $W$（费米能级到真空能级的距离）\kj{6-1}{25}。
+
+接触前两种材料的真空能级对齐，导带底的台阶就是两者电子亲和能之差，叫\textbf{导带阶} $\Delta\Ec$；禁带宽度之差扣掉导带阶，剩下的就是价带顶的台阶，叫\textbf{价带阶} $\Delta\Ev$。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,x=0.85cm,y=1.25cm]
+% (a) 接触前：真空能级对齐。材料 1：p 型窄禁带；材料 2：n 型宽禁带
+\draw[dashed] (0,4.4)--(7.6,4.4) node[right]{真空能级};
+\draw[thick] (0,2.0)--(3.4,2.0) node[pos=0.06,above]{$E_{\mathrm c1}$};
+\draw[thick] (0,1.0)--(3.4,1.0) node[pos=0.06,below]{$E_{\mathrm v1}$};
+\draw[dash dot] (0,1.25)--(3.4,1.25); \node[anchor=west] at (3.45,1.25) {$E_{\mathrm F1}$};
+\draw[thick] (4.2,2.4)--(7.6,2.4) node[pos=0.94,above]{$E_{\mathrm c2}$};
+\draw[thick] (4.2,0.2)--(7.6,0.2) node[pos=0.94,below]{$E_{\mathrm v2}$};
+\draw[dash dot] (4.2,2.15)--(7.6,2.15); \node[anchor=west] at (7.65,2.1) {$E_{\mathrm F2}$};
+\draw[<->] (0.9,2.0)--(0.9,4.4) node[midway,fill=white,inner sep=1pt]{$\chi_1$};
+\draw[<->] (2.0,1.25)--(2.0,4.4) node[pos=0.6,fill=white,inner sep=1pt]{$W_1$};
+\draw[<->] (6.8,2.4)--(6.8,4.4) node[midway,fill=white,inner sep=1pt]{$\chi_2$};
+\draw[<->] (5.7,2.15)--(5.7,4.4) node[pos=0.6,fill=white,inner sep=1pt]{$W_2$};
+\draw[<->] (0.4,1.0)--(0.4,2.0) node[midway,left]{$E_{\mathrm g1}$};
+\draw[<->] (7.2,0.2)--(7.2,2.4) node[pos=0.4,right]{$E_{\mathrm g2}$};
+\draw[dotted] (3.4,2.0)--(3.9,2.0); \draw[dotted] (3.4,1.0)--(3.9,1.0);
+\draw[<->] (3.8,2.0)--(3.8,2.4); \node[anchor=east] at (3.75,2.55) {$\Delta\Ec$};
+\draw[<->] (3.8,0.2)--(3.8,1.0); \node[anchor=east] at (3.75,0.55) {$\Delta\Ev$};
+\node[font=\small] at (1.7,-0.3) {p 型（材料 1）}; \node[font=\small] at (5.9,-0.3) {n 型（材料 2）};
+\node[font=\small] at (3.8,-0.8) {(a) 接触前，真空能级对齐};
+% (b) 接触后：费米能级拉平，交界两侧各弯曲 qV_D1、qV_D2
+\begin{scope}[xshift=9.2cm,yshift=-0.2cm]
+\draw[dash dot] (0,1.25)--(8,1.25) node[right]{$\EF$};
+\draw[thick,domain=0:2.5] plot (\x,2.0); \draw[thick,domain=2.5:4,samples=30] plot (\x,{2.0-0.3*((\x-2.5)/1.5)^2});
+\draw[thick] (4,1.7)--(4,2.1); \draw[thick,domain=4:6,samples=30] plot (\x,{1.5+0.6*((6-\x)/2)^2}); \draw[thick] (6,1.5)--(8,1.5);
+\draw[thick,domain=0:2.5] plot (\x,1.0); \draw[thick,domain=2.5:4,samples=30] plot (\x,{1.0-0.3*((\x-2.5)/1.5)^2});
+\draw[thick] (4,0.7)--(4,-0.1); \draw[thick,domain=4:6,samples=30] plot (\x,{-0.7+0.6*((6-\x)/2)^2}); \draw[thick] (6,-0.7)--(8,-0.7);
+\node[anchor=west] at (8,1.6) {$\Ec$}; \node[anchor=west] at (8,-0.6) {$\Ev$};
+\node[anchor=south] at (4.15,2.1) {尖峰}; \node[anchor=north east] at (3.95,1.72) {凹口};
+\draw[<->] (1.2,1.7)--(1.2,2.0); \draw[dotted] (1.2,1.7)--(3.9,1.7); \node[anchor=east] at (1.15,1.85) {$qV_{D1}$};
+\draw[<->] (7.0,1.5)--(7.0,2.1); \draw[dotted] (4.1,2.1)--(7.0,2.1); \node[anchor=west] at (7.05,1.8) {$qV_{D2}$};
+\draw[dotted] (4,-0.95)--(4,2.6);
+\node[font=\small] at (1.7,-1.1) {p 型}; \node[font=\small] at (6.5,-1.1) {n 型};
+\node[font=\small] at (4,-1.6) {(b) 接触后，热平衡};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent 图 (a) 的点划线是两种材料各自的费米能级。接触以后电子从 $E_{\mathrm F2}$ 高的 n 型一侧流向 p 型一侧，直到费米能级拉平，交界两侧的能带各弯曲 $qV_{D1}$ 和 $qV_{D2}$，而 $\Delta\Ec$、$\Delta\Ev$ 两个台阶原样保留在交界面上，于是\textbf{导带在交界处出现一个尖峰}，尖峰左边是凹口 \kj{6-1}{26}。图中能量只是示意，没有按比例画。
+
+\begin{formula}[label=fml:hetero]{突变异质结的能带台阶与接触电势差 \kj{6-1}{26}}
+\[ \Delta\Ec=\chi_1-\chi_2,\qquad \Delta\Ev+\Delta\Ec=E_{\mathrm g2}-E_{\mathrm g1},\qquad
+\Delta\Ev=(E_{\mathrm g2}-E_{\mathrm g1})-(\chi_1-\chi_2), \]
+\[ qV_D=qV_{D1}+qV_{D2}=E_{\mathrm F2}-E_{\mathrm F1}=W_1-W_2,\qquad V_D=V_{D1}+V_{D2}. \]
+下标 1 是窄禁带的 p 型材料，2 是宽禁带的 n 型材料。$\Delta\Ec$、$\Delta\Ev$ \textbf{只由两种材料本身决定，与掺杂无关}；$V_D$ 由接触前两边费米能级之差决定，分成交界两侧的两部分 $V_{D1}$、$V_{D2}$。
+\end{formula}
+
+\begin{warn}[接触电势差的符号]
+课件第 26 页把这一行写成 $qV_D=qV_{D1}+qV_{D2}=E_{\mathrm F1}-E_{\mathrm F2}$。按同一页的图，材料 1 是 p 型，费米能级 $E_{\mathrm F1}$ 靠近价带、比 $E_{\mathrm F2}$ 低，取正值的势垒高度应写成 $E_{\mathrm F2}-E_{\mathrm F1}$，也就是 $W_1-W_2$。\textbf{两种写法只差一个符号}，表示的都是接触前两个费米能级之差的大小，和同质结的 $qV_D=E_{\mathrm{Fn}}-E_{\mathrm{Fp}}$ 一样，都是 n 侧的费米能级减 p 侧的。
+\end{warn}
+
+\begin{exam}{课堂练习一：画突变反型异质结的能带图}\label{ex:pn-hetero}
+p 型窄禁带材料 1 与 n 型宽禁带材料 2 组成突变异质结 \kj{6-1}{25}。(1) 说明怎样画出它的平衡能带图，求导带阶和价带阶；(2) 补充数值：取常见数据，p 型 Ge 的 $\chi_1=4.13\,\mathrm{eV}$、$E_{\mathrm g1}=0.67\,\mathrm{eV}$，n 型 GaAs 的 $\chi_2=4.07\,\mathrm{eV}$、$E_{\mathrm g2}=1.43\,\mathrm{eV}$，再设 p 型 Ge 的 $E_{\mathrm F1}-E_{\mathrm v1}=0.10\,\mathrm{eV}$，n 型 GaAs 的 $E_{\mathrm c2}-E_{\mathrm F2}=0.10\,\mathrm{eV}$，求 $\Delta\Ec$、$\Delta\Ev$ 和 $qV_D$。
+
+\textbf{解}\quad (1) 画图分三步。① 接触前，把两种材料的真空能级画在同一高度，往下量出各自的 $\chi$ 得到导带底，再往下量 $\Eg$ 得到价带顶，按掺杂标出各自的费米能级；这时就能读出交界处的两个台阶 $\Delta\Ec=\chi_1-\chi_2$ 和 $\Delta\Ev=(E_{\mathrm g2}-E_{\mathrm g1})-(\chi_1-\chi_2)$，两者之和等于禁带宽度之差。
+
+② 接触后，费米能级拉平，费米能级高的 n 型一侧整体下移 $E_{\mathrm F2}-E_{\mathrm F1}=W_1-W_2$，这就是 $qV_D$。
+
+③ 能带在交界两侧的空间电荷区里弯曲，p 侧弯曲 $qV_{D1}$，n 侧弯曲 $qV_{D2}$，交界面上保留原来的两个台阶，导带出现尖峰和凹口，价带出现一个向下的台阶。
+
+(2) $\Delta\Ec=4.13-4.07=0.06\,\mathrm{eV}$，$\Delta\Ev=(1.43-0.67)-0.06=0.70\,\mathrm{eV}$。两边的功函数
+\[ W_1=\chi_1+E_{\mathrm g1}-(E_{\mathrm F1}-E_{\mathrm v1})=4.13+0.67-0.10=4.70\,\mathrm{eV}, \]
+\[ W_2=\chi_2+(E_{\mathrm c2}-E_{\mathrm F2})=4.07+0.10=4.17\,\mathrm{eV}, \]
+所以 $qV_D=W_1-W_2=0.53\,\mathrm{eV}$。
+
+从结果看，禁带宽度之差 $0.76\,\mathrm{eV}$ 几乎全部落在价带上，导带阶只有 $0.06\,\mathrm{eV}$，所以\textbf{这个结对空穴的阻挡比对电子强得多}。$qV_D$ 也可以从另一条路算：$E_{\mathrm F2}-E_{\mathrm F1}$ 等于 $(\chi_1-\chi_2)+E_{\mathrm g1}-0.10-0.10=0.06+0.67-0.20=0.53\,\mathrm{eV}$，两条路一致。
+\end{exam}
+
+\subsection{界面量子阱与二维电子气}
+能够约束电子（或空穴）的运动、使它的能量量子化的势场叫\textbf{量子阱}，第 2 章的无限深势阱（\pageref{sec:well}）就是最简单的一种 \kj{6-1}{27}。异质结的交界处可以自然形成这样的阱。课件的例子是\textbf{调制掺杂异质结构}：一边是宽禁带、重掺杂的 n 型 $\mathrm{Al}_x\mathrm{Ga}_{1-x}\mathrm{As}$，另一边是不掺杂的 GaAs。
+
+AlGaAs 的导带底比 GaAs 高，AlGaAs 里施主放出的电子落进能量更低的 GaAs 一侧，留下带正电的电离施主；正负电荷分开以后，GaAs 一侧交界处的导带被弯成一个近似三角形的窄阱，电子就被关在紧贴交界面的一层薄层里 \kj{6-1}{27}。
+
+电子在垂直于界面的 $z$ 方向被阱约束，这个方向的能量只能取一组分立值 $E_i$；在平行于界面的 $x$、$y$ 方向仍然可以自由运动，像有效质量为 $m^*$ 的自由粒子（\pageref{sec:mass-def}）。所以电子的能量是两部分之和 \kj{6-1}{28}：
+\[ E=E_z+E_{xy}=E_i+\frac{\hbar^2}{2m^*}\big(k_x^2+k_y^2\big). \]
+$E_i$ 相同、$(k_x,k_y)$ 不同的电子能态组成一个带，叫\textbf{子带}\ix{子带}。每个 $E_i$ 对应一条开口向上的抛物线，几条抛物线叠在一起，底部分别在 $E_1$、$E_2$、$\dots$。这样的电子只能在一个平面里运动，叫\textbf{二维电子气}\ix{二维电子气}。
+
+\begin{exam}{课堂练习二：调制掺杂为什么能提高迁移率}\label{ex:pn-qw}
+对 $\mathrm{n^+}$-$\mathrm{Al}_x\mathrm{Ga}_{1-x}\mathrm{As}$/GaAs 调制掺杂异质结构 \kj{6-1}{27}，(1) 说明二维电子气在哪里形成、为什么能量会分成子带；(2) 说明调制掺杂为什么能让载流子既多、迁移率又高。
+
+\textbf{解}\quad (1) 二维电子气形成在不掺杂 GaAs 一侧紧贴交界面的薄层里。电子从 AlGaAs 的施主落进导带底更低的 GaAs，与留在 AlGaAs 里的电离施主之间形成电场，把 GaAs 的导带在交界处压成一个三角形势阱 \kj{6-1}{27}。
+
+阱在 $z$ 方向很窄，电子在这个方向的运动量子化，能量只能取 $E_1$、$E_2$ 等分立值；平行界面的方向不受约束，动能 $\hbar^2(k_x^2+k_y^2)/(2m^*)$ 可以连续取值。每个 $E_i$ 加上连续的平面动能组成一个子带，所以能量是一组错开的抛物线 \kj{6-1}{28}。
+
+(2) 均匀掺杂的材料里，载流子多就要多掺杂，而电离杂质会散射载流子，杂质越多迁移率越低（\pageref{sec:drift}），\textbf{两者不可兼得}。调制掺杂\textbf{把两件事在空间上分开} \kj{6-1}{29}：重掺杂区杂质浓度高、杂质散射显著，但能提供大量载流子；不掺杂区杂质浓度低、散射弱，本来载流子很少。
+
+做成异质结以后，载流子从重掺杂的 AlGaAs 转移到不掺杂的 GaAs，结果不掺杂区\textbf{既有很高的载流子浓度，又几乎没有杂质散射}，于是具有很高的迁移率。高电子迁移率晶体管（HEMT）就利用了这一点。
+\end{exam}
+
+\subsection{半导体超晶格}
+把两种半导体材料的薄层交替生长下去，就得到一维周期性的人造结构，叫\textbf{超晶格}\ix{超晶格}，要求薄层厚度小于电子的平均自由程，常用分子束外延（MBE）和金属有机化学气相沉积（MOCVD）生长 \kj{6-1}{30}。周期性改变薄层成分的叫成分超晶格，在同一种材料里周期性改变各层掺杂类型的叫掺杂超晶格。
+
+超晶格里的载流子不仅受晶格周期势的影响，还受生长方向上人工周期势的影响，所以\textbf{可以人为地剪裁电子的能带结构} \kj{6-1}{31}。按两种材料能带的相对位置，成分超晶格分两类。
+
+\textbf{I 型超晶格}里，窄禁带材料的导带底和价带顶都落在宽禁带材料的禁带之内，例如 GaAs/AlGaAs，电子和空穴都被关在同一种材料（GaAs）的阱里，阱中出现量子化的子带能级 \kj{6-1}{32}。
+
+\textbf{II 型超晶格}里两种材料的能带错开，例如 InAs/GaSb，InAs 的导带底甚至低于 GaSb 的价带顶，电子聚集在 InAs 层，空穴聚集在 GaSb 层，两种载流子在空间上分开 \kj{6-1}{33}。
+
+% =====================================================================
+\section{pn 结中的电场与电势分布}\label{sec:pn-depl}
+
+\begin{idea}[把耗尽层近似变成一道静电学题]
+例题 \pageref{ex:pn-est} 说明，势垒区里的电子和空穴浓度比两边的多子低好几个数量级，几乎被\textbf{耗尽}了，只剩下固定的电离杂质。于是势垒区里的电荷密度就是电离杂质的电荷，势垒区以外严格电中性、没有电场。
+
+有了这个近似，求电场和电势就成了一道普通的静电学题：已知电荷分布，解泊松方程。课件在 6.2.1 节先做突变结，再做线性缓变结。
+\end{idea}
+
+\subsection{泊松方程}
+静电学里电荷决定电势的方程是泊松方程（第 6 章器件方程里出现过，\pageref{sec:device-eqs}），一维写成 \kj{6-1}{35}
+\[ \frac{\dd^2V}{\dd x^2}=-\frac{\rho(x)}{\varepsilon_r\varepsilon_0},\qquad \mathcal E(x)=-\frac{\dd V}{\dd x}=-\int\frac{\dd^2V}{\dd x^2}\dd x, \]
+其中 $\rho$ 是电荷密度（$\mathrm{C/cm^3}$），$\varepsilon_r$ 是半导体的相对介电常数（硅取 11.9，\pageref{tab:consts}），$\varepsilon_0=8.854\times10^{-14}\,\mathrm{F/cm}$ 是真空介电常数，电场 $\mathcal E$ 的单位是 $\mathrm{V/cm}$。课件把电场写成正体的 $E$，本书和第 6 章一样写成花体 $\mathcal E$，免得和能量混淆。
+
+\subsection{突变结：电荷和电场}
+一般的电荷密度是 $\rho(x)=q(\ND-\NA+p-n)$。按耗尽层近似取 $p=n=0$，突变结的势垒区里 \kj{6-1}{35}
+\[ \rho(x)=-q\NA\quad(-x_p\le x\le0),\qquad \rho(x)=q\ND\quad(0\le x\le x_n). \]
+积分一次求电场。耗尽层两端外面没有电场，边界条件是 $\mathcal E(-x_p)=\mathcal E(x_n)=0$，于是
+\[ \mathcal E_p(x)=-\frac{q\NA}{\varepsilon_r\varepsilon_0}(x+x_p)\quad(-x_p\le x\le0),\qquad
+\mathcal E_n(x)=-\frac{q\ND}{\varepsilon_r\varepsilon_0}(x_n-x)\quad(0\le x\le x_n). \]
+电场是负的，表示它指向 $-x$，也就是由 n 区指向 p 区。电场的绝对值在 $x=0$ 处最大，两段在那里必须连上 \kj{6-1}{35}：
+\[ \mathcal E_m=-\frac{q\NA x_p}{\varepsilon_r\varepsilon_0}=-\frac{q\ND x_n}{\varepsilon_r\varepsilon_0}. \]
+这个等式就是 $q\NA x_p=q\ND x_n$，意思是\textbf{两侧的正负电荷总量相等}，整个结电中性。由它得 $x_n/x_p=\NA/\ND$：若 $\NA\gg\ND$，则 $x_n\gg x_p$，耗尽区主要在轻掺杂的一边 \kj{6-1}{36}，这正是\pageref{sec:pn-form}说的单边突变结。
+
+\subsection{突变结：电势和势垒宽度}
+再积分一次求电势，$V(x)=-\int\mathcal E(x)\dd x$，边界条件取 $V(-x_p)=0$，$V(x_n)=V_D$ \kj{6-1}{37}：
+\[ V_p(x)=\frac{q\NA}{2\varepsilon_r\varepsilon_0}(x+x_p)^2\quad(-x_p\le x\le0),\qquad
+V_n(x)=V_D-\frac{q\ND}{2\varepsilon_r\varepsilon_0}(x_n-x)^2\quad(0\le x\le x_n). \]
+在 $x=0$ 处两式相等，$V_p(0)=V_n(0)$，得到 \kj{6-1}{38}
+\[ V_D=\frac{q\NA}{2\varepsilon_r\varepsilon_0}x_p^2+\frac{q\ND}{2\varepsilon_r\varepsilon_0}x_n^2. \]
+势垒宽度 $X_D=x_p+x_n$。由 $x_p/x_n=\ND/\NA$ 得 $x_n=\dfrac{\NA}{\NA+\ND}X_D$，$x_p=\dfrac{\ND}{\NA+\ND}X_D$，代回上式，$V_D=\dfrac{q}{2\varepsilon_r\varepsilon_0}\dfrac{\NA\ND}{\NA+\ND}X_D^2$，解出 $X_D$。也可以这样看：电势差等于电场曲线下的面积，而电场是一个底为 $X_D$、高为 $|\mathcal E_m|$ 的三角形，所以 $V_D=\tfrac12|\mathcal E_m|X_D$。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize]
+% 归一化示意：NA = 4 ND，x_p = 0.4，x_n = 1.6；横向 1 个单位 = 3 cm
+\begin{scope}[x=3cm,y=0.3cm]
+\draw[->] (-1.2,0)--(2.55,0) node[right]{$x$}; \draw[->] (0,-4.8)--(0,2.4) node[above]{$\rho$};
+\draw[thick] (-1.2,0)--(-0.4,0)--(-0.4,-4)--(0,-4)--(0,1)--(1.6,1)--(1.6,0)--(2.4,0);
+\node[anchor=east] at (-0.43,-3.2) {$-q\NA$}; \node[anchor=south] at (0.8,1) {$+q\ND$};
+\end{scope}
+\begin{scope}[x=3cm,y=0.6cm,yshift=-2.6cm]
+\draw[->] (-1.2,0)--(2.55,0) node[right]{$x$}; \draw[->] (0,-2.1)--(0,0.8) node[above]{$\mathcal E$};
+\draw[thick] (-1.2,0)--(-0.4,0)--(0,-1.6)--(1.6,0)--(2.4,0);
+\node[anchor=north west] at (0.03,-1.6) {$\mathcal E_m$};
+\end{scope}
+\begin{scope}[x=3cm,y=0.8cm,yshift=-5.6cm]
+\draw[->] (-1.2,0)--(2.55,0) node[right]{$x$}; \draw[->] (0,-0.3)--(0,2.2) node[above]{$V$};
+\draw[thick] (-1.2,0)--(-0.4,0); \draw[thick,domain=-0.4:0,samples=30] plot (\x,{2*(\x+0.4)^2});
+\draw[thick,domain=0:1.6,samples=40] plot (\x,{1.6-0.5*(1.6-\x)^2}); \draw[thick] (1.6,1.6)--(2.4,1.6);
+\draw[dotted] (0,1.6)--(1.6,1.6); \node[anchor=east] at (0,1.6) {$V_D$};
+\node[below] at (-0.4,-0.3) {$-x_p$}; \node[below] at (1.6,-0.3) {$x_n$};
+\end{scope}
+\draw[dotted] (-1.2cm,0.6cm)--(-1.2cm,-5.9cm); \draw[dotted] (4.8cm,0.6cm)--(4.8cm,-5.9cm);
+\end{tikzpicture}
+\end{center}
+\noindent 上图取 $\NA=4\ND$。从上到下依次是电荷密度、电场和电势：电荷是两块矩形，面积相等；\textbf{电场是三角形}，在冶金结处最强，重掺杂一侧斜率大；电势是两段抛物线拼成的台阶，总高度是 $V_D$。能带图里的导带底就是把这条电势曲线上下翻过来再乘 $q$。
+
+\begin{formula}[label=fml:xd]{突变结的势垒宽度与最大电场 \kj{6-1}{38}}
+\[ X_D=x_n+x_p=\sqrt{\frac{2\varepsilon_r\varepsilon_0(\NA+\ND)V_D}{q\NA\ND}},\qquad
+x_n=\frac{\NA}{\NA+\ND}X_D,\quad x_p=\frac{\ND}{\NA+\ND}X_D, \]
+\[ |\mathcal E_m|=\frac{q\ND x_n}{\varepsilon_r\varepsilon_0}=\frac{2V_D}{X_D}. \]
+\textbf{单边突变结}：$\mathrm p^+\mathrm n$ 结（$\NA\gg\ND$）$X_D\approx x_n\approx\sqrt{2\varepsilon_r\varepsilon_0V_D/(q\ND)}$；$\mathrm n^+\mathrm p$ 结（$\ND\gg\NA$）$X_D\approx x_p\approx\sqrt{2\varepsilon_r\varepsilon_0V_D/(q\NA)}$。宽度只由轻掺杂一侧的浓度决定。
+
+\textbf{加偏压 $V$ 以后（补充，刘恩科 6.3 节）}：正偏 $V>0$，反偏 $V<0$，势垒高度变成 $q(V_D-V)$，上面所有式子里的 $V_D$ 都换成 $V_D-V$：正偏耗尽层变窄，反偏变宽，$X_D\propto\sqrt{V_D-V}$。
+\end{formula}
+
+\begin{warn}[课件标题里的 p\textsuperscript{+}-n]
+课件第 35 到 38 页的标题写的是突变结 $\mathrm p^+$-n，可是推导里并没有用到 $\NA\gg\ND$，得到的 $X_D$、$\mathcal E_m$、$V(x)$ \textbf{对任意两边浓度的突变结都成立}，单边近似是到第 38 页最后一步才取的。另外课件的 $\mathcal E_m$ 带负号，表示方向；算数值时一般只要它的大小 $|\mathcal E_m|$。
+\end{warn}
+
+\subsection{线性缓变结}
+线性缓变结在 $x=0$ 处取冶金结，势垒区对称地占 $-X_D/2\le x\le X_D/2$，电荷密度随位置线性变化 \kj{6-1}{39}：
+\[ \rho(x)=q(\ND-\NA)=q\alpha_jx,\qquad \frac{\dd^2V}{\dd x^2}=-\frac{q\alpha_jx}{\varepsilon_r\varepsilon_0}. \]
+边界条件 $x=\pm X_D/2$ 处 $\mathcal E=0$。积分一次，电场是一条开口向上的抛物线，在中间最强；再积分一次，电势是三次曲线：
+\[ \mathcal E(x)=\frac{q\alpha_j}{2\varepsilon_r\varepsilon_0}\left[x^2-\Big(\frac{X_D}{2}\Big)^2\right],\qquad
+V(x)=\frac{q\alpha_j}{2\varepsilon_r\varepsilon_0}\left[\Big(\frac{X_D}{2}\Big)^2x-\frac13x^3\right]. \]
+这里 $V$ 取 $x=0$ 为零点。两端的电势差就是接触电势差，$V_D=V(X_D/2)-V(-X_D/2)$。
+
+\begin{formula}[label=fml:linear]{线性缓变结的势垒宽度 \kj{6-1}{39}}
+\[ V_D=\frac{q\alpha_jX_D^3}{12\varepsilon_r\varepsilon_0},\qquad X_D=\left(\frac{12\varepsilon_r\varepsilon_0V_D}{q\alpha_j}\right)^{1/3},\qquad |\mathcal E_m|=\frac{q\alpha_jX_D^2}{8\varepsilon_r\varepsilon_0}=\frac{3V_D}{2X_D}. \]
+势垒宽度随电压按三分之一次方变化，突变结是二分之一次方。加偏压后同样把 $V_D$ 换成 $V_D-V$（补充）。
+\end{formula}
+
+\subsection{求突变结静电量的步骤与例题}
+\begin{recipe}[label=rcp:pn-static]{求突变结的静电量}
+① 由 \pageref{fml:vd} 求 $V_D$；有偏压时算 $V_D-V$（反偏 $V$ 取负值，所以 $V_D-V=V_D+|V|$）。\\
+② 统一单位：浓度 $\mathrm{cm^{-3}}$，$\varepsilon_r\varepsilon_0$ 用 $\mathrm{F/cm}$（硅 $11.9\times8.854\times10^{-14}=1.054\times10^{-12}$），$q$ 用库仑，长度得 cm。\\
+③ 代 \pageref{fml:xd} 求 $X_D$；判断是不是单边结（两边浓度差两个数量级以上就可以用单边公式，误差在 1\% 以内）。\\
+④ 按 $x_n:x_p=\NA:\ND$ 分配，求 $|\mathcal E_m|=2(V_D-V)/X_D$。\\
+⑤ 检验：$X_D$ 一般是 $0.1\sim10\,\mu\mathrm m$，$|\mathcal E_m|$ 一般是 $10^4\sim10^5\,\mathrm{V/cm}$；要求电容就接着用 \pageref{fml:ct}。
+\end{recipe}
+
+\begin{exam}{零偏时的势垒宽度与最大电场}\label{ex:pn-depl}
+仍用例题 \pageref{ex:pn-vd} 的硅结（$\NA=10^{17}$，$\ND=10^{15}\,\mathrm{cm^{-3}}$，$V_D=0.695\,\mathrm V$），$\varepsilon_r=11.9$。求零偏时的 $X_D$、$x_n$、$x_p$ 和 $|\mathcal E_m|$，并与单边结近似比较。
+
+\textbf{解}\quad $\varepsilon_r\varepsilon_0=11.9\times8.854\times10^{-14}=1.054\times10^{-12}\,\mathrm{F/cm}$。
+\[ X_D=\sqrt{\frac{2\times1.054\times10^{-12}\times(1.01\times10^{17})\times0.695}{1.602\times10^{-19}\times10^{32}}}=9.61\times10^{-5}\,\mathrm{cm}=0.961\,\mu\mathrm m. \]
+按 $x_n:x_p=\NA:\ND=100:1$ 分配，$x_n=0.951\,\mu\mathrm m$，$x_p=0.0095\,\mu\mathrm m$，耗尽层 99\% 在轻掺杂的 n 侧。最大电场
+\[ |\mathcal E_m|=\frac{2V_D}{X_D}=\frac{2\times0.695}{9.61\times10^{-5}}=1.45\times10^{4}\,\mathrm{V/cm}, \]
+用 $q\ND x_n/(\varepsilon_r\varepsilon_0)$ 算结果相同。若按 $\mathrm p^+\mathrm n$ 单边结近似，$X_D=\sqrt{2\varepsilon_r\varepsilon_0V_D/(q\ND)}=0.956\,\mu\mathrm m$，只差 0.5\%。
+
+检验一下量级：不到 $1\,\mu\mathrm m$ 的宽度上降了约 0.7 V，平均电场是 $10^4\,\mathrm{V/cm}$ 量级，与估计一致。这个电场已经比第 6 章例题里的漂移电场（$100\,\mathrm{V/cm}$）大两个数量级，所以\textbf{载流子穿过势垒区非常快}。
+\end{exam}
+
+% =====================================================================
+\section{非平衡 pn 结}\label{sec:pn-bias}
+
+\subsection{外加电压降在哪里}
+处于一定偏置状态下的 pn 结叫\textbf{非平衡 pn 结}。p 区接电源正极、n 区接负极叫正向 pn 结（正偏），反过来叫反向 pn 结（反偏）\kj{6-1}{40}。势垒区里几乎没有载流子，电阻远大于两边的中性区（\pageref{sec:pn-carrier}），所以\textbf{外加电压基本降落在势垒区}，中性区里的电场可以忽略。下面把外加电压记作 $V$，正偏为正，反偏为负。
+
+\begin{idea}[正偏注入，反偏抽取]
+正偏时外加电场与内建电场方向相反，空间电荷区里的电场减弱，\textbf{势垒区宽度变窄}，势垒高度从 $qV_D$ 降到 $q(V_D-V)$ \kj{6-1}{41}。
+
+原来扩散和漂移之间的平衡被打破，扩散运动强于漂移运动：n 区的电子越过变矮的势垒进入 p 区，p 区的空穴进入 n 区，两边都多出了少子，这就是第 6 章说的\textbf{电注入}（\pageref{sec:injection}），注入的少子在中性区里边扩散边复合 \kj{6-1}{42}。
+
+反偏时外加电场与内建电场方向相同，空间电荷区里的电场增强，\textbf{势垒区变宽}，势垒高度升到 $q(V_D-V)=q(V_D+|V|)$，漂移运动强于扩散运动 \kj{6-1}{44}。
+
+多子更翻不过去，势垒区边上的少子反而被强电场扫到对面，这就是\textbf{少子抽取}。被抽走的少子数目不随反向电压变化，只取决于少子浓度和少子的扩散长度；反向电流由少子的漂移形成，少子浓度很低，所以电流很小，pn 结处于截止状态。
+\end{idea}
+
+\subsection{能带图上的准费米能级}
+加了电压就不再平衡，全结不再有统一的费米能级，要用第 6 章的准费米能级 $\EFn$、$\EFp$（\pageref{sec:quasi-fermi}）来描述。课件给出两条规律 \kj{6-1}{43}。
+
+第一，在扩散区（势垒区外几个扩散长度的范围）里，\textbf{多子的准费米能级变化很小，少子的准费米能级变化很大}：多子浓度几乎没变，它的准费米能级就停在原来的位置；少子浓度从边界上的注入值逐渐变回平衡值，它的准费米能级也就一路倾斜，回到中性区的费米能级。
+
+第二，在势垒区里准费米能级的变化忽略不计，电子和空穴的\textbf{准费米能级都保持水平}，两者的距离等于 $qV$。正偏时 $\EFn$ 高于 $\EFp$ \kj{6-1}{43}，反偏时 $\EFn$ 低于 $\EFp$ \kj{6-1}{45}。由第 6 章的 $np=\nit^2\ee^{(\EFn-\EFp)/\kT}$（\pageref{fml:quasif}），正偏时 $np>\nit^2$，有净注入；反偏时 $np<\nit^2$，正是抽取的情形。
+
+为什么势垒区里的准费米能级可以当作水平的？由\pageref{sec:pn-band}的推导，电子电流等于 $n\mu_n\,\dd\EFn/\dd x$。势垒区里的扩散电流和漂移电流各自都很大，净电流只是两者之差的一小部分，载流子浓度又不算低，所以只需要极小的 $\dd\EFn/\dd x$ 就能输送这股净电流；而势垒区很窄，\textbf{$\EFn$ 穿过它时几乎不变}。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+% (a) 正偏 qV = 0.6，势垒 0.8
+\draw[thick,domain=0:7,samples=70] plot (\x,{3.3-0.4*tanh(max(-4,min(4,(\x-3.5)/0.35)))});
+\draw[thick,domain=0:7,samples=70] plot (\x,{1.1-0.4*tanh(max(-4,min(4,(\x-3.5)/0.35)))});
+\node[right,font=\scriptsize] at (7,2.9) {$\Ec$}; \node[right,font=\scriptsize] at (7,0.7) {$\Ev$};
+\draw[dashed,thick] (2.8,2.5)--(7,2.5); \draw[dashed,thick,domain=0:2.8,samples=40] plot (\x,{1.9+0.6*exp((\x-2.8)/0.8)});
+\draw[dash dot,thick] (0,1.9)--(4.2,1.9); \draw[dash dot,thick,domain=4.2:7,samples=40] plot (\x,{2.5-0.6*exp(-(\x-4.2)/0.8)});
+\node[font=\scriptsize,anchor=south] at (5.9,2.5) {$\EFn$}; \node[font=\scriptsize,anchor=north] at (1.0,1.9) {$\EFp$};
+\draw[<->] (3.5,1.9)--(3.5,2.5); \node[font=\scriptsize,anchor=west] at (3.55,2.2) {$qV$};
+\draw[dotted] (2.8,-0.2)--(2.8,4.1); \draw[dotted] (4.2,-0.2)--(4.2,4.1);
+\draw[dotted] (3.6,3.7)--(7.4,3.7); \draw[<->] (7.3,2.9)--(7.3,3.7); \node[font=\scriptsize,anchor=west] at (7.35,3.3) {$q(V_D-V)$};
+\node[font=\scriptsize] at (1.0,4.2) {p 区}; \node[font=\scriptsize] at (6.0,4.2) {n 区};
+\node at (3.5,-0.6) {(a) 正偏：势垒降低，$\EFn$ 高于 $\EFp$};
+% (b) 反偏 qV = -0.6，势垒 2.0
+\begin{scope}[xshift=8.9cm]
+\draw[thick,domain=0:7,samples=70] plot (\x,{2.7-1.0*tanh(max(-4,min(4,(\x-3.5)/0.5)))});
+\draw[thick,domain=0:7,samples=70] plot (\x,{0.5-1.0*tanh(max(-4,min(4,(\x-3.5)/0.5)))});
+\node[right,font=\scriptsize] at (7,1.7) {$\Ec$}; \node[right,font=\scriptsize] at (7,-0.5) {$\Ev$};
+\draw[dashed,thick] (2.5,1.3)--(7,1.3); \draw[dashed,thick,domain=0:2.5,samples=40] plot (\x,{1.9-0.6*exp((\x-2.5)/0.8)});
+\draw[dash dot,thick] (0,1.9)--(4.5,1.9); \draw[dash dot,thick,domain=4.5:7,samples=40] plot (\x,{1.3+0.6*exp(-(\x-4.5)/0.8)});
+\node[font=\scriptsize,anchor=north] at (5.9,1.3) {$\EFn$}; \node[font=\scriptsize,anchor=south] at (1.0,1.9) {$\EFp$};
+\draw[<->] (3.5,1.3)--(3.5,1.9); \node[font=\scriptsize,anchor=west] at (3.55,1.6) {$q|V|$};
+\draw[dotted] (2.5,-0.8)--(2.5,4.1); \draw[dotted] (4.5,-0.8)--(4.5,4.1);
+\node[font=\scriptsize] at (1.0,4.2) {p 区}; \node[font=\scriptsize] at (6.0,4.2) {n 区};
+\node at (3.5,-1.2) {(b) 反偏：势垒升高，$\EFn$ 低于 $\EFp$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent 虚线是 $\EFn$，点划线是 $\EFp$。两条竖的点线之间是势垒区，准费米能级在势垒区里水平，间距等于 $q|V|$；离开势垒区以后，在几个扩散长度内回到各自中性区的费米能级。
+
+\paragraph{单向导电性}
+课件用一句话总结这一节：pn 结加正向电压时呈现低电阻，有较大的正向扩散电流；加反向电压时呈现高电阻，只有很小的反向漂移电流，即 pn 结具有\textbf{单向导电性}\ix{单向导电性} \kj{6-1}{46}。课件最后一页把零偏、正偏、反偏三种情形的能带图和载流子分布并排对照 \kj{6-1}{47}，和上面的 (a)、(b) 两幅图对应着看最清楚。
+
+\subsection{结定律：势垒边界上的少子浓度（补充，刘恩科 6.2 节）}
+课件到这里只定性地说了正偏注入、反偏抽取，下面把边界上注入多少少子定量地算出来。
+设注入是小注入（\pageref{sec:small-inj}），中性区里多子浓度不变。正偏时势垒区里的扩散电流和漂移电流各自都很大，净电流只是两者之差的一小部分，所以如上所说，$\EFn$ 和 $\EFp$ 穿过势垒区时都基本保持水平，两者的间距就是外加电压 $qV$。由第 6 章的 $np=\nit^2\ee^{(\EFn-\EFp)/\kT}$（\pageref{fml:quasif}），在势垒区两侧边界上 $np=\nit^2\ee^{qV/\kT}$。
+
+p 区边界上空穴是多子，$p=p_{p0}$ 不变，所以那里的电子浓度为 $n_p(-x_p)=\big(\nit^2/p_{p0}\big)\ee^{qV/\kT}=n_{p0}\ee^{qV/\kT}$；n 区边界同理。另一种得法是沿用\pageref{fml:pn-carrier}的玻尔兹曼关系，只把势垒高度 $qV_D$ 换成 $q(V_D-V)$：$n_p(-x_p)=n_{n0}\ee^{-q(V_D-V)/\kT}=n_{p0}\ee^{qV/\kT}$，结果相同。
+
+\begin{formula}[label=fml:junction-law]{结定律（势垒区边界上的少子浓度）}
+\[ n_p(-x_p)=n_{p0}\exp\frac{qV}{\kT},\qquad p_n(x_n)=p_{n0}\exp\frac{qV}{\kT}, \]
+\[ \Delta n_p(-x_p)=n_{p0}\Big(\ee^{qV/\kT}-1\Big),\qquad \Delta p_n(x_n)=p_{n0}\Big(\ee^{qV/\kT}-1\Big). \]
+$n_p$ 是 p 区里的电子浓度，$p_n$ 是 n 区里的空穴浓度，都是少子。正偏 $V>0$ 时边界上的少子按 $\ee^{qV/\kT}$ 增加，每增加 $0.06\,\mathrm V$ 约大 10 倍；反偏 $|V|\gg\kT/q$ 时边界上的少子趋于零。这两个式子是\textbf{推导二极管电流的边界条件}。
+\end{formula}
+
+\subsection{中性区里的少子分布（补充）}
+注入到中性区的少子靠扩散继续往里走，一边走一边复合，这正是第 6 章稳态扩散的情形 1（\pageref{fml:thick}）。设中性区比扩散长度长得多，n 区里过剩空穴满足 $D_p\,\dd^2\Delta p_n/\dd x^2=\Delta p_n/\tau_p$，边界条件是 $x=x_n$ 处的结定律和远处 $\Delta p_n\to0$，于是
+\[ p_n(x)-p_{n0}=p_{n0}\Big(\ee^{qV/\kT}-1\Big)\exp\!\Big(-\frac{x-x_n}{L_p}\Big)\quad(x\ge x_n), \]
+\[ n_p(x)-n_{p0}=n_{p0}\Big(\ee^{qV/\kT}-1\Big)\exp\!\Big(\frac{x+x_p}{L_n}\Big)\quad(x\le-x_p). \]
+$L_p=\sqrt{D_p\tau_p}$、$L_n=\sqrt{D_n\tau_n}$ 是少子扩散长度（\pageref{fml:diffeq}）。正偏时括号为正，少子在边界上堆起来再向外衰减；反偏时括号接近 $-1$，边界上的少子接近零，离开边界几个扩散长度才恢复到平衡值。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=fw,width=7.6cm,height=4.6cm,xmin=-3.3,xmax=3.3,ymin=0,ymax=1.25,axis lines=left,
+  xtick={-0.3,0.3},xticklabels={$-x_p$,$x_n$},ytick=\empty,xlabel={$x$},ylabel={少子浓度},
+  title={(a) 正偏},title style={font=\small},tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[draw=none,fill=gray!15] coordinates {(-0.3,0) (-0.3,1.25) (0.3,1.25) (0.3,0)} --cycle;
+\addplot[thick,domain=-3.3:-0.3,samples=60]{0.1+0.5*exp((x+0.3)/0.8)};
+\addplot[thick,dashed,domain=0.3:3.3,samples=60]{0.15+0.95*exp(-(x-0.3)/0.9)};
+\addplot[thin,dotted] coordinates {(-3.3,0.1) (-0.3,0.1)};
+\addplot[thin,dotted] coordinates {(0.3,0.15) (3.3,0.15)};
+\node[font=\scriptsize,anchor=south] at (axis cs:-2.2,0.18) {$n_p(x)$};
+\node[font=\scriptsize,anchor=south] at (axis cs:1.9,0.42) {$p_n(x)$};
+\node[font=\scriptsize,anchor=north] at (axis cs:-2.4,0.1) {$n_{p0}$};
+\node[font=\scriptsize,anchor=north] at (axis cs:2.6,0.15) {$p_{n0}$};
+\end{axis}
+\begin{axis}[at={($(fw.east)+(1.2cm,0)$)},anchor=west,width=7.6cm,height=4.6cm,xmin=-3.3,xmax=3.3,ymin=0,ymax=1.25,axis lines=left,
+  xtick={-0.3,0.3},xticklabels={$-x_p$,$x_n$},ytick=\empty,xlabel={$x$},ylabel={少子浓度},
+  title={(b) 反偏},title style={font=\small},tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[draw=none,fill=gray!15] coordinates {(-0.3,0) (-0.3,1.25) (0.3,1.25) (0.3,0)} --cycle;
+\addplot[thick,domain=-3.3:-0.3,samples=60]{0.5*(1-exp((x+0.3)/0.8))};
+\addplot[thick,dashed,domain=0.3:3.3,samples=60]{1.0*(1-exp(-(x-0.3)/0.9))};
+\addplot[thin,dotted] coordinates {(-3.3,0.5) (-0.3,0.5)};
+\addplot[thin,dotted] coordinates {(0.3,1.0) (3.3,1.0)};
+\node[font=\scriptsize,anchor=south] at (axis cs:-2.4,0.5) {$n_{p0}$};
+\node[font=\scriptsize,anchor=south] at (axis cs:2.4,1.0) {$p_{n0}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.5,0.3) {$p_n(x)$};
+\node[font=\scriptsize,anchor=east] at (axis cs:-0.5,0.15) {$n_p(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 灰色带是势垒区。两图纵轴是示意的线性刻度，各自的比例不同；实际正偏时边界上的少子可以比平衡值大 $10^{8}$ 倍以上。
+
+% =====================================================================
+\section{理想 pn 结的电流电压方程（补充）}\label{sec:pn-iv}\ix{肖克莱方程}
+
+\subsection{理想 pn 结的四条假设（刘恩科 6.2 节）}
+课件 6.2.3 节以理想 pn 结模型开头，画出了正偏时的能带图和四种电流（电子和空穴各自的扩散电流、漂移电流）的动态平衡，并把结分成中性区、扩散区、耗尽区三段 \kj{6-1}{43}，\textbf{电流电压方程本身没有在这份课件里展开}。下面按刘恩科教材把它推出来。
+
+一是小注入，注入的少子浓度远小于多子浓度；二是突变耗尽层近似，外加电压全部降在耗尽层上，耗尽层外的中性区里没有电场，少子只做扩散运动；三是不考虑耗尽层里的产生和复合，通过耗尽层的电子电流和空穴电流各自保持不变；四是玻尔兹曼边界条件，在耗尽层两端载流子分布满足玻尔兹曼统计，也就是上一节的结定律。
+
+\begin{idea}[电流的思路：只算两个边界上的少子扩散流]
+在稳态下，pn 结里\textbf{任何一个截面上的总电流都相同}。只要找一个好算的截面，就能得到全部电流。按假设三，耗尽层里的电子电流和空穴电流各自不变，所以总电流等于 $x_n$ 处的空穴电流加上 $-x_p$ 处的电子电流；而这两处都在中性区边上，那里只有少子扩散，用上一节的分布一求导就行了。
+
+这样一来，一个看起来复杂的器件问题，就变成了两道第 6 章的\textbf{厚样品扩散题}。
+\end{idea}
+
+\subsection{电流电压方程的推导（可抄）}
+n 区边界上的空穴扩散电流，用第 6 章的扩散电流公式（\pageref{fml:fick}）对上一节的 $p_n(x)$ 求导：
+\[ J_p(x_n)=-qD_p\frac{\dd p_n}{\dd x}\Big|_{x_n}=\frac{qD_pp_{n0}}{L_p}\Big(\ee^{qV/\kT}-1\Big). \]
+p 区边界上的电子扩散电流同样求导（电子扩散电流前面是正号，\pageref{fml:fick}）：
+\[ J_n(-x_p)=qD_n\frac{\dd n_p}{\dd x}\Big|_{-x_p}=\frac{qD_nn_{p0}}{L_n}\Big(\ee^{qV/\kT}-1\Big). \]
+耗尽层里没有复合，$J_p(-x_p)=J_p(x_n)$，所以总电流 $J=J_p(x_n)+J_n(-x_p)$，两式相加就得到下面的方程。它由肖克莱首先导出，所以叫\textbf{肖克莱方程}。
+
+\begin{formula}[label=fml:shockley]{理想 pn 结的电流电压方程（肖克莱方程）}
+\[ J=J_s\left[\exp\!\Big(\frac{qV}{\kT}\Big)-1\right],\qquad
+J_s=\frac{qD_nn_{p0}}{L_n}+\frac{qD_pp_{n0}}{L_p}=q\nit^2\left(\frac{D_n}{L_n\NA}+\frac{D_p}{L_p\ND}\right). \]
+$J$ 是电流密度（$\mathrm{A/cm^2}$），乘结面积 $A$ 得电流 $I$；$J_s$ 叫\textbf{反向饱和电流密度}；$V$ 是外加电压，正偏为正。两项分别是注入 p 区的电子电流和注入 n 区的空穴电流。$\mathrm p^+\mathrm n$ 结里 $\NA\gg\ND$，第一项可以略去，$J_s\approx q\nit^2D_p/(L_p\ND)$，电流主要由注入轻掺杂一侧的少子承担。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=jx,width=8cm,height=4.8cm,xmin=-3,xmax=3,ymin=0,ymax=1.2,axis lines=left,
+  xtick={-0.3,0.3},xticklabels={$-x_p$,$x_n$},ytick={1},yticklabels={$J$},xlabel={$x$},ylabel={电流密度},
+  title={(a) 正偏时电流的组成},title style={font=\small},tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[draw=none,fill=gray!15] coordinates {(-0.3,0) (-0.3,1.2) (0.3,1.2) (0.3,0)} --cycle;
+\addplot[thick] coordinates {(-3,1) (3,1)};
+\addplot[thick,dashed,domain=-3:-0.3,samples=50]{0.3*exp(x+0.3)};
+\addplot[thick,dashed] coordinates {(-0.3,0.3) (0.3,0.3)};
+\addplot[thick,dashed,domain=0.3:3,samples=50]{1-0.7*exp(-(x-0.3))};
+\addplot[thick,densely dotted,domain=-3:-0.3,samples=50]{1-0.3*exp(x+0.3)};
+\addplot[thick,densely dotted] coordinates {(-0.3,0.7) (0.3,0.7)};
+\addplot[thick,densely dotted,domain=0.3:3,samples=50]{0.7*exp(-(x-0.3))};
+\node[font=\scriptsize,anchor=south] at (axis cs:-2,1) {总电流 $J$};
+\node[font=\scriptsize] at (axis cs:-2.1,0.2) {$J_n$};
+\node[font=\scriptsize] at (axis cs:-2.1,0.82) {$J_p$};
+\node[font=\scriptsize] at (axis cs:2.2,0.17) {$J_p$};
+\node[font=\scriptsize] at (axis cs:2.2,0.83) {$J_n$};
+\end{axis}
+\begin{axis}[at={($(jx.east)+(1.3cm,0)$)},anchor=west,width=7cm,height=4.8cm,xmin=-1.5,xmax=1.1,ymin=-0.6,ymax=4,axis lines=middle,
+  xtick=\empty,ytick=\empty,xlabel={$V$},ylabel={$J$},
+  title={(b) 理想 $J$-$V$ 曲线},title style={font=\small},label style={font=\small}]
+\addplot[thick,domain=-1.5:1.03,samples=120]{0.08*(exp(4*x)-1)};
+\addplot[thin,dotted] coordinates {(-1.5,-0.08) (0,-0.08)};
+\node[font=\scriptsize,anchor=north] at (axis cs:-0.85,-0.1) {$-J_s$（已放大）};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.35,2.6) {正向：按 $\ee^{qV/\kT}$ 增长};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 图 (a) 里实线是总电流，处处相同；虚线是电子电流 $J_n$，点线是空穴电流 $J_p$。在 n 区，注入的空穴扩散电流随复合逐渐减小，减少的部分由从远处流来的电子电流补上，因为\textbf{复合掉一个空穴就要消耗一个电子}；p 区的情形与此对称。
+
+\begin{idea}[为什么反向电流会饱和，而且这么小]
+反偏时，势垒区边上的少子被强电场扫到对面，形成反向电流。电场再强，能扫走的也只有扩散到边界上的那些少子，而少子的来源是中性区里的热产生，数量由 $n_{p0}$、$p_{n0}$ 决定，\textbf{与电压无关}。这就像一个抽水机抽一口渗水很慢的井，抽水机功率再大，抽出的水也只等于渗进来的水。少子浓度正比于 $\nit^2$，室温硅的 $\nit^2$ 只有 $10^{20}\,\mathrm{cm^{-6}}$ 量级，所以 $J_s$ 极小。
+
+正偏则完全不同，势垒降低让多子成批翻过去，边界上的少子按 $\ee^{qV/\kT}$ 增加，电流也就跟着指数增长。这一正一反的巨大差别就是\textbf{单向导电性}，也是二极管能整流的原因。
+\end{idea}
+
+\paragraph{温度的影响}
+$J_s$ 正比于 $\nit^2$，而 $\nit^2\propto T^3\ee^{-\Eg/\kT}$；再算上 $D/L$ 随温度的缓慢变化，刘恩科给出 $J_s\propto T^{3+\gamma/2}\exp(-\Eg/\kT)$，其中 $\gamma$ 是 $D_p/\tau_p\propto T^\gamma$ 的温度指数。指数因子起主要作用，所以 \textbf{$J_s$ 随温度升高增长得很快}，禁带越宽 $J_s$ 越小：同样条件下硅的 $J_s$ 比锗小好几个数量级。正向电流在固定电压下也随温度增加，或者说，固定电流时正向压降随温度升高而减小。
+
+\subsection{求理想二极管的电流}
+\begin{recipe}[label=rcp:pn-iv]{求理想二极管的电流}
+① 算两边的平衡少子：$n_{p0}=\nit^2/\NA$，$p_{n0}=\nit^2/\ND$。\\
+② 算扩散长度 $L_n=\sqrt{D_n\tau_n}$，$L_p=\sqrt{D_p\tau_p}$（只给迁移率时先用爱因斯坦关系，\pageref{fml:einstein}）。注意 $D_n,\tau_n$ 是 p 区里电子的参数，$D_p,\tau_p$ 是 n 区里空穴的参数。\\
+③ 代 \pageref{fml:shockley} 求 $J_s$，乘面积得 $I_s$，并指出哪一项占主导。\\
+④ 正偏电压 $V$ 下 $J=J_s(\ee^{qV/\kT}-1)$；用结定律算出边界少子 $p_{n0}\ee^{qV/\kT}$，与多子浓度比较，检验小注入。\\
+⑤ 反偏时 $J\approx-J_s$；硅结还要和势垒区产生电流比一比（\pageref{fml:gr}）。
+\end{recipe}
+
+\begin{exam}{反向饱和电流与正向电流}\label{ex:pn-js}
+仍用前两例的硅结，结面积 $A=10^{-4}\,\mathrm{cm^2}$。p 区电子 $D_n=21\,\mathrm{cm^2/s}$，$\tau_n=0.5\,\mu\mathrm s$；n 区空穴 $D_p=12.4\,\mathrm{cm^2/s}$，$\tau_p=1\,\mu\mathrm s$。求 $J_s$、$I_s$，以及正偏 $0.5\,\mathrm V$ 时的电流，并检验小注入。
+
+\textbf{解}\quad ① 平衡少子：$n_{p0}=\nit^2/\NA=2.25\times10^{20}/10^{17}=2.25\times10^{3}\,\mathrm{cm^{-3}}$，$p_{n0}=\nit^2/\ND=2.25\times10^{5}\,\mathrm{cm^{-3}}$。
+
+② 扩散长度：$L_n=\sqrt{21\times0.5\times10^{-6}}=3.24\times10^{-3}\,\mathrm{cm}$，$L_p=\sqrt{12.4\times10^{-6}}=3.52\times10^{-3}\,\mathrm{cm}$。
+
+③ 两项分别为
+\begin{align*}
+\frac{qD_nn_{p0}}{L_n}&=\frac{1.602\times10^{-19}\times21\times2.25\times10^{3}}{3.24\times10^{-3}}=2.34\times10^{-12}\,\mathrm{A/cm^2},\\
+\frac{qD_pp_{n0}}{L_p}&=\frac{1.602\times10^{-19}\times12.4\times2.25\times10^{5}}{3.52\times10^{-3}}=1.27\times10^{-10}\,\mathrm{A/cm^2},
+\end{align*}
+$J_s=1.29\times10^{-10}\,\mathrm{A/cm^2}$，其中空穴电流占 98\%，与 $\mathrm p^+\mathrm n$ 结的判断一致。$I_s=J_sA=1.29\times10^{-14}\,\mathrm A$。
+
+④ 正偏 $0.5\,\mathrm V$：$\ee^{0.5/0.0259}=2.42\times10^{8}$，$J=1.29\times10^{-10}\times2.42\times10^{8}=3.13\times10^{-2}\,\mathrm{A/cm^2}$，$I=3.13\,\mu\mathrm A$。
+
+最后检验小注入：n 区边界上的空穴 $p_n(x_n)=p_{n0}\ee^{qV/\kT}=5.4\times10^{13}\,\mathrm{cm^{-3}}$，是 $\ND$ 的 5\%，仍算小注入。若正偏加到 $0.6\,\mathrm V$，$p_n(x_n)$ 会达到 $2.6\times10^{15}\,\mathrm{cm^{-3}}$，超过 $\ND$，已经是大注入，肖克莱方程不再适用（\pageref{sec:pn-nonideal}）。
+\end{exam}
+
+% =====================================================================
+\section{偏离理想的因素（补充）}\label{sec:pn-nonideal}
+
+\begin{idea}[实测曲线哪里不像肖克莱方程]
+把实测的硅二极管电流画在半对数坐标里（纵轴取对数），理想的肖克莱方程在正偏时应该是一条斜率为 $q/\kT$ 的直线，反偏时应该是一条水平线 $J_s$。\textbf{实测曲线只在中间一段符合}：正向电流很小时，斜率只有 $q/(2\kT)$；电流很大时，斜率又减到 $q/(2\kT)$ 左右，最后弯向电压轴；反向电流比 $J_s$ 大得多，而且不饱和，随反向电压缓慢增大。
+
+刘恩科 6.2.3 节把原因归为四条：表面效应、势垒区中的产生和复合、大注入和串联电阻。表面效应与工艺关系很大，这里只讨论后三条。
+\end{idea}
+
+\subsection{势垒区的产生电流（反偏）}
+反偏时势垒区里的载流子几乎被抽空，$n\approx0$，$p\approx0$，$np\ll\nit^2$。第 6 章讲过，这时复合中心不再复合，而是净\textbf{产生}载流子（\pageref{sec:srh-cases}）：取复合中心在禁带中央、$r_n=r_p$，即 $n_1=p_1=\nit$、$\tau_n=\tau_p=\tau$，代入间接复合的一般式（\pageref{fml:srhU}）得 $U=-\nit/(2\tau)$，也就是单位体积每秒产生 $\nit/(2\tau)$ 对电子空穴。
+
+这些电子空穴一产生就被强电场分开扫出势垒区，形成额外的反向电流。它正比于势垒区的体积，所以随耗尽层宽度 $X_D\propto\sqrt{V_D+|V|}$ 增大，\textbf{反向电流也就不饱和了}。
+
+\subsection{势垒区的复合电流（正偏）}
+正偏时情况相反，$np=\nit^2\ee^{qV/\kT}>\nit^2$，注入的电子和空穴在穿过势垒区时有一部分在复合中心上复合掉了，这部分载流子没有到达对面的中性区，却同样要由外电路补充，形成复合电流。势垒区里 $n=p$ 的地方复合最强，那里 $n=p=\nit\ee^{qV/2\kT}$，复合率约为 $\nit\ee^{qV/2\kT}/(2\tau)$。所以\textbf{复合电流按 $\ee^{qV/2\kT}$ 增长}，比扩散电流的 $\ee^{qV/\kT}$ 慢。
+
+\begin{formula}[label=fml:gr]{势垒区的产生电流与复合电流（复合中心在禁带中央）}
+\[ J_G=\frac{q\nit X_D}{2\tau}\quad\text{（反偏）},\qquad
+J_r=\frac{q\nit X_D}{2\tau}\exp\frac{qV}{2\kT}\quad\text{（正偏）}. \]
+$\tau$ 是势垒区里的载流子寿命，$X_D$ 是对应偏压下的耗尽层宽度。两者都正比于 $\nit$，而扩散电流正比于 $\nit^2$。硅的 $\nit$ 小，所以室温下硅结的反向电流主要是 $J_G$，小正偏时的电流主要是 $J_r$；锗的 $\nit$ 大，扩散电流占主导，更接近理想。正向总电流常写成 $J\propto\exp\big(qV/(m\kT)\big)$，$m$ 叫\textbf{理想因子}，扩散电流为主时 $m\approx1$，复合电流为主时 $m\approx2$。
+\end{formula}
+
+\subsection{大注入}
+正偏电压较大时，注入到 n 区的空穴浓度接近甚至超过 $\ND$。为了保持电中性，n 区的电子也要同样增加，$n_n\approx p_n$。由结定律的原始形式 $n_np_n=\nit^2\ee^{qV/\kT}$，边界上的空穴浓度变成 $p_n(x_n)\approx\nit\ee^{qV/2\kT}$，电流也就按 $\ee^{qV/2\kT}$ 增长。
+
+从另一个角度看，大注入时中性区里也出现了电场（多子要跟着少子一起分布），\textbf{外加电压不再全部降在势垒区上}，真正用来降低势垒的只是一部分。
+
+\subsection{串联电阻}
+电流再大一些，中性区和电极接触的电阻 $R_s$ 上的压降 $IR_s$ 就不能忽略。外加电压 $V$ 中真正加在结上的只有 $V_j=V-IR_s$，所以在大电流处，曲线从指数增长逐渐变成近似直线，斜率由 $1/R_s$ 决定。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6.4cm,xmin=0,xmax=1.2,ymin=1e-8,ymax=1e3,ymode=log,axis lines=left,
+  xlabel={正向电压 $V$（V）},ylabel={$J$（$\mathrm{A/cm^2}$，对数）},
+  log basis y=10,tick label style={font=\scriptsize},label style={font=\small}]
+% 示意参数：Js=1e-12，复合电流前因子 1e-8，大注入拐点 1，串联电阻 0.01 Ω cm^2
+\addplot[thick,domain=0.05:0.95,samples=400,variable=t]
+  ({t+0.01*(1e-8*exp(t/0.0518)+1e-12*exp(t/0.0259)/(1+sqrt(1e-12*exp(t/0.0259))))},
+   {1e-8*exp(t/0.0518)+1e-12*exp(t/0.0259)/(1+sqrt(1e-12*exp(t/0.0259)))});
+\addplot[thin,dashed,domain=0.3:0.89,samples=60]{1e-12*exp(x/0.0259)};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.22,4e-8) {① 复合电流为主，$\propto\ee^{qV/2\kT}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.62,3e-5) {② 扩散电流为主，$\propto\ee^{qV/\kT}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.76,0.02) {③ 大注入，$\propto\ee^{qV/2\kT}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.95,150) {④ 串联电阻};
+\node[font=\scriptsize,anchor=east] at (axis cs:0.6,30) {虚线：理想 $J_s\ee^{qV/\kT}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 这张图用示意参数画出，四段的位置和宽窄因器件而异，但\textbf{先后顺序是固定的}。读实测曲线时，看半对数坐标里的斜率就能判断哪种机制占主导：斜率换算成每十倍电流需要的电压，$m=1$ 时约 $60\,\mathrm{mV}$，$m=2$ 时约 $120\,\mathrm{mV}$。
+
+\begin{warn}[硅二极管的反向电流不是 $J_s$]
+肖克莱方程给出的 $J_s$ 是理想值，用它估计硅二极管的反向漏电\textbf{往往低估好几个数量级}。室温硅结的反向电流主要来自势垒区的产生电流 $J_G$，它正比于 $\nit X_D$，所以会随反向电压增大，也会随温度升高而增大（按 $\nit$ 而不是 $\nit^2$ 变化）。例题 \pageref{ex:pn-cap} 给出了具体的比较。
+\end{warn}
+
+% =====================================================================
+\section{pn 结电容（补充）}\label{sec:pn-cap}\ix{势垒电容}\ix{扩散电容}
+
+\begin{idea}[电压一变，结里存的电荷就变]
+电容衡量的是电压变化时储存的电荷跟着变多少，$C=\dd Q/\dd V$。pn 结里有两处储存电荷。一处是势垒区两侧的电离杂质，电压变了，耗尽层宽度跟着变，就有多子流进或流出耗尽层边缘，把一部分电离杂质中和或暴露出来，这相当于一个平板电容器，叫\textbf{势垒电容} $C_T$。
+
+另一处是正偏时注入到中性区里的少子（以及为保持电中性而陪着它的同样多的多子），电压一变，这堆电荷的多少也跟着变，叫\textbf{扩散电容} $C_D$。反偏时注入可以忽略，只有势垒电容；正偏较大时扩散电容占主导。
+\end{idea}
+
+\subsection{势垒电容}
+势垒区一侧储存的电荷是 $Q=qA\ND x_n=qA\dfrac{\NA\ND}{\NA+\ND}X_D$，$A$ 是结面积。把 \pageref{fml:xd} 里的 $X_D$ 代进去对 $V$ 求导，结果恰好等于一个平板电容器的电容，极板间距就是 $X_D$：
+
+\begin{formula}[label=fml:ct]{突变结的势垒电容}
+\[ C_T=\left|\frac{\dd Q}{\dd V}\right|=A\sqrt{\frac{q\varepsilon_r\varepsilon_0\NA\ND}{2(\NA+\ND)(V_D-V)}}=\frac{A\varepsilon_r\varepsilon_0}{X_D}. \]
+单边突变结（$\mathrm p^+\mathrm n$）：
+\[ C_T=A\sqrt{\frac{q\varepsilon_r\varepsilon_0\ND}{2(V_D-V)}},\qquad \frac{1}{C_T^2}=\frac{2(V_D-V)}{qA^2\varepsilon_r\varepsilon_0\ND}. \]
+电容的单位是法拉（F），常用 pF；单位面积电容 $C_T/A$ 的单位是 $\mathrm{F/cm^2}$。反偏越大，$X_D$ 越宽，电容越小。线性缓变结的 $C_T\propto(V_D-V)^{-1/3}$，由 \pageref{fml:linear} 的 $X_D\propto(V_D-V)^{1/3}$ 而来。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.5cm,height=4.6cm,xmin=-5.5,xmax=1.5,ymin=0,ymax=6.5,axis lines=middle,
+  xtick={0.7},xticklabels={$V_D$},ytick=\empty,xlabel={$V$},ylabel={$1/C_T^2$},
+  tick label style={font=\scriptsize},label style={font=\small},
+  every axis y label/.style={at={(axis cs:0,6.5)},anchor=south},every axis x label/.style={at={(axis cs:1.5,0)},anchor=west}]
+\addplot[thick,domain=-5.5:0.7]{0.7-x};
+\addplot[thin,dashed,domain=0:1.0]{0.7-x};
+\node[font=\scriptsize,anchor=west,align=left] at (axis cs:-4.8,5.4) {斜率 $=-\dfrac{2}{qA^2\varepsilon_r\varepsilon_0\ND}$};
+\node[font=\scriptsize,anchor=east] at (axis cs:-0.3,1.1) {反偏};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 对单边突变结，$1/C_T^2$ 与 $V$ 成直线。测一组电容电压数据画成这张图，由斜率求出轻掺杂一侧的浓度 $\ND$，由直线与电压轴的交点读出 $V_D$，这就是\textbf{测掺杂浓度的电容电压法}，也是前面说的间接测量内建电势的办法。变容二极管则是利用 $C_T$ 随反偏电压改变的特性，用作电调谐电容。
+
+\subsection{扩散电容}
+正偏时 n 区里储存的过剩空穴电荷，是非平衡 pn 结一节里 $p_n(x)$ 的分布（\pageref{sec:pn-bias}）从 $x_n$ 积分到无穷远：$Q_p=qA\int\Delta p_n\dd x=qAL_pp_{n0}\big(\ee^{qV/\kT}-1\big)$，相当于边界上的浓度乘上一个扩散长度。p 区的电子同理。对 $V$ 求导：
+
+\begin{formula}[label=fml:cd]{扩散电容}
+\[ C_D=\frac{\dd(Q_n+Q_p)}{\dd V}=\frac{Aq^2}{\kT}\big(n_{p0}L_n+p_{n0}L_p\big)\exp\frac{qV}{\kT}. \]
+这里 $\kT$ 用焦耳；$\kT$ 用 eV 时，把 $q^2/\kT$ 写成 $q/(\kT/q)$，分母代 $0.0259\,\mathrm V$。\textbf{扩散电容随正偏电压指数增长}，正偏稍大时远大于势垒电容；反偏时可以忽略。它限制了二极管从正偏切换到反偏的速度，因为储存的少子要先被抽走或复合掉。
+
+这是刘恩科给出的估算式；严格的小信号分析会在它前面多出一个与频率有关的因子，入门时按这个式子估量级就够了。
+\end{formula}
+
+\begin{exam}{反偏 10 V：耗尽层、最大电场、势垒电容与产生电流}\label{ex:pn-cap}
+仍用前面的硅结（$\NA=10^{17}$，$\ND=10^{15}\,\mathrm{cm^{-3}}$，$V_D=0.695\,\mathrm V$，$A=10^{-4}\,\mathrm{cm^2}$，$J_s=1.29\times10^{-10}\,\mathrm{A/cm^2}$）。(1) 反偏 $10\,\mathrm V$ 时的 $X_D$ 和 $|\mathcal E_m|$；(2) 零偏和反偏 $10\,\mathrm V$ 时的势垒电容；(3) 设势垒区寿命 $\tau=1\,\mu\mathrm s$，求反偏 $10\,\mathrm V$ 时的产生电流密度，与 $J_s$ 比较；(4) 正偏 $0.5\,\mathrm V$ 时的势垒电容和扩散电容。
+
+\textbf{解}\quad (1) $V_D-V=0.695+10=10.695\,\mathrm V$，代 \pageref{fml:xd}：
+\[ X_D=\sqrt{\frac{2\times1.054\times10^{-12}\times1.01\times10^{17}\times10.695}{1.602\times10^{-19}\times10^{32}}}=3.77\times10^{-4}\,\mathrm{cm}=3.77\,\mu\mathrm m, \]
+$|\mathcal E_m|=2\times10.695/3.77\times10^{-4}=5.67\times10^{4}\,\mathrm{V/cm}$。电压大了约 15 倍，宽度只大了约 $\sqrt{15}\approx3.9$ 倍。
+
+(2) 零偏 $X_D=0.961\,\mu\mathrm m$（例题 \pageref{ex:pn-depl}），$C_T/A=\varepsilon_r\varepsilon_0/X_D=1.054\times10^{-12}/9.61\times10^{-5}=1.10\times10^{-8}\,\mathrm{F/cm^2}$，$C_T=1.10\,\mathrm{pF}$。反偏 $10\,\mathrm V$ 时 $C_T/A=1.054\times10^{-12}/3.77\times10^{-4}=2.80\times10^{-9}\,\mathrm{F/cm^2}$，$C_T=0.280\,\mathrm{pF}$。
+
+(3) 代 \pageref{fml:gr}：
+\[ J_G=\frac{q\nit X_D}{2\tau}=\frac{1.602\times10^{-19}\times1.5\times10^{10}\times3.77\times10^{-4}}{2\times10^{-6}}=4.53\times10^{-7}\,\mathrm{A/cm^2}, \]
+是 $J_s$ 的约 3500 倍。所以这个硅二极管的反向电流几乎全部是势垒区产生电流，约 $45\,\mathrm{pA}$，而不是 $I_s=0.013\,\mathrm{pA}$。
+
+(4) 正偏 $0.5\,\mathrm V$ 时 $V_D-V=0.195\,\mathrm V$，$X_D=0.509\,\mu\mathrm m$，$C_T=A\varepsilon_r\varepsilon_0/X_D=2.07\,\mathrm{pF}$。扩散电容用 \pageref{fml:cd}，$\kT$ 代 eV 时写成
+\begin{align*}
+C_D&=\frac{A\,q\big(n_{p0}L_n+p_{n0}L_p\big)\ee^{qV/\kT}}{\kT/q}\\
+&=\frac{10^{-4}\times1.602\times10^{-19}\times(7.29+792)\times2.42\times10^{8}}{0.0259}=1.20\times10^{-10}\,\mathrm F,
+\end{align*}
+即 $120\,\mathrm{pF}$，其中 $n_{p0}L_n=2.25\times10^3\times3.24\times10^{-3}=7.29\,\mathrm{cm^{-2}}$，$p_{n0}L_p=792\,\mathrm{cm^{-2}}$。正偏 $0.5\,\mathrm V$ 时扩散电容已是势垒电容的约 60 倍。
+\end{exam}
+
+% =====================================================================
+\section{pn 结击穿（补充）}\label{sec:pn-break}\ix{击穿}
+
+\begin{idea}[反向电流突然变大]
+反偏电压增大到某个值 $V_B$ 时，反向电流会突然急剧增大，这叫 pn 结\textbf{击穿}，$V_B$ 叫击穿电压。击穿本身不一定损坏器件，只要电流被外电路限制住，电压降回来以后结又恢复正常，稳压二极管就工作在击穿区。
+
+按机理分，击穿有三种：雪崩击穿、隧道击穿和热击穿，前两种是电学击穿，可以恢复；\textbf{热击穿则会烧毁器件}。
+\end{idea}
+
+\subsection{雪崩击穿}
+反偏电压很高时，势垒区里的电场很强。穿过势垒区的电子和空穴在两次碰撞之间被电场加速，获得很大的动能；动能大到一定程度时，它撞上晶格原子，能把价带电子打到导带，产生一对新的电子空穴，这叫\textbf{碰撞电离}。新产生的电子空穴又被加速、再去碰撞电离，载流子像雪崩一样倍增，反向电流迅速增大。
+
+雪崩击穿要求载流子在势垒区里有足够长的路程来加速和倍增，所以发生在\textbf{势垒区较宽、掺杂较轻}的结里。
+
+估算时常用临界电场的说法：当最大电场 $|\mathcal E_m|$ 达到某个临界值 $\mathcal E_c$ 时发生雪崩击穿，硅的 $\mathcal E_c$ 约为 $3\times10^5\,\mathrm{V/cm}$，并随掺杂略有变化。对 $\mathrm p^+\mathrm n$ 单边突变结，令 \pageref{fml:xd} 中的 $|\mathcal E_m|=\mathcal E_c$，并忽略 $V_D$，得
+\[ V_B\approx\frac{\varepsilon_r\varepsilon_0\mathcal E_c^2}{2q\ND}, \]
+轻掺杂一侧越轻，击穿电压越高。温度升高时晶格振动加剧，载流子在加速途中更容易被散射而损失能量，要更高的电压才能雪崩，所以雪崩击穿电压随温度升高而\textbf{增大}，温度系数为正。
+
+\subsection{隧道击穿（齐纳击穿）}
+两边掺杂都很重时，势垒区很窄，能带弯曲得很陡。在反偏下，p 区价带顶会高过 n 区导带底，p 区价带里的电子和 n 区导带里同样能量的空状态之间只隔着一段很薄的禁带（水平距离 $\Delta x$）。量子力学允许电子以一定的几率直接穿过这层势垒，这就是\textbf{隧道效应}（\pageref{sec:p-qm} 讲过电子是波）。
+
+$\Delta x$ 越小，穿透几率越大，反偏增大时 $\Delta x$ 迅速变窄，隧道电流急剧增大，这叫隧道击穿，也叫\textbf{齐纳击穿}。温度升高时禁带宽度变窄（\pageref{sec:eg-T}），$\Delta x$ 变小，更容易隧穿，所以隧道击穿电压随温度升高而\textbf{减小}，温度系数为负。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm]
+% (a) 反向特性
+\begin{scope}
+\draw[->] (-4.2,0)--(1.2,0) node[right]{$V$};
+\draw[->] (0,-3.0)--(0,1.4) node[above]{$I$};
+\draw[thick] (0.9,1.3) .. controls (0.55,0.1) and (0.3,0) .. (0,0);
+\draw[thick] (0,0)--(-3.0,-0.12) .. controls (-3.25,-0.15) and (-3.35,-0.5) .. (-3.4,-2.9);
+\draw[dotted] (-3.3,0)--(-3.3,-0.6); \node[font=\scriptsize,anchor=south] at (-3.3,0) {$-V_B$};
+\node[font=\scriptsize,anchor=north] at (-1.6,-0.15) {反向电流很小};
+\node[font=\scriptsize,anchor=west,align=left] at (-3.25,-1.9) {击穿：电流急增，\\电压几乎不变};
+\node at (-1.5,-3.5) {(a) 反向特性与击穿};
+\end{scope}
+% (b) 隧道击穿的能带
+\begin{scope}[xshift=4.0cm,yshift=-2.4cm]
+\draw[thick] (0,3.5)--(2.6,3.5) .. controls (3.0,3.5) and (3.2,1.3) .. (3.6,1.3)--(6.2,1.3);
+\draw[thick] (0,2.3)--(2.6,2.3) .. controls (3.0,2.3) and (3.2,0.1) .. (3.6,0.1)--(6.2,0.1);
+\node[right,font=\scriptsize] at (6.2,1.3) {$\Ec$}; \node[right,font=\scriptsize] at (6.2,0.1) {$\Ev$};
+\node[font=\scriptsize] at (1.2,3.8) {$\mathrm p^+$ 区}; \node[font=\scriptsize] at (5.0,3.8) {$\mathrm n^+$ 区};
+\fill (2.0,2.05) circle (2pt);
+\draw[->,thick] (2.15,2.05)--(3.75,2.05);
+\fill (3.9,2.05) circle (2pt);
+\draw[|<->|] (2.78,1.75)--(3.36,1.75); \node[font=\scriptsize,anchor=north] at (3.07,1.7) {$\Delta x$};
+\node[font=\scriptsize,anchor=west,align=left] at (0,0.9) {p 区价带电子\\水平穿过禁带};
+\node at (3.1,-1.1) {(b) 隧道击穿：重掺杂，势垒区很薄};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{热击穿}
+反向电流流过结会发热。如果散热不好，结温升高，反向电流（正比于 $\nit^2$ 或 $\nit$）随温度迅速增大，发热又更多，形成正反馈，最后结温失控而烧毁器件，这叫\textbf{热击穿}。禁带窄、$\nit$ 大的材料（如锗）更容易发生热击穿。
+
+\subsection{怎样判断击穿机理}
+\begin{formula}[label=fml:vb]{击穿机理的判断（硅、锗）}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+击穿电压 & 主要机理 & 温度系数\\\midrule
+$V_B<4\Eg/q$ & 隧道击穿（重掺杂，势垒区薄） & 负：温度升高，$V_B$ 减小\\
+$4\Eg/q<V_B<6\Eg/q$ & 两种机理都有 & 接近零\\
+$V_B>6\Eg/q$ & 雪崩击穿（轻掺杂，势垒区宽） & 正：温度升高，$V_B$ 增大\\\bottomrule
+\end{tabular}
+\end{center}
+硅取 $\Eg=1.12\,\mathrm{eV}$，两个分界约为 $4.5\,\mathrm V$ 和 $6.7\,\mathrm V$。单边突变结的雪崩击穿电压可以用临界电场估算：$V_B\approx\varepsilon_r\varepsilon_0\mathcal E_c^2/(2q\ND)$。
+\end{formula}
+
+\begin{exam}{雪崩击穿电压的估算}\label{ex:pn-vb}
+仍用前面的 $\mathrm p^+\mathrm n$ 硅结，$\ND=10^{15}\,\mathrm{cm^{-3}}$。取临界电场 $\mathcal E_c=3\times10^{5}\,\mathrm{V/cm}$，估算击穿电压和击穿时的耗尽层宽度，并判断击穿机理。
+
+\textbf{解}\quad 单边结击穿时，
+\[ V_B\approx\frac{\varepsilon_r\varepsilon_0\mathcal E_c^2}{2q\ND}=\frac{1.054\times10^{-12}\times(3\times10^5)^2}{2\times1.602\times10^{-19}\times10^{15}}=296\,\mathrm V. \]
+击穿时耗尽层宽度 $X_D=\varepsilon_r\varepsilon_0\mathcal E_c/(q\ND)=1.054\times10^{-12}\times3\times10^5/(1.602\times10^{-4})=1.97\times10^{-3}\,\mathrm{cm}\approx20\,\mu\mathrm m$，用 $X_D=2V_B/\mathcal E_c$ 算结果相同。
+
+$V_B$ 远大于 $6\Eg/q\approx6.7\,\mathrm V$，是\textbf{雪崩击穿}，温度系数为正。前面忽略 $V_D=0.7\,\mathrm V$ 带来的误差只有 0.2\%。耗尽层宽 $20\,\mu\mathrm m$，n 区至少要比这更厚，否则耗尽层先扩展到电极，击穿会提前发生（叫穿通）。若想做成几伏击穿的稳压管，就要把两边都掺得很重，让隧道击穿起主要作用。
+\end{exam}
+
+% =====================================================================
+\section{隧道二极管（补充）}\label{sec:pn-tunnel}\ix{隧道二极管}
+
+\begin{idea}[两边都简并的 pn 结]
+把 p 区和 n 区都掺到简并（\pageref{sec:degenerate}），n 区的费米能级进入导带，p 区的费米能级进入价带。这样的结势垒区极薄，只有 $10\,\mathrm{nm}$ 量级，平衡时 n 区导带底就已经低于 p 区价带顶，两边有一段能量范围彼此重叠。
+
+只要重叠范围里一边有电子、另一边有同样能量的空状态，电子就能直接隧穿过去。这样的 pn 结叫\textbf{隧道二极管}（江崎二极管），它的正向特性和普通二极管完全不同。
+\end{idea}
+
+\paragraph{电流随电压怎样变（刘恩科 6.5 节）}
+平衡时两边费米能级拉平，隧穿过去和过来的电子一样多，电流为零。加很小的正偏，n 区导带里填满电子的部分正对着 p 区价带顶附近空着的状态，电子从 n 区隧穿到 p 区，电流随电压迅速增大；当两部分对得最齐时，电流达到\textbf{峰值} $I_p$（对应峰值电压 $V_p$）。
+
+正偏再增大，n 区导带底升到 p 区价带顶以上，可以对齐的能量范围越来越小，隧道电流反而减小，这一段电流随电压增加而下降，叫\textbf{负阻区}。当两边能带完全错开时，隧道电流消失，电流降到\textbf{谷值} $I_V$（对应谷值电压 $V_V$）；此后普通的扩散电流起主要作用，曲线像普通二极管一样指数上升。
+
+加反偏时，p 区价带里的电子正对着 n 区导带里的空状态，隧道电流随反偏迅速增大，所以隧道二极管反向也很容易导通。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5.2cm,xmin=-0.05,xmax=0.42,ymin=-1.2,ymax=1.35,axis lines=middle,
+  xtick={0.08,0.25},xticklabels={$V_p$,$V_V$},ytick={1},yticklabels={$I_p$},xlabel={$V$},ylabel={$I$},
+  tick label style={font=\scriptsize},label style={font=\small},
+  every axis x label/.style={at={(axis cs:0.42,0)},anchor=west},every axis y label/.style={at={(axis cs:0,1.35)},anchor=south}]
+\addplot[thick,domain=0:0.4,samples=200]{(x/0.08)*exp((1-(x/0.08)^2)/2)+1e-5*exp(x/0.03)};
+\addplot[thick,domain=-0.05:0,samples=40]{-0.6*(exp(-x/0.03)-1)};
+\addplot[thin,dotted] coordinates {(0,0.08) (0.25,0.08)};
+\node[font=\scriptsize,anchor=south] at (axis cs:0.19,0.42) {负阻区};
+\node[font=\scriptsize,anchor=east] at (axis cs:0.36,0.9) {扩散电流};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.005,-0.85) {反向隧道电流};
+\node[font=\scriptsize,anchor=north] at (axis cs:0.25,0.06) {$I_V$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent 曲线是示意图。从峰到谷的一段电流随电压下降，\textbf{微分电阻为负}，加在合适的电路里可以产生振荡。隧道过程本身极快，不受少子扩散和复合的时间限制，所以隧道二极管可以用在微波振荡、高速开关等场合；缺点是工作电压很低（零点几伏），输出功率小。
+
+\begin{warn}[两种隧道现象别混]
+隧道击穿发生在\textbf{反偏}的重掺杂结里，是击穿的一种机理；隧道二极管的特殊之处在\textbf{正偏}的负阻区，它要求两边都简并。两者的共同点是势垒区都很薄，电子从一侧价带水平穿过禁带到另一侧导带（或者反过来）。
+\end{warn}
+
+% =====================================================================
+\section*{本章公式一页纸}\addcontentsline{toc}{section}{本章公式一页纸}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}P{3.4cm}P{8.4cm}r@{}}
+\toprule
+要算的 & 公式 & 页码\\\midrule
+\endhead
+平衡能带 & $\dd\EF/\dd x=0$；$qV_D=E_{\mathrm{Fn}}-E_{\mathrm{Fp}}$ & \pageref{sec:pn-band}\\
+接触电势差 & $V_D=\dfrac{\kT}{q}\ln\dfrac{\ND\NA}{\nit^2}$ & \pageref{sec:pn-vd}\\
+势垒区载流子 & $n(x)=n_{p0}\ee^{qV(x)/\kT}$，$p(x)=p_{p0}\ee^{-qV(x)/\kT}$ & \pageref{sec:pn-carrier}\\
+异质结台阶 & $\Delta\Ec=\chi_1-\chi_2$；$\Delta\Ev=(E_{\mathrm g2}-E_{\mathrm g1})-(\chi_1-\chi_2)$ & \pageref{sec:pn-hetero}\\
+突变结势垒宽度 & $X_D=\sqrt{\dfrac{2\varepsilon_r\varepsilon_0(\NA+\ND)(V_D-V)}{q\NA\ND}}$；单边结把 $\dfrac{\NA+\ND}{\NA\ND}$ 换成 $\dfrac1{\ND}$ & \pageref{sec:pn-depl}\\
+电荷平衡、最大电场 & $\NA x_p=\ND x_n$；$|\mathcal E_m|=\dfrac{q\ND x_n}{\varepsilon_r\varepsilon_0}=\dfrac{2(V_D-V)}{X_D}$ & \pageref{fml:xd}\\
+线性缓变结 & $X_D=\left(\dfrac{12\varepsilon_r\varepsilon_0(V_D-V)}{q\alpha_j}\right)^{1/3}$ & \pageref{fml:linear}\\
+结定律 & $n_p(-x_p)=n_{p0}\ee^{qV/\kT}$，$p_n(x_n)=p_{n0}\ee^{qV/\kT}$ & \pageref{sec:pn-bias}\\
+肖克莱方程 & $J=J_s(\ee^{qV/\kT}-1)$，$J_s=\dfrac{qD_nn_{p0}}{L_n}+\dfrac{qD_pp_{n0}}{L_p}$ & \pageref{sec:pn-iv}\\
+产生、复合电流 & $J_G=\dfrac{q\nit X_D}{2\tau}$；$J_r=J_G\,\ee^{qV/2\kT}$；大注入 $\propto\ee^{qV/2\kT}$ & \pageref{sec:pn-nonideal}\\
+势垒电容 & $C_T=\dfrac{A\varepsilon_r\varepsilon_0}{X_D}$；单边 $\dfrac1{C_T^2}=\dfrac{2(V_D-V)}{qA^2\varepsilon_r\varepsilon_0\ND}$ & \pageref{sec:pn-cap}\\
+扩散电容 & $C_D=\dfrac{Aq^2}{\kT}(n_{p0}L_n+p_{n0}L_p)\ee^{qV/\kT}$ & \pageref{fml:cd}\\
+击穿 & $V_B<4\Eg/q$ 隧道，$>6\Eg/q$ 雪崩；单边 $V_B\approx\dfrac{\varepsilon_r\varepsilon_0\mathcal E_c^2}{2q\ND}$ & \pageref{sec:pn-break}\\
+隧道二极管 & 两边简并；正偏出现峰值 $I_p$、谷值 $I_V$ 和负阻区 & \pageref{sec:pn-tunnel}\\
+\bottomrule
+\end{longtable}}

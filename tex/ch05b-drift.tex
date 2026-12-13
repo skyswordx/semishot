@@ -1,0 +1,853 @@
+% =====================================================================
+% 第 6 章：载流子的漂移、散射与霍尔效应（课件 4-1、4-2 与霍尔效应 6-H）
+% =====================================================================
+\chapter{载流子的漂移、散射与霍尔效应}\label{ch:drift}
+\whereami{6}
+
+\begin{idea}[这一章在整门课里的位置]
+前一章算出了平衡时有多少电子和空穴，这一章接着问：加上电压以后，它们怎样运动，能输送多大的电流。课件把这部分叫作半导体的导电性 \kj{4-1}{1}。答案可以先浓缩成一句话：电流密度等于载流子浓度乘电荷再乘漂移速度，而漂移速度又等于迁移率乘电场，所以电导率 $\sigma=nq\mu_n+pq\mu_p$。浓度上一章已经会算了，这一章的主角是迁移率 $\mu$。
+
+迁移率为什么是有限的？因为载流子在晶体里跑不了多远就要被散射一次，速度方向被打乱，电场只能在两次散射之间给它添一点定向速度。所以本章先讲漂移运动和欧姆定律（\pageref{sec:ohm}起），再讲散射：散射有多频繁用平均自由时间 $\tau$ 来描述，迁移率就是 $\mu=q\tau/m^*$（\pageref{sec:tau}）；散射主要来自电离杂质和晶格振动（\pageref{sec:scatter-mech}），前者随杂质增多而增强，后者随温度升高而增强。有了这两条，迁移率和电阻率怎样随杂质浓度和温度变化（\pageref{sec:mu-NT}，\pageref{sec:rho-NT}）就都能讲清楚。电场很强时迁移率不再是常数，漂移速度会趋于饱和（\pageref{sec:hot}）。
+
+最后一部分是霍尔效应（\pageref{sec:hall}起）：把通电的样品放进磁场，横向会出现一个电压，它的正负告诉我们多子是电子还是空穴，大小给出载流子浓度，再配上电导率就能算出迁移率。实验上测量 $n$、$p$ 和 $\mu$，最常用的就是这个办法。
+\end{idea}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}P{6.0cm}P{3.4cm}P{6.8cm}@{}}
+\toprule
+课件小节 & 本书 & 课件页 \\ \midrule
+4.1 漂移运动、迁移率和电导率 & \pageref{sec:ohm}～\pageref{sec:conductivity} & \kj{4-1}{2}～\kj{4-1}{11}\\
+4.2.1 载流子散射的概念 & \pageref{sec:scatter-concept} & \kj{4-1}{15}～\kj{4-1}{19}\\
+4.2.2 散射几率、平均自由时间与迁移率 & \pageref{sec:tau} & \kj{4-1}{21}～\kj{4-1}{25}，\kj{4-2}{2}～\kj{4-2}{4}\\
+4.2.3 主要散射机构、其他散射 & \pageref{sec:scatter-mech} & \kj{4-1}{27}～\kj{4-1}{44}\\
+4.3 迁移率与杂质浓度和温度的关系 & \pageref{sec:mu-NT} & \kj{4-2}{5}～\kj{4-2}{10}\\
+4.4 电阻率与杂质浓度和温度的关系 & \pageref{sec:rho-NT} & \kj{4-2}{12}～\kj{4-2}{21}\\
+4.4 特殊情形：强电场下的输运 & \pageref{sec:hot} & \kj{4-2}{22}～\kj{4-2}{24}\\
+霍尔效应 6.1～6.3 & \pageref{sec:hall}～\pageref{sec:hall-two} & \kj{6-H}{2}～\kj{6-H}{16}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warn}[记号]
+课件里电场和能量都写成 $E$，本书和第零章一样把电场写成花体的 $\mathcal E$，以免和能量混淆。电导有效质量课件 4-1 写作 $m_{nc}^*$ \kj{4-1}{24}，课件 4-2 写作 $m_c$ \kj{4-2}{4}，本书统一写成 $m_{\mathrm c}$，与第~\ref{ch:mass}~章（\pageref{fml:mass-avg}）一致。本章的 $\tau$ 按课件指平均自由时间，和第~\ref{ch:noneq}~章的非平衡载流子寿命 $\tau$ 不是一回事，那一章提到它时写作 $\tau_m$。霍尔效应一节按课件用国际单位制（m、T、C），其余各节浓度用 $\mathrm{cm^{-3}}$，换算时要小心。
+\end{warn}
+
+% =====================================================================
+\section{欧姆定律的微分形式}\label{sec:ohm}\ix{欧姆定律微分形式}
+
+\begin{idea}[把 $V=RI$ 改写成每一点都成立的形式]
+中学学的欧姆定律 $V=RI$ 说的是整段导体：两端电压多大，流过的电流就多大。可是半导体里各处的掺杂和电场都可能不同，我们更想知道的是\textbf{某一点}的电流和这一点的电场有什么关系。办法是把电流摊到截面上变成电流密度 $J$，把电压摊到长度上变成电场 $\mathcal E$，于是 $V=RI$ 就变成了 $J=\sigma\mathcal E$。这里的电导率 $\sigma$ 只和材料本身有关，与样品的长短粗细无关。
+\end{idea}
+
+\subsection[从 V=RI 到 J 与电场成正比]{从 $V=RI$ 到 $J=\sigma\mathcal E$ \kj{4-1}{3}}
+取一段长 $L$、截面积 $S$ 的均匀导体，两端加电压 $V$。导体的电阻和长度成正比、和截面积成反比，比例系数就是材料的电阻率 $\rho$，即 $R=\rho L/S$，代进欧姆定律得 $V=\rho\dfrac LS I$。为了描述电流在导体里怎样分布，引入电流密度 $J=I/S$，也就是单位时间穿过单位截面积的电量；均匀导体内的电场则是 $|\mathcal E|=V/L$。把这两个式子代进去，就得到
+\[ J=\frac IS=\frac1\rho\,\frac VL=\sigma\mathcal E,\qquad \sigma=\frac1\rho . \]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw (0,0) ellipse (0.35 and 0.8);
+\draw (0,0.8)--(4,0.8); \draw (0,-0.8)--(4,-0.8);
+\draw (4,0.8) arc (90:-90:0.35 and 0.8);
+\draw[dashed] (4,0.8) arc (90:270:0.35 and 0.8);
+\node at (0,0) {$S$};
+\draw[->,thick] (4.6,0)--(5.5,0) node[right]{$I$};
+\draw[<->] (0,-1.15)--(4,-1.15) node[midway,below]{$L$};
+\draw[<->] (0,1.15)--(4,1.15) node[midway,above]{$V$};
+\draw[->] (1.2,0.2)--(2.8,0.2) node[midway,above,font=\scriptsize]{$\mathcal E=V/L$};
+\node[font=\scriptsize,align=left,anchor=west] at (6.5,0) {$R=\rho L/S$，$J=I/S$\\$V=RI\ \Longrightarrow\ J=\sigma\mathcal E$};
+\end{tikzpicture}
+\end{center}
+
+\begin{formula}[label=fml:ohm]{欧姆定律的微分形式 \kj{4-1}{3}\kj{4-1}{4}}
+\[ \bm J=\sigma\bm{\mathcal E},\qquad \sigma=\frac1\rho . \]
+$\sigma$ 是\textbf{电导率}，单位 $\mathrm{S/cm}=(\Omega\cdot\mathrm{cm})^{-1}$；$\rho$ 是电阻率，单位 $\Omega\cdot\mathrm{cm}$。这个关系对导体里的每一点都成立，所以叫微分形式。课件在这里就点明，$\sigma$ 由两样东西决定：载流子浓度和载流子迁移率 \kj{4-1}{4}。
+\end{formula}
+
+% =====================================================================
+\section{漂移速度和迁移率}\label{sec:mobility}\ix{漂移与迁移率}
+
+\begin{idea}[漂移速度和电场成正比]
+没有电场时，载流子也在不停地乱跑，这是热运动，但朝各个方向跑的机会相同，平均下来没有净移动，所以没有电流。加上电场以后，载流子在乱跑之外叠加了一个顺着电场力方向的平均速度，这就是\textbf{漂移速度} $\bar v_d$，这种在外加电场作用下的定向运动叫\textbf{漂移运动} \kj{4-1}{5}。电场不太强时，漂移速度和电场成正比，比例系数就是迁移率。
+\end{idea}
+
+\subsection[电流密度与漂移速度]{电流密度与漂移速度 \kj{4-1}{5}}
+设电子浓度为 $n$，平均漂移速度为 $\bar v_d$。在 $\Delta t$ 时间内能穿过截面 $S$ 的电子，都在截面后方 $\bar v_d\Delta t$ 的距离以内，也就是体积 $\bar v_d\Delta t\,S$ 里的那些，一共 $n\bar v_d\Delta t\,S$ 个，每个带电 $-q$。除以 $\Delta t$ 得到电流，再除以 $S$ 得到电流密度：
+\[ I=\frac{(\bar v_d\Delta t\,S)\,n\,(-q)}{\Delta t}=(-q)n\bar v_dS,\qquad J=(-q)n\bar v_d . \]
+负号只说明电子的漂移方向和电流方向相反。
+
+漂移速度又是从哪里来的？电场给电子的力大小是 $q\mathcal E$，按有效质量的牛顿定律（\pageref{sec:accel}），电子的加速度为 $a=q\mathcal E/\men$。如果一直不受干扰，速度会随时间线性增长，$v_d(t)=at$。下一节会看到，正是散射让它不能无限增长，平均下来得到一个稳定的、与电场成正比的漂移速度，$\bar v_d\propto\mathcal E$。
+
+\begin{formula}[label=fml:drift]{漂移速度与迁移率 \kj{4-1}{5}\kj{4-1}{6}}
+\[ |\bar v_d|=\mu|\mathcal E|,\qquad J=nq|\bar v_d|=nq\mu|\mathcal E|=\sigma|\mathcal E|\quad\Longrightarrow\quad \sigma=nq\mu . \]
+\textbf{迁移率} $\mu$ 是单位电场作用下载流子获得的平均漂移速度，反映了载流子在电场作用下的输运能力；单位是 $\mathrm{cm^2/(V\cdot s)}$，课件约定它\textbf{取正值} \kj{4-1}{5}，方向另外考虑：电子的漂移速度与电场反向，空穴的与电场同向，即 $\bar v_{dn}=-\mu_n\mathcal E$，$\bar v_{dp}=\mu_p\mathcal E$。
+\end{formula}
+
+\subsection[电子和空穴的迁移率不同]{电子和空穴的迁移率不同 \kj{4-1}{6}}
+导电的电子在导带里，它们已经脱离了共价键，可以在半导体中自由运动；导电的空穴在价带里，空穴电流实际上代表的是共价键上的电子在价键之间运动时所产生的电流。两者所在的能带不同，有效质量和所受的散射也不同，所以在相同电场作用下，电子和空穴的迁移率不同，常见材料里都是 $\mu_n>\mu_p$（见\pageref{tab:mu300}的表）。
+
+\subsection[漂移速度与电场的实测关系]{漂移速度与电场的实测关系 \kj{4-1}{7}}
+课件给出了高纯 Si、GaAs 和 Ge 中漂移速度随电场变化的实测曲线。下图按常用的经验公式画出其中三条，横纵坐标都是对数。电场较弱时曲线是斜率为 1 的直线，也就是 $\bar v_d=\mu\mathcal E$，$\mu$ 是常数；电场到 $10^3\sim10^4\,\mathrm{V/cm}$ 以后曲线弯下来，最后趋于饱和，饱和速度约 $10^7\,\mathrm{cm/s}$；GaAs 的电子曲线还先冲到一个峰再往下掉。这些强电场现象放到\pageref{sec:hot}再讲，在那之前我们只讨论弱电场，迁移率是常数。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=10cm,height=6.2cm,xmin=1e2,xmax=2e5,ymin=1e5,ymax=1e8,
+  xlabel={电场 $\mathcal E$（V/cm）},ylabel={漂移速度 $\bar v_d$（cm/s）},
+  legend style={font=\scriptsize,draw=none,at={(0.02,0.98)},anchor=north west,fill=none},
+  label style={font=\small},tick label style={font=\scriptsize}]
+\addplot[thick,domain=2:5.3,samples=80] ({10^x},{8000*10^x/(1+(10^x/4000)^4)+1e7*(10^x/4000)^4/(1+(10^x/4000)^4)});
+\addlegendentry{GaAs 电子}
+\addplot[thick,dashed,domain=2:5.3,samples=60] ({10^x},{1350*10^x/sqrt(1+(1350*10^x/1e7)^2)});
+\addlegendentry{Si 电子}
+\addplot[thick,densely dotted,domain=2:5.3,samples=60] ({10^x},{480*10^x/(1+480*10^x/8.4e6)});
+\addlegendentry{Si 空穴}
+\end{loglogaxis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：300 K 时漂移速度与电场的关系（示意，按常用经验公式画，形状与课件 \kj{4-1}{7} 的实测曲线一致）。弱场段斜率为 1，对应 $\bar v_d=\mu\mathcal E$；强场段趋于饱和。}
+
+% =====================================================================
+\section{半导体的电导率和电阻率}\label{sec:conductivity}\ix{电导率}\ix{电阻率}
+
+半导体和金属不同，里面有电子和空穴两种载流子，它们的浓度 $n$、$p$ 都随温度和掺杂浓度变化，所以电导率也随掺杂浓度和温度变化 \kj{4-1}{8}。在电场中，电子逆着电场漂移，但它带负电，所以电子电流顺着电场；空穴顺着电场漂移，电流也顺着电场。两股电流方向相同，直接相加：
+\[ J=J_n+J_p=(nq\mu_n+pq\mu_p)|\mathcal E| . \]
+和 $J=\sigma|\mathcal E|$ 比较，就得到半导体的电导率。
+
+\begin{formula}[label=fml:sigma-np]{半导体的电导率与电阻率 \kj{4-1}{8}\kj{4-1}{9}}
+\zhongdian{电导率 $\sigma=nq\mu_n+pq\mu_p$ 与 n 型、p 型、本征的电阻率}
+\[ \sigma=nq\mu_n+pq\mu_p,\qquad \rho=\frac1\sigma=\frac1{nq\mu_n+pq\mu_p}. \]
+\[ \text{强 n 型（}n\gg p\text{）：}\ \rho\approx\frac1{nq\mu_n};\qquad
+\text{强 p 型（}p\gg n\text{）：}\ \rho\approx\frac1{pq\mu_p}; \]
+\[ \text{本征（}n=p=\nit\text{）：}\ \rho_i=\frac1{\nit q(\mu_n+\mu_p)}. \]
+电阻率由载流子浓度和迁移率共同决定，而这两者又都与杂质浓度和温度有关 \kj{4-1}{9}，这就是后面几节要分别讨论的内容。
+\end{formula}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\phantomsection\label{tab:mu300}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+材料（300 K，高纯） & $\mu_n$（$\mathrm{cm^2/(V\cdot s)}$） & $\mu_p$（$\mathrm{cm^2/(V\cdot s)}$） & 出处\\\midrule
+Ge & 3900 & 1900 & \kj{4-1}{10}\kj{4-2}{8}\\
+Si & 1350 & 500 & \kj{4-1}{10}\kj{4-2}{8}\\
+GaAs & 8000 & 100～300（4-1），400（4-2） & \kj{4-1}{10}\kj{4-2}{8}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warn}[迁移率取哪个数]
+两份课件给的 GaAs 空穴迁移率不同，课件 4-1 写 100～300，课件 4-2 写 400。硅的空穴迁移率课件写 500，而本书第~\ref{ch:noneq}~章和刘恩科《半导体物理学》常用 480。这些都是典型值，而且迁移率还随杂质浓度和温度变化 \kj{4-1}{10}，做题时\textbf{以题目给的数为准}。
+\end{warn}
+
+\begin{exam}{n 型硅的电阻率}\label{ex:rho}
+室温硅掺磷 $\ND=10^{16}\,\mathrm{cm^{-3}}$，取 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$。求电阻率。
+
+\textbf{解}\quad 室温下杂质强电离，$n_0=\ND$，而 $p_0=\nit^2/\ND\approx2\times10^4\,\mathrm{cm^{-3}}$ 可以忽略，所以
+$\rho=\dfrac1{nq\mu_n}=\dfrac1{10^{16}\times1.602\times10^{-19}\times1350}=0.46\,\Omega\cdot\mathrm{cm}$。
+实际上 $10^{16}$ 的掺杂已经让电离杂质散射把 $\mu_n$ 降到 1100～1200 左右（\pageref{fig:mu-N}），电阻率约为 $0.5\,\Omega\cdot\mathrm{cm}$。
+\end{exam}
+
+\begin{exam}{补偿硅中的漂移电流（总复习课件第 47 页的例题）}\label{ex:drift-comp}
+$T=300\,\mathrm K$ 时，硅中掺有 $\NA=10^{14}\,\mathrm{cm^{-3}}$、$\ND=10^{15}\,\mathrm{cm^{-3}}$，电子迁移率 $\mu_n=1350$，空穴迁移率 $\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$。外加电场 $\mathcal E=35\,\mathrm{V/cm}$，求漂移电流密度。
+
+\textbf{解}\quad 施主多于受主，是 n 型补偿材料。室温下杂质全部电离，受主先把施主的电子吃掉一部分，剩下的才是导带电子（\pageref{sec:compensated}）：
+$n_0=\ND-\NA=9\times10^{14}\,\mathrm{cm^{-3}}$，$p_0=\nit^2/n_0=(1.5\times10^{10})^2/9\times10^{14}=2.5\times10^5\,\mathrm{cm^{-3}}$，空穴可以忽略。于是
+\[ J=q(n_0\mu_n+p_0\mu_p)\mathcal E\approx1.602\times10^{-19}\times9\times10^{14}\times1350\times35=6.81\,\mathrm{A/cm^2}. \]
+题目直接给了迁移率，就照用；严格说补偿材料的迁移率由 $\ND+\NA$ 决定（\pageref{sec:mu-NT}），这里两者只差 10\%，影响不大。
+\end{exam}
+
+% =====================================================================
+\section{载流子散射的概念}\label{sec:scatter-concept}\ix{散射}
+
+\begin{idea}[完美晶体里电子不会被撞]
+直觉上会以为电子是撞在原子上才被挡住的，其实不然。电子在晶体里是布洛赫波，在严格周期性的势场里可以畅通无阻地传播，排得整整齐齐的原子并不散射它。真正让电子改变状态的，是一切\textbf{偏离理想周期性}的东西：电离杂质的库仑场、原子的热振动、中性杂质、位错、合金里原子的无序排列等等。它们在周期势场上叠加了一个附加的微扰势 $\Delta V$，电子遇到它就从一个状态跳到另一个状态 \kj{4-1}{17}\kj{4-1}{28}。
+\end{idea}
+
+\subsection[漂移速度为什么不会无限增大]{漂移速度为什么不会无限增大 \kj{4-1}{15}\kj{4-1}{16}}
+载流子在电场作用下做加速运动，那么漂移速度会不会越来越大，使 $J=nq\bar v_d$ 也不断增大呢？实验告诉我们 $J=\sigma|\mathcal E|$，恒定电场下电流是恒定的，所以答案是否定的。原因在于载流子在运动过程中不断受到散射，课件列出的散射机构有电离杂质散射、晶格振动散射、中性杂质散射、位错散射、合金散射和等同能谷间散射 \kj{4-1}{15}。
+
+课件还从另一个角度提出了这个问题 \kj{4-1}{16}。设想一块理想的半导体，在 $T=0\,\mathrm K$ 时加上外力 $F$，电子会怎样运动？按 $a=F/\men$，似乎应当匀加速；可是电子的波矢 $k$ 随时间均匀增加，走到布里渊区边界后又从另一侧回来，速度随之周期性变化，这叫\textbf{布洛赫振荡}\ix{布洛赫振荡}（第~\ref{ch:mass}~章，\pageref{sec:accel}）。实际上布洛赫振荡也很难发生，原因还是散射：电子还没走完一个周期就已经被散射了很多次。不满的能带之所以能导电，是因为有外电场时电子的分布偏向一边，$\sum v(k)\neq0$。
+
+\subsection[散射与速度]{散射与速度 \kj{4-1}{17}}
+载流子与其他粒子发生弹性或非弹性碰撞，碰撞后速度的大小和方向都会改变。用波的语言来说，电子是布洛赫波，周期性势场在某处受到破坏时，电子受到附加势场的作用而被散射，波矢 $\kv$ 发生变化，能量 $E$ 也可能随之改变：原来处于 $\kv$ 态、以 $v(\kv)$ 运动的电子，变为处于 $\kv'$ 态、以 $v(\kv')$ 运动。所以载流子的运动归结为两部分：\textbf{定向运动和散射}。
+
+\subsection[有电场时：一边漂移一边散射]{有电场时：一边漂移一边散射 \kj{4-1}{18}\kj{4-1}{19}}
+没有外电场时，载流子做无规则的热运动，每次散射后方向都是随机的，走了很长的路，净位移却在零附近。有外电场时，一方面载流子沿电场力方向做定向运动，另一方面仍不断遭到散射，运动方向不断改变。在电场力和散射的双重作用下，载流子以一定的平均速度沿力的方向漂移，形成电流，而且恒定电场下电流密度是恒定的。下图画的是同一个电子在两种情况下的轨迹。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=0.9cm,y=0.9cm]
+\begin{scope}
+\draw[thin,gray] (-1,-1.5) rectangle (2.6,2);
+\draw[thick] (0,0)--(0.8,0.5)--(0.3,1.2)--(1.1,1.4)--(1.5,0.6)--(0.9,0.1)--(1.6,-0.5)--(0.8,-0.9)--(0.4,-0.2)--(1.0,0.3);
+\fill (0,0) circle (2pt); \draw[fill=white] (1.0,0.3) circle (2pt);
+\node at (0.8,-1.9) {无外加电场：净位移约为零};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[thin,gray] (-3.2,-1.5) rectangle (1.6,2);
+\draw[thick] (0,0)--(0.45,0.5)--(-0.4,1.2)--(0.05,1.4)--(0.1,0.6)--(-0.85,0.1)--(-0.5,-0.5)--(-1.65,-0.9)--(-2.4,-0.2)--(-2.15,0.3);
+\fill (0,0) circle (2pt); \draw[fill=white] (-2.15,0.3) circle (2pt);
+\draw[->,thick] (-1.4,2.35)--(0.4,2.35) node[right]{$\mathcal E$};
+\draw[->,dashed] (0,-1.15)--(-2.15,-1.15) node[midway,below,font=\scriptsize]{电子的净漂移};
+\node at (-0.8,-1.9) {有外加电场：逆着电场净漂移};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：实心点是起点，空心圈是终点。两段轨迹的散射次数和每段的随机方向相同，右边每一段都被电场往左推了一点，积累起来就是漂移。}
+
+% =====================================================================
+\section{散射几率、平均自由时间与迁移率}\label{sec:tau}\ix{平均自由时间}\ix{散射几率}
+
+\begin{idea}[迁移率等于电场能加速的时间乘上单位力产生的加速度]
+电场在两次散射之间给载流子加速，散射以后定向速度又被打乱，重新从零开始积累。所以一个载流子能攒下多少定向速度，取决于它平均能自由飞多久，这段时间就是平均自由时间 $\tau$。加速度是 $q\mathcal E/m^*$，乘上 $\tau$ 就是漂移速度 $q\mathcal E\tau/m^*$，于是 $\mu=q\tau/m^*$。\textbf{散射越少（$\tau$ 越长）、有效质量越小，迁移率就越大。}
+\end{idea}
+
+\subsection[两个衡量散射的量]{两个衡量散射的量 \kj{4-1}{21}}
+载流子在连续两次散射之间自由运动的平均路程叫\textbf{平均自由程}，平均时间叫\textbf{平均自由时间}。描述散射强弱的量是\textbf{散射几率} $P$，即单位时间内一个电子受到散射的次数，单位 $\mathrm{s^{-1}}$。两者的关系要通过下面的推导得到。
+
+\subsection[未受散射的电子数与平均自由时间]{未受散射的电子数与平均自由时间（可抄）\kj{4-1}{22}}
+设 $t=0$ 时有 $N_0$ 个电子以速度 $v$ 沿某方向运动，$N(t)$ 是到 $t$ 时刻为止还没有受到散射的电子数。在 $t\to t+\dd t$ 内被散射的电子数，等于 $t$ 时刻未散射的电子数乘散射几率再乘 $\dd t$，它也就是这段时间里未散射电子数的减少量：
+\[ N(t)P\dd t=N(t)-N(t+\dd t)=-\frac{\dd N(t)}{\dd t}\dd t\quad\Longrightarrow\quad N(t)=N_0\exp(-Pt). \]
+在 $t\to t+\dd t$ 内受到散射的 $N(t)P\dd t$ 个电子，每个都自由运动了 $t$ 这么久。把所有电子的自由时间加起来再除以总数，就是\textbf{平均自由时间}（也叫弛豫时间）：
+\[ \tau=\frac1{N_0}\int_0^\infty t\,N(t)P\dd t=\frac1{N_0}\int_0^\infty t\times N_0\exp(-Pt)\times P\dd t=\frac1P . \]
+于是 $N(t)=N_0\exp(-t/\tau)$。这和第~\ref{ch:noneq}~章非平衡载流子寿命的推导（\pageref{sec:lifetime}）在数学上完全一样，只是那里数的是还没复合的载流子，这里数的是还没散射的电子。
+
+$\tau$ 的物理意义是这样的：载流子的自由时间有一个统计分布，但简单地可以认为所有电子都从 $t=0$ 开始被加速，自由地运动，平均来说到 $t=\tau$ 时受到一次散射 \kj{4-1}{23}。
+
+\subsection[平均漂移速度与迁移率]{平均漂移速度与迁移率（可抄）\kj{4-1}{23}\kj{4-2}{2}}
+设 $t=0$ 时电子刚受到一次散射，初速度为 $v_0$，之后在电场中加速，经过时间 $t$ 后再次受到散射。散射前的速度是
+\[ v(t)=v_0-\frac{q}{\men}\mathcal Et . \]
+速度是自由时间的函数，各个电子的自由时间不同，所以要对所有电子求平均。散射后的初速度朝向随机，$\langle v_0\rangle=0$；在 $t\to t+\dd t$ 内受到散射的电子有 $\dd N=N_0\exp(-t/\tau)P\dd t$ 个，它们的速度都是 $v(t)$，加起来再除以 $N_0$：
+\[ \bar v_d=\frac1{N_0}\int_0^\infty v(t)\,N(t)P\dd t
+=\int_0^\infty\Big(-\frac{q}{\men}\mathcal Et\Big)\exp\Big(-\frac t\tau\Big)\frac1\tau\dd t=-\frac{q\mathcal E}{\men}\tau_n . \]
+最后一步用了 $\int_0^\infty t\,\ee^{-t/\tau}\dd t/\tau=\tau$。结果正好是加速度 $a=q\mathcal E/\men$ 乘上 $\tau$，和前面直觉框里的估计一致。
+
+\begin{formula}[label=fml:tau-mu]{迁移率与平均自由时间 \kj{4-1}{24}\kj{4-2}{2}}
+\zhongdian{迁移率与平均自由时间、有效质量的关系 $\mu=q\tau/m^*$}
+\[ \tau=\frac1P,\qquad \bar v_d=-\frac{q\mathcal E}{\men}\tau_n,\qquad
+\mu_n=\frac{q\tau_n}{\men},\qquad \mu_p=\frac{q\tau_p}{\mep}. \]
+载流子的迁移率除了与载流子本身的性质 $q/m^*$ 有关以外，还\textbf{与它所受散射的平均自由时间 $\tau$ 成正比} \kj{4-2}{2}。散射越强，$P$ 越大，$\tau$ 越短，迁移率越低。
+\end{formula}
+
+\subsection[各向异性：电导有效质量]{各向异性：电导有效质量 \kj{4-1}{24}\kj{4-2}{3}\kj{4-2}{4}}\label{sec:mc}\ix{电导有效质量}
+上面假设有效质量各向同性。可是 Si、Ge 的 $\men$、$\mep$ 是各向异性的，沿不同晶向 $\men$ 不同。以硅为例，导带极值有六个，等能面是旋转椭球（\pageref{sec:ellipsoid}），长轴方向的有效质量是 $m_l$，短轴方向是 $m_t$。设电场沿 $x$ 轴，六个能谷可以分成三对：$[100]$ 方向的两个能谷，$x$ 方向正好是长轴，迁移率 $\mu_1=q\tau_n/m_l$；$[010]$ 和 $[001]$ 方向的四个能谷，$x$ 方向是短轴，迁移率 $\mu_2=\mu_3=q\tau_n/m_t$。
+
+设电子浓度为 $n$，每个能谷里单位体积有 $n/6$ 个电子，总电流密度是三对能谷的贡献之和：
+\[ J_x=2\times\frac n6q\mu_1\mathcal E_x+2\times\frac n6q\mu_2\mathcal E_x+2\times\frac n6q\mu_3\mathcal E_x=\frac13nq(\mu_1+\mu_2+\mu_3)\mathcal E_x=nq\mu_c\mathcal E_x . \]
+电场沿 $y$ 或 $z$ 方向时，同样的计算给出同样的结果，所以立方晶体的电导率仍然是各向同性的 \kj{4-1}{24}。仿照 $\mu=q\tau/m^*$，令 $\mu_c=q\tau_n/m_{\mathrm c}$，就定义出了电导有效质量。
+
+\begin{formula}[label=fml:mc]{电导迁移率与电导有效质量 \kj{4-2}{4}}
+\[ \mu_c=\frac13(\mu_1+\mu_2+\mu_3),\qquad \mu_c=\frac{q\tau_n}{m_{\mathrm c}},\qquad
+\frac1{m_{\mathrm c}}=\frac13\Big(\frac1{m_l}+\frac2{m_t}\Big). \]
+$\mu_c$ 叫\textbf{电导迁移率}，$m_{\mathrm c}$ 叫\textbf{电导有效质量}，算迁移率时用它，算态密度时则用状态密度有效质量（\pageref{fml:mass-avg}）。注意平均的是 $1/m$，不是 $m$。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,x=0.8cm,y=0.8cm]
+\draw[->] (-2.4,0)--(2.6,0) node[right]{$y$};
+\draw[->] (0,-2.2)--(0,2.4) node[above]{$z$};
+\draw[->] (0.9,0.6)--(-1.6,-1.07) node[below left]{$x$};
+\foreach \p in {(1.5,0),(-1.5,0)} \draw[fill=gray!35] \p ellipse (0.55 and 0.22);
+\foreach \p in {(0,1.4),(0,-1.4)} \draw[fill=gray!35] \p ellipse (0.22 and 0.5);
+\draw[fill=gray!35,rotate around={33.7:(-0.95,-0.63)}] (-0.95,-0.63) ellipse (0.55 and 0.2);
+\draw[fill=gray!35,rotate around={33.7:(0.75,0.5)}] (0.75,0.5) ellipse (0.5 and 0.18);
+\node[align=left,anchor=west] at (3.2,0.4) {沿 $x$ 加电场：\\$[100]$ 两谷沿 $x$ 是长轴，用 $m_l$\\其余四谷沿 $x$ 是短轴，用 $m_t$\\平均：$\dfrac1{m_{\mathrm c}}=\dfrac13\Big(\dfrac1{m_l}+\dfrac2{m_t}\Big)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{exam}{硅的电导有效质量、平均自由时间和平均自由程}\label{ex:mc}
+硅的 $m_l=0.98m_0$，$m_t=0.19m_0$，300 K 时 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$。求 $m_{\mathrm c}$、电子的平均自由时间；若热运动速度取课件给的 $10^7\,\mathrm{cm/s}$ \kj{4-2}{22}，估算平均自由程。
+
+\textbf{解}\quad 电导有效质量
+$\dfrac{m_0}{m_{\mathrm c}}=\dfrac13\Big(\dfrac1{0.98}+\dfrac2{0.19}\Big)=\dfrac13(1.020+10.53)=3.85$，所以 $m_{\mathrm c}=0.26m_0$。
+
+由 $\mu_n=q\tau_n/m_{\mathrm c}$ 得 $\tau_n=\mu_nm_{\mathrm c}/q$。迁移率要换成国际单位，$1350\,\mathrm{cm^2/(V\cdot s)}=0.135\,\mathrm{m^2/(V\cdot s)}$，于是
+\[ \tau_n=\frac{0.135\times0.26\times9.109\times10^{-31}}{1.602\times10^{-19}}=2.0\times10^{-13}\,\mathrm s . \]
+也就是说，电子每秒要被散射约 $5\times10^{12}$ 次。平均自由程约为 $10^5\,\mathrm{m/s}\times2.0\times10^{-13}\,\mathrm s=2\times10^{-8}\,\mathrm m=20\,\mathrm{nm}$，相当于三四十个晶格常数（$a=0.543\,\mathrm{nm}$），这也印证了电子并不是每碰到一个原子就被散射一次。
+\end{exam}
+
+% =====================================================================
+\section{半导体的主要散射机构}\label{sec:scatter-mech}\ix{散射}
+
+下面按课件的顺序讲散射机构 \kj{4-1}{27}。最主要的是电离杂质散射和晶格振动散射，其余几种只在特定条件下才重要。下面先分别讲清每一种的起因，再写出它的散射几率怎样随温度和杂质浓度变化，后者正是下一节分析迁移率要用的。
+
+\subsection[电离杂质散射]{电离杂质散射 \kj{4-1}{28}\kj{4-1}{29}}\label{sec:ion-scatter}\ix{电离杂质散射}
+施主电离以后带正电，受主电离以后带负电，它们在周围产生一个附加的库仑场。载流子运动到电离杂质附近时，在库仑力的作用下改变运动方向，就像彗星掠过太阳时轨道被弯折一样。电子被正电中心吸引，绕着它拐弯；空穴被排斥，从旁边偏开（下图）。库仑散射前后载流子的能量不变，是\textbf{弹性散射}。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[thick] (0,0) circle (0.22); \node at (0,0) {$+$};
+\node[font=\scriptsize,below=4pt] at (0,-0.25) {电离施主};
+\draw[thick,->] (-3,1.3) .. controls (-0.5,0.9) and (0.2,0.9) .. (0.35,0.3) .. controls (0.5,-0.3) and (0.1,-0.9) .. (-1.6,-1.8);
+\node[font=\scriptsize,anchor=east] at (-3,1.3) {电子（被吸引）};
+\draw[thick,dashed,->] (3,-1.0) .. controls (1.2,-0.7) and (0.9,-0.6) .. (0.8,0.0) .. controls (0.7,0.6) and (1.2,1.4) .. (2.4,2.0);
+\node[font=\scriptsize,anchor=west] at (3,-1.0) {空穴（被排斥）};
+\end{tikzpicture}
+\end{center}
+
+两个因素决定散射的强弱。第一，电离杂质浓度 $N_i$ 越大，载流子遇到杂质的机会越多，散射几率越大。第二，温度越高，载流子的平均热运动速度越大，能很快地掠过杂质离子，受库仑力作用的时间短，偏转小，不容易被散射，散射几率反而越小。
+
+\begin{formula}[label=fml:ion-scatter]{电离杂质散射 \kj{4-1}{29}}
+\[ P_i\propto N_iT^{-3/2},\qquad \tau_i\propto\frac{T^{3/2}}{N_i},\qquad \mu_i\propto\frac{T^{3/2}}{N_i}. \]
+杂质越多，迁移率越低；温度越高，电离杂质散射越弱。$N_i$ 是\textbf{全部电离杂质}的浓度，补偿材料里是 $\ND+\NA$（\pageref{sec:mu-NT}）。
+\end{formula}
+
+\subsection[晶格振动散射]{晶格振动散射 \kj{4-1}{30}～\kj{4-1}{40}}\label{sec:lattice-scatter}\ix{晶格散射}\ix{声子}
+
+\begin{idea}[原子的热振动让周期势场起伏]
+温度不为零时，晶格中的原子都在平衡位置附近振动。这些振动不是各自乱来的，相邻原子的振动之间有固定的位相关系，整体上是一列列在晶体中传播的波，叫\textbf{格波}。格波让原子间距时疏时密，周期势场跟着起伏，电子就会被散射。温度越高，振动越剧烈，这种散射越强，所以晶格振动散射是高温下迁移率下降的主要原因。课件也把它叫格波散射或声子散射。
+\end{idea}
+
+\paragraph{格波的种类}\kj{4-1}{30}\kj{4-1}{32}
+对于同一个波矢 $q$，格波有三种振动形式：一个纵波 L（原子沿传播方向振动）和两个横波 T$_1$、T$_2$（原子垂直于传播方向振动）。如果一个原胞里有两个原子，那么同一种振动（$q$ 相同）中相邻两个原子还有两种振动方式：同向振动和反向振动。同向振动时整个原胞一起动，描述的是不同原胞之间的相对运动，频率低，叫\textbf{声学波}；反向振动描述的是同一原胞内各原子之间的相对运动，频率高，叫\textbf{光学波} \kj{4-1}{31}\kj{4-1}{32}。
+
+数一数格波的支数：每个原胞里有 1 个原子时，有 3 支声学波，没有光学波；有 2 个原子时，有 3 支声学波和 3 支光学波；有 $n$ 个原子时，有 3 支声学波和 $3(n-1)$ 支光学波，一共 $3n$ 支 \kj{4-1}{32}。Si、Ge 和 GaAs 的原胞里都是 2 个原子（第~\ref{ch:crystal}~章），所以各有横声学波 TA、纵声学波 LA、横光学波 TO 和纵光学波 LO（横波各两支）。
+
+\paragraph{声子}\kj{4-1}{32}\kj{4-1}{34}
+频率为 $\omega_a$ 的格波，能量是量子化的，只能取 $\big(n+\frac12\big)\hbar\omega_a$。能量为 $\big(n+\frac12\big)\hbar\omega_a$ 的格波，可以描述成有 $n$ 个属于这一格波的\textbf{声子}；格波能量减少一个 $\hbar\omega_a$ 叫湮灭一个声子，增加一个 $\hbar\omega_a$ 叫产生一个声子。声子可以看成一种准粒子，既有能量 $\hbar\omega_a$，又有动量 $\hbar\bm q$。按统计物理，温度为 $T$ 时，频率为 $\omega_a$ 的格波平均有
+\[ \bar n=\frac1{\exp(\hbar\omega_a/\kT)-1},\qquad \bar E=\bar n\hbar\omega_a=\frac{\hbar\omega_a}{\exp(\hbar\omega_a/\kT)-1} \]
+个声子和这么多的平均能量 \kj{4-1}{33}（这里没有算零点能 $\frac12\hbar\omega_a$）。温度升高，$\bar n$ 增大，可供散射的声子就多了。
+
+这样一来，载流子受晶格振动的散射，就可以看成\textbf{电子和声子的碰撞}，碰撞的结果是电子吸收或放出一个声子 \kj{4-1}{34}。
+
+\paragraph{守恒定律}\kj{4-1}{35}\kj{4-1}{36}
+碰撞要满足能量守恒和动量守恒。设散射前电子的波矢为 $\kv$、能量为 $E$，散射后为 $\kv'$、$E'$，只涉及一个声子时
+\[ E'-E=\pm\hbar\omega_a,\qquad \hbar\kv'-\hbar\kv=\pm\hbar\bm q , \]
+正号表示吸收一个声子，负号表示放出一个声子。如果散射前后电子波矢的大小近似相等，$\kv$、$\kv'$、$\bm q$ 构成一个等腰三角形（下图右），设 $\kv$ 与 $\kv'$ 的夹角为 $\theta$，就有 $q=2k\sin(\theta/2)$；对声学波，$E'-E=\hbar\omega_a=\hbar uq$，$u$ 是声速。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize]
+\begin{scope}
+\draw[->] (0,0)--(3.6,0) node[right]{$q$};
+\draw[->] (0,0)--(0,3.6) node[above]{$\omega$};
+\fill[gray!15] (0,0) rectangle (0.7,3.3);
+\draw[thick] plot[domain=0:3,samples=40] (\x,{1.8*sin(30*\x)}) node[right]{LA};
+\draw[thick,dashed] plot[domain=0:3,samples=40] (\x,{1.1*sin(30*\x)}) node[right]{TA};
+\draw[thick] plot[domain=0:3,samples=30] (\x,{3.15-0.3*(\x/3)^2}) node[right]{LO};
+\draw[thick,dashed] plot[domain=0:3,samples=30] (\x,{2.6-0.25*(\x/3)^2}) node[right]{TO};
+\draw (3,0.06)--(3,-0.06) node[below]{$\pi/a$};
+\node[below] at (0.35,0) {长波};
+\node[align=center] at (1.6,2.05) {光学波（高频）};
+\node[align=center] at (2.15,0.33) {声学波（低频）};
+\end{scope}
+\begin{scope}[xshift=6.6cm,yshift=0.6cm]
+\draw[->,thick] (0,0)--(2.6,0) node[midway,below]{$\kv$（散射前）};
+\draw[->,thick] (0,0)--(30:2.6) node[above left]{$\kv'$（散射后）};
+\draw[->,thick,dashed] (2.6,0)--(30:2.6) node[midway,right]{$\bm q$};
+\draw (0.8,0) arc (0:30:0.8); \node at (15:1.05) {$\theta$};
+\node[align=left,anchor=west] at (-0.2,-1.0) {$\hbar\kv'-\hbar\kv=\pm\hbar\bm q$\\$|\kv'|\approx|\kv|\ \Rightarrow\ q=2k\sin\dfrac\theta2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：左边是双原子原胞的格波色散关系示意，灰色窄条是对电子起散射作用的长波区；右边是单声子散射的动量守恒。}
+
+\paragraph{起主要作用的是长波}\kj{4-1}{36}
+对单能谷的半导体，起散射作用的主要是 $q\approx0$ 附近的波，即\textbf{长波}。按动量守恒，声子的动量应和电子的动量具有相同的数量级。电子的动量 $\hbar k=\men v$，取 $v=10^5\,\mathrm{m/s}$，估算出电子波长约 $10^{-8}\,\mathrm m$，而晶体中原子间距的数量级是 $10^{-10}\,\mathrm m$。所以起主要散射作用的，是波长有几十个原子间距以上的长波。
+
+\paragraph{而且是纵波}\kj{4-1}{37}
+纵波传播时造成原子分布的疏密变化：在一个波长中，一半处于压缩状态（原子间距减小），另一半处于膨胀状态（原子间距增大）。禁带宽度随原子间距变化，间距大处禁带变窄，间距小处禁带变宽，这反映在导带底 $\Ec$ 和价带顶 $\Ev$ 随位置起伏，相当于产生了附加势场 $\Delta\Ec$ 和 $\Delta\Ev$。这一附加势场破坏了原来势场严格的周期性，就使电子从 $\kv$ 态变到 $\kv'$ 态。
+
+\paragraph{声学波散射和光学波散射}\kj{4-1}{38}\kj{4-1}{39}
+起散射作用的长波、纵波，既包括声学波，也包括光学波，两者的差别在于声子能量。长声学波 $\omega_a=qu$ 很小，散射前后电子能量几乎不变，是\textbf{弹性散射}；长光学波 $\omega_a\approx\omega(0)$ 较大，散射时电子能量改变大，是\textbf{非弹性散射}。在具有离子键特性的 III-V 族、II-VI 族化合物里，长纵光学波起主要散射作用：光学波是相邻正、负离子沿相反方向位移，正离子的密区和负离子的疏区相结合，造成半个区域带正电、半个区域带负电，形成附加电场，对载流子产生附加势场 \kj{4-1}{39}。
+
+\begin{formula}[label=fml:lattice-scatter]{晶格振动散射 \kj{4-1}{38}\kj{4-1}{39}}
+\[ \text{声学波：}\ P_s\propto T^{3/2},\qquad \tau_s\propto T^{-3/2},\qquad \mu_s\propto T^{-3/2}; \]
+\[ \text{光学波：}\ P_o\propto\frac1{\exp(\hbar\omega_o/\kT)-1},\qquad \tau_o\propto\mu_o\propto\exp\Big(\frac{\hbar\omega_o}{\kT}\Big)-1 . \]
+两种散射都随温度升高而增强，迁移率随之下降。光学波散射几率的温度关系就是平均声子数 $\bar n$，温度升高，声子变多，散射增强 \kj{4-1}{39}。
+\end{formula}
+
+\subsection[其他散射机构]{其他散射机构 \kj{4-1}{42}～\kj{4-1}{44}}\label{sec:other-scatter}
+\paragraph{等同能谷间散射}\kj{4-1}{42}
+硅的导带有六个极值能量相等的旋转椭球等能面，载流子在这些能谷中的分布相同，这些能谷叫等同的能谷。电子在一个能谷内部散射时，与长声学波的散射是弹性的，与长光学波的散射是非弹性的。电子也可以从一个极值附近散射到另一个极值附近，这叫\textbf{谷间散射}。谷间散射时电子的波矢从一个能谷变到另一个能谷，变化很大，$\hbar\kv_2-\hbar\kv_1=\hbar\bm q$，需要波矢大的短波声子参与，短波声子能量大，所以是非弹性散射。
+
+\paragraph{中性杂质散射}\kj{4-1}{43}
+掺杂浓度很高而温度又比较低时，杂质没有全部电离。没有电离的中性杂质也会对周期性势场造成一定的微扰，引起散射。
+
+\paragraph{位错散射}\kj{4-1}{43}
+位错处的共价键不饱和，容易俘获电子或空穴。以 n 型材料为例，位错线俘获电子后带负电，周围形成一个由电离施主构成的、带正电的圆柱形空间电荷区。圆柱内的电场对载流子是一个附加势场，使载流子受到散射。
+
+\paragraph{合金散射}\kj{4-1}{44}
+在 $\mathrm{Al}_x\mathrm{Ga}_{1-x}\mathrm{As}$ 中，As 占据一套面心立方格子，Al 和 Ga 占据另一套，但 Al、Ga 两种不同原子在 III 族位置上是随机排列的，这对周期性势场产生一定的微扰，引起载流子的散射，叫\textbf{合金散射}。它是混合晶体特有的散射机制，在原子有序排列的混合晶体中几乎不存在。
+
+% =====================================================================
+\section{迁移率与杂质浓度和温度的关系}\label{sec:mu-NT}\ix{迁移率}
+
+\begin{idea}[两种散射拔河]
+电离杂质散射喜欢低温（温度低、载流子慢，容易被拉偏），晶格散射喜欢高温（振动剧烈）。几种散射同时存在时，载流子每秒被散射的总次数是各种散射次数之和，哪一种最频繁，迁移率就主要由哪一种决定。所以轻掺杂材料里晶格散射说了算，温度升高迁移率下降；重掺杂材料在低温时杂质散射说了算，温度升高迁移率反而上升，到高温再让位给晶格散射。
+\end{idea}
+
+\subsection[散射几率、平均自由时间、迁移率与温度]{散射几率、平均自由时间、迁移率与温度 \kj{4-2}{5}}
+把上一节的结果和 $\tau=1/P$、$\mu=q\tau/m^*$ 串起来，就得到下表。从散射几率到平均自由时间是取倒数，从平均自由时间到迁移率是乘一个常数 $q/m^*$，所以迁移率的温度关系就是散射几率温度关系的倒数。
+
+\begin{formula}[label=fml:scatter-T]{三种散射的温度关系 \kj{4-2}{5}}
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+散射机构 & 散射几率 $P$ & 平均自由时间 $\tau=1/P$ & 迁移率 $\mu=q\tau/m^*$\\\midrule
+电离杂质散射 & $P_i\propto N_iT^{-3/2}$ & $\tau_i\propto T^{3/2}/N_i$ & $\mu_i\propto N_i^{-1}T^{3/2}$\\
+声学波散射 & $P_s\propto T^{3/2}$ & $\tau_s\propto T^{-3/2}$ & $\mu_s\propto T^{-3/2}$\\
+光学波散射 & $P_o\propto\dfrac1{\ee^{\hbar\omega_o/\kT}-1}$ & $\tau_o\propto\ee^{\hbar\omega_o/\kT}-1$ & $\mu_o\propto\ee^{\hbar\omega_o/\kT}-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{formula}
+
+\subsection[几种散射同时存在]{几种散射同时存在 \kj{4-2}{6}\kj{4-2}{7}}
+几种散射机构同时存在时，总散射几率是各自的散射几率之和，$P=P_{\mathrm I}+P_{\mathrm{II}}+P_{\mathrm{III}}+\cdots$。因为 $P=1/\tau$，所以相加的是平均自由时间的倒数；又因为 $\mu=q\tau/m^*$ 与 $\tau$ 成正比，所以相加的也是迁移率的倒数。对 Si、Ge，起主要作用的是声学波散射和电离杂质散射，把它们写成 $\mu_s=\dfrac{q}{m^*}\dfrac1{AT^{3/2}}$、$\mu_i=\dfrac{q}{m^*}\dfrac{T^{3/2}}{BN_i}$（$A$、$B$ 是比例系数），倒数相加就得到总迁移率。
+
+\begin{formula}[label=fml:matthiessen]{多种散射时的迁移率 \kj{4-2}{6}\kj{4-2}{7}}
+\[ \frac1\tau=\frac1{\tau_{\mathrm I}}+\frac1{\tau_{\mathrm{II}}}+\frac1{\tau_{\mathrm{III}}}+\cdots,\qquad
+\frac1\mu=\frac1{\mu_{\mathrm I}}+\frac1{\mu_{\mathrm{II}}}+\frac1{\mu_{\mathrm{III}}}+\cdots \]
+\[ \text{Si、Ge：}\ \mu=\frac{\mu_i\mu_s}{\mu_i+\mu_s}=\frac{q}{m^*}\,\frac1{AT^{3/2}+\dfrac{BN_i}{T^{3/2}}};\qquad
+\text{GaAs：}\ \mu=\frac1{\dfrac1{\mu_i}+\dfrac1{\mu_s}+\dfrac1{\mu_o}}. \]
+总迁移率比其中最小的那个还小，\textbf{由最强的那种散射说了算}。对 GaAs，光学波散射也很重要，要加上第三项 \kj{4-2}{7}。
+\end{formula}
+
+分母里的两项正好对应两种散射：$AT^{3/2}$ 来自晶格散射，随温度升高而增大；$BN_i/T^{3/2}$ 来自电离杂质散射，随杂质增多而增大、随温度升高而减小。下面两张图就是这个式子的样子。
+
+\subsection[迁移率随温度变化]{迁移率随温度变化 \kj{4-2}{6}\kj{4-2}{8}\kj{4-2}{10}}
+低掺杂时 $N_i$ 小，分母中第一项为主，所以温度上升，迁移率下降，近似按 $T^{-3/2}$ 变化 \kj{4-2}{8}。高掺杂时，低温下第二项为主，杂质散射起主要作用，温度升高迁移率增大；高温下第一项为主，晶格散射起主要作用，温度升高迁移率减小，曲线于是出现一个峰 \kj{4-2}{6}。课件给出的分界是：对 $N_i>10^{19}\,\mathrm{cm^{-3}}$ 的高掺杂样品，250 ℃ 以下杂质散射起主要作用，250 ℃ 以上晶格散射起主要作用 \kj{4-2}{10}。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=9.5cm,height=6cm,xmin=100,xmax=700,ymin=50,ymax=2e4,
+  xlabel={温度 $T$（K）},ylabel={$\mu_n$（$\mathrm{cm^2/(V\cdot s)}$）},
+  legend style={font=\scriptsize,draw=none,at={(0.98,0.98)},anchor=north east,fill=none},
+  label style={font=\small},tick label style={font=\scriptsize}]
+\addplot[thick,domain=100:700,samples=60] {1350*(x/300)^(-1.5)};
+\addlegendentry{$N_i$ 很小：只有晶格散射，$\propto T^{-3/2}$}
+\addplot[thick,dashed,domain=100:700,samples=60] {1/(1/(1350*(x/300)^(-1.5))+1/(2000*(x/300)^1.5))};
+\addlegendentry{$N_i$ 中等}
+\addplot[thick,densely dotted,domain=100:700,samples=60] {1/(1/(1350*(x/300)^(-1.5))+1/(200*(x/300)^1.5))};
+\addlegendentry{$N_i$ 很大：先升后降}
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：按 $1/\mu=1/\mu_s+1/\mu_i$ 画的示意曲线，取 300 K 时 $\mu_s=1350$，$\mu_i$ 分别为无穷大、2000 和 200（单位 $\mathrm{cm^2/(V\cdot s)}$）。重掺杂那条在 $\mu_s=\mu_i$ 处（约 570 K）达到峰值，峰的左边杂质散射为主，右边晶格散射为主，与课件 \kj{4-2}{6}\kj{4-2}{8} 的曲线形状一致。}
+
+\subsection[迁移率随杂质浓度变化]{迁移率随杂质浓度变化 \kj{4-2}{9}\kj{4-2}{10}}
+室温下，杂质浓度低于约 $10^{15}\,\mathrm{cm^{-3}}$ 时，电离杂质散射远弱于晶格散射，迁移率随杂质浓度变化缓慢，基本就是高纯材料的值；杂质浓度再增大，电离杂质散射的作用越来越强，$\mu_n$、$\mu_p$ 都明显减小 \kj{4-2}{9}\kj{4-2}{10}。
+
+这里有一个要紧的细节：散射载流子的是\textbf{所有}电离了的杂质，不管它是施主还是受主。在补偿半导体中，施主和受主互相抵消，导电的载流子只剩 $n=\ND-\NA$（或 $p=\NA-\ND$），但电离杂质的总数是 $N_i=\NA+\ND$，所以\textbf{迁移率决定于 $\ND+\NA$} \kj{4-2}{9}\kj{4-2}{10}。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=9.5cm,height=6cm,xmin=1e14,xmax=1e20,ymin=30,ymax=3000,
+  xlabel={电离杂质浓度 $N_i$（$\mathrm{cm^{-3}}$）},ylabel={迁移率（$\mathrm{cm^2/(V\cdot s)}$）},
+  legend style={font=\scriptsize,draw=none,at={(0.02,0.02)},anchor=south west,fill=none},
+  label style={font=\small},tick label style={font=\scriptsize}]
+\addplot[thick,domain=14:20,samples=61] ({10^x},{65+1265/(1+(10^x/8.5e16)^0.72)});
+\addlegendentry{Si 电子 $\mu_n$}
+\addplot[thick,dashed,domain=14:20,samples=61] ({10^x},{47.7+447.3/(1+(10^x/6.3e16)^0.76)});
+\addlegendentry{Si 空穴 $\mu_p$}
+\end{loglogaxis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent\phantomsection\label{fig:mu-N}图：300 K 时硅的迁移率与电离杂质浓度的关系（示意，按常用的 Caughey-Thomas 经验公式画，不同资料的数略有出入；课件 \kj{4-2}{9} 给出了 Ge、Si、GaAs 的实测曲线）。低于 $10^{15}$ 时几乎不变，$10^{16}$ 以上明显下降。}
+
+\begin{warn}[补偿材料的迁移率按总杂质算]
+算载流子浓度用 $\ND-\NA$，查迁移率却要用 $\ND+\NA$。高度补偿的材料载流子很少，迁移率也低，不能因为它的载流子浓度和高纯材料相近，就把它当成高纯材料 \kj{4-2}{10}（第~\ref{ch:stat}~章\pageref{sec:compensated}也提醒过这一点）。另外，课件第 6 页示意图上出现峰值的条件标的是 $N_i>10^{18}\,\mathrm{cm^{-3}}$ \kj{4-2}{6}，第 10 页的结论写的是 $N_i>10^{19}\,\mathrm{cm^{-3}}$ \kj{4-2}{10}，两处说的是同一个趋势，杂质越多，峰越明显、越往高温移。
+\end{warn}
+
+\begin{recipe}[label=rcp:mu]{判断迁移率怎样随温度、杂质浓度变化}
+① 写出 $\dfrac1\mu=\dfrac1{\mu_s}+\dfrac1{\mu_i}$（GaAs 加 $\dfrac1{\mu_o}$），$\mu_s\propto T^{-3/2}$，$\mu_i\propto T^{3/2}/N_i$。\\
+② 算 $N_i$：补偿材料取 $\ND+\NA$，不是 $\ND-\NA$。\\
+③ 看谁小谁主导：轻掺杂或高温，晶格散射主导，$\mu$ 随 $T$ 升高而下降；重掺杂且低温，杂质散射主导，$\mu$ 随 $T$ 升高而上升。\\
+④ 只有一种散射时，直接按幂律换算，例如 $\mu(T_2)=\mu(T_1)(T_2/T_1)^{-3/2}$。
+\end{recipe}
+
+\begin{exam}{只有晶格散射时的温度换算}\label{ex:mu-T}
+轻掺杂硅 300 K 时 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$，设只有声学波散射，求 200 K 和 400 K 时的 $\mu_n$。若 300 K 时电离杂质散射单独决定的迁移率 $\mu_i=2000\,\mathrm{cm^2/(V\cdot s)}$，求两种散射同时存在时 300 K 的 $\mu_n$。
+
+\textbf{解}\quad 声学波散射 $\mu_s\propto T^{-3/2}$，所以
+$\mu_n(400)=1350\times(4/3)^{-3/2}=877$，$\mu_n(200)=1350\times(2/3)^{-3/2}=2480\,\mathrm{cm^2/(V\cdot s)}$。温度从 300 K 升到 400 K，迁移率降了三分之一。
+
+两种散射同时存在时，迁移率的倒数相加：$\dfrac1\mu=\dfrac1{1350}+\dfrac1{2000}$，$\mu=\dfrac{1350\times2000}{1350+2000}=806\,\mathrm{cm^2/(V\cdot s)}$，比两者中较小的 1350 还小。
+\end{exam}
+
+\begin{exam}{补偿使迁移率下降}\label{ex:comp-mu}
+硅样品甲只掺磷 $\ND=10^{16}\,\mathrm{cm^{-3}}$；样品乙掺磷 $\ND=1.1\times10^{17}$、掺硼 $\NA=10^{17}\,\mathrm{cm^{-3}}$。由迁移率曲线（\pageref{fig:mu-N}）读得 $N_i=10^{16}$ 时 $\mu_n\approx1100$，$N_i=2.1\times10^{17}$ 时 $\mu_n\approx500\,\mathrm{cm^2/(V\cdot s)}$。比较两者室温的电阻率。
+
+\textbf{解}\quad 两个样品的电子浓度相同，$n_0=\ND-\NA=10^{16}\,\mathrm{cm^{-3}}$。但甲的电离杂质浓度是 $10^{16}$，乙是 $\ND+\NA=2.1\times10^{17}\,\mathrm{cm^{-3}}$，所以
+\[ \rho_{\text{甲}}=\frac1{10^{16}\times1.602\times10^{-19}\times1100}=0.57\,\Omega\cdot\mathrm{cm},\qquad
+\rho_{\text{乙}}=\frac1{10^{16}\times1.602\times10^{-19}\times500}=1.25\,\Omega\cdot\mathrm{cm}. \]
+载流子一样多，补偿样品的电阻率却是前者的两倍多，差别全在迁移率上。
+\end{exam}
+
+% =====================================================================
+\section{电阻率与杂质浓度和温度的关系}\label{sec:rho-NT}\ix{电阻率}
+
+电阻率 $\rho=1/(nq\mu_n+pq\mu_p)$ 里，载流子浓度和迁移率都与温度 $T$ 和掺杂浓度 $N$ 有关 \kj{4-2}{12}，所以分析电阻率就是把第~\ref{ch:stat}~章的载流子浓度和上一节的迁移率合起来看。
+
+\subsection[电阻率和杂质浓度的关系]{电阻率和杂质浓度的关系 \kj{4-2}{12}～\kj{4-2}{14}}
+300 K 时，本征 Si 的电阻率 $\rho=2.3\times10^5\,\Omega\cdot\mathrm{cm}$，本征 Ge 为 $47\,\Omega\cdot\mathrm{cm}$ \kj{4-2}{12}。掺杂以后，电阻率随杂质浓度怎样变化，可以分轻掺杂和重掺杂两段来看 \kj{4-2}{13}\kj{4-2}{14}。
+
+轻掺杂时（$<10^{18}\,\mathrm{cm^{-3}}$），室温下杂质全部电离，$n\approx N$，而迁移率随 $N$ 变化不大，所以\textbf{电阻率与掺杂浓度成反比}，在双对数坐标里是一条斜率为 $-1$ 的直线。重掺杂时（$>10^{18}\,\mathrm{cm^{-3}}$），$\rho$-$N$ 曲线显著偏离反比关系，原因有两个：一是杂质在室温下不能全部电离（\pageref{sec:imp-occ}），载流子比 $N$ 少；二是迁移率随杂质浓度增加而明显下降。
+
+反过来，测出电阻率就能对照这样的曲线查出杂质浓度，生产上常用四探针法测电阻率，就是这个用途 \kj{4-2}{14}。不过高度补偿的半导体是例外：杂质很多，导电的载流子却很少，电阻率很大，不能由它推出杂质浓度。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=9.5cm,height=6cm,xmin=1e13,xmax=1e20,ymin=1e-3,ymax=1e3,
+  xlabel={杂质浓度 $N$（$\mathrm{cm^{-3}}$）},ylabel={电阻率 $\rho$（$\Omega\cdot\mathrm{cm}$）},
+  legend style={font=\scriptsize,draw=none,at={(0.98,0.98)},anchor=north east,fill=none},
+  label style={font=\small},tick label style={font=\scriptsize}]
+\addplot[thick,domain=13:20,samples=71] ({10^x},{1/(1.602e-19*10^x*(47.7+447.3/(1+(10^x/6.3e16)^0.76)))});
+\addlegendentry{p 型 Si}
+\addplot[thick,dashed,domain=13:20,samples=71] ({10^x},{1/(1.602e-19*10^x*(65+1265/(1+(10^x/8.5e16)^0.72)))});
+\addlegendentry{n 型 Si}
+\addplot[thin,densely dotted,domain=13:20,samples=2] ({10^x},{1/(1.602e-19*10^x*1330)});
+\addlegendentry{按 $\rho\propto1/N$ 外推}
+\end{loglogaxis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：300 K 时硅的电阻率与杂质浓度（示意，按全部电离和上一节的迁移率曲线计算，课件 \kj{4-2}{13} 是实测曲线）。点线是 n 型按轻掺杂迁移率外推的反比关系，浓度越高，实际曲线越往上偏。若再计入重掺杂时的不完全电离，偏离会更大。}
+
+\begin{exam}{核对课件给的本征电阻率 \kj{4-2}{12}}\label{ex:rho-intr}
+用 $\rho_i=1/[\nit q(\mu_n+\mu_p)]$ 和本书常数表的 $\nit$（\pageref{tab:consts}）、课件的迁移率（\pageref{tab:mu300}），核对 300 K 时本征 Si、Ge、GaAs 的电阻率。
+
+\textbf{解}\quad Si：$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$，$\mu_n+\mu_p=1350+500=1850$，
+$\rho_i=\dfrac1{1.5\times10^{10}\times1.602\times10^{-19}\times1850}=2.2\times10^5\,\Omega\cdot\mathrm{cm}$，与课件的 $2.3\times10^5$ 一致。
+
+Ge：$\nit=2.4\times10^{13}\,\mathrm{cm^{-3}}$，$\mu_n+\mu_p=3900+1900=5800$，$\rho_i=45\,\Omega\cdot\mathrm{cm}$，与课件的 47 相近，差别来自 $\nit$ 的取值（取 $2.3\times10^{13}$ 就得到 47）。
+
+GaAs：$\nit=1.1\times10^7\,\mathrm{cm^{-3}}$，$\mu_n+\mu_p=8000+400=8400$，$\rho_i=6.8\times10^7\,\Omega\cdot\mathrm{cm}$。课件写的是 $200\,\Omega\cdot\mathrm{cm}$，见下面的易错框。
+\end{exam}
+
+\begin{warn}[本征 GaAs 的电阻率]
+课件第 12 页写本征 GaAs 的 $\rho=200\,\Omega\cdot\mathrm{cm}$ \kj{4-2}{12}，按上面的公式和 $\nit\approx10^7\,\mathrm{cm^{-3}}$ 算出来是 $10^7\sim10^8\,\Omega\cdot\mathrm{cm}$ 的量级，常用数据也是这个量级（半绝缘 GaAs 正是因此得名）。考试若问到，可以写出算式说明；本书保留课件的原数，按算式给出 $6.8\times10^7\,\Omega\cdot\mathrm{cm}$ 供对照。
+\end{warn}
+
+\subsection[电阻率和温度的关系：本征半导体]{电阻率和温度的关系：本征半导体 \kj{4-2}{15}}
+本征半导体的载流子浓度
+\[ \nit=(\Nc\Nv)^{1/2}\ee^{-\Eg/2\kT}\propto T^{3/2}\ee^{-\Eg/2\kT} \]
+随温度升高急剧增加（第~\ref{ch:stat}~章，\pageref{sec:intrinsic}），迁移率只因晶格散射而少许下降，前者的作用远大于后者。所以本征半导体的电阻率随温度升高而单调下降，电导率随温度升高而上升。课件举了两个数：Si 在室温附近每升高 8 ℃，$\nit$ 增加一倍，$\rho$ 下降一半；Ge 在室温附近每升高 12 ℃，$\nit$ 增加一倍，$\rho$ 下降一半 \kj{4-2}{15}。
+
+\begin{exam}{$\nit$ 升温多少度翻一倍 \kj{4-2}{15}}\label{ex:ni-double}
+由 $\nit\propto T^{3/2}\ee^{-\Eg/2\kT}$ 估算室温附近 $\nit$ 翻一倍所需的升温。
+
+\textbf{解}\quad 取对数再对 $T$ 求导：
+\[ \frac{\dd\ln\nit}{\dd T}=\frac{3}{2T}+\frac{\Eg}{2k_0T^2}. \]
+Si 取 $\Eg=1.12\,\mathrm{eV}$，$T=300\,\mathrm K$：$\dfrac{3}{600}+\dfrac{1.12}{2\times8.617\times10^{-5}\times300^2}=0.0050+0.0722=0.0772\,\mathrm{K^{-1}}$，翻一倍要升温 $\ln2/0.0772\approx9\,\mathrm K$。Ge 取 $\Eg=0.67\,\mathrm{eV}$，同样算得 $0.0482\,\mathrm{K^{-1}}$，约 $14\,\mathrm K$。
+
+这比课件的 8 ℃ 和 12 ℃ 稍大，是因为上面把 $\Eg$ 当成了常数。实际上 $\Eg$ 随温度升高而变窄（\pageref{sec:eg-T}），升温时 $\nit$ 增长得更快。在室温附近把 $\Eg$ 近似写成 $\Eg(T)=E_{g0}-\beta T$，$\ee^{\beta/2k_0}$ 是常数，指数里起作用的就换成线性外推到 0 K 的 $E_{g0}$，Si 约 1.21 eV，Ge 约 0.785 eV，代进去得到约 8.4 K 和 12.5 K，与课件一致。
+\end{exam}
+
+\subsection[电阻率和温度的关系：杂质半导体]{电阻率和温度的关系：杂质半导体 \kj{4-2}{16}～\kj{4-2}{21}}\label{sec:rho-T}
+杂质半导体复杂一些。随温度升高，载流子有两个来源，杂质电离和本征激发；迁移率有两种决定因素，电离杂质散射和晶格振动散射 \kj{4-2}{16}\kj{4-2}{18}。四个因素在不同温度段轮流起主要作用，电阻率曲线于是分成三段（下图，以 n 型为例）：
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,x=1.15cm,y=0.9cm]
+\draw[->] (0,0)--(6.3,0) node[right]{$T$};
+\draw[->] (0,0)--(0,5.2) node[above]{$\rho$};
+\draw[thick,dashed] plot[smooth] coordinates {(0.7,4.9) (2.5,3.3) (4.7,1.45) (5.9,0.55)};
+\node[font=\scriptsize,anchor=west] at (1.6,4.55) {本征半导体：主要由 $\nit$ 决定，单调下降};
+\draw[thick] plot[smooth] coordinates {(0.35,2.6) (0.8,1.6) (1.3,1.2) (2.3,1.85) (3.4,2.6) (4.05,2.45) (4.7,1.55) (5.9,0.6)};
+\node at (0.35,2.85) {A}; \node at (1.3,0.9) {B}; \node at (3.4,2.9) {C}; \node at (4.6,1.25) {D};
+\draw[->] (1.9,0.65)--(1.9,0.15); \node[font=\scriptsize,right] at (1.9,0.55) {室温};
+\node[font=\scriptsize,align=center] at (0.8,3.6) {杂质\\半导体};
+\end{tikzpicture}
+\end{center}
+
+\begin{description}[leftmargin=1.2em,font=\normalfont\bfseries]
+\item[AB 段：低温杂质电离区]\kj{4-2}{16} 温度很低，本征激发可以忽略，载流子主要由杂质电离提供，随温度上升 $n$ 增加；迁移率主要由电离杂质散射决定，$\mu_i\propto T^{3/2}$，随温度上升而增加。两者都让电导变好，所以\textbf{电阻率随温度升高而下降}。
+\item[BC 段：饱和区]\kj{4-2}{17} 杂质已全部电离，本征激发还不显著，载流子浓度基本不变；晶格散射起主要作用，$\mu_s\propto T^{-3/2}$，迁移率随温度增加而降低。所以\textbf{电阻率随温度升高而增加}。室温通常就在这一段。
+\item[CD 段：高温本征激发区]\kj{4-2}{17} 大量本征载流子产生，$\nit$ 的增长远远超过迁移率减小对电阻率的影响，\textbf{电阻率随温度升高而急剧下降}，表现出本征载流子的特性，曲线并入本征半导体的那条线。
+\end{description}
+
+\begin{formula}[label=fml:rho-T]{杂质半导体电阻率随温度的三段 \kj{4-2}{19}}
+\zhongdian{杂质半导体电阻率随温度变化的三段及原因}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{载流子数目 $n$} & \multicolumn{2}{c}{迁移率 $\mu$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+温度段 & 杂质电离 & 本征激发 & 电离杂质散射 & 晶格散射 & $\rho$\\\midrule
+AB 低温杂质电离区 & $\uparrow$ & 忽略 & $\uparrow$ & 忽略 & 下降\\
+BC 饱和区 & 全电离，不变 & 次要 & 次要 & $\downarrow$ & 上升\\
+CD 本征激发区 & 次要 & $\uparrow$ & 次要 & $\downarrow$（次要） & 急剧下降\\
+\bottomrule
+\end{tabular}
+\end{center}
+表中箭头表示这一因素随温度升高怎样变化，忽略和次要表示它在这一段不起主要作用 \kj{4-2}{18}\kj{4-2}{19}。
+\end{formula}
+
+进入本征导电区的温度与掺杂浓度和禁带宽度有关 \kj{4-2}{20}。同一种材料，掺杂浓度越高，要更多的本征载流子才能盖过杂质提供的载流子，进入本征激发的温度就越高；不同的材料，$\Eg$ 越大，本征激发越难，进入本征区的温度也越高。到了本征激发区，载流子浓度不再由掺杂控制，器件就不能正常工作了，所以 Ge 器件的最高工作温度约 100 ℃，Si 器件约 250 ℃，GaAs 器件约 450 ℃ \kj{4-2}{20}。
+
+课件最后一页给了 n 型硅的电子浓度和电导率随 $1000/T$ 变化的实测曲线 \kj{4-2}{21}，横轴向右是温度降低。从左往右看：高温端 $n$ 沿本征线陡峭上升（$\nit$ 主导），中间一大段 $n$ 基本不变（饱和区），电导率却随温度降低而升高（晶格散射减弱，迁移率增大），到低温端 $n$ 因杂质冻结而下降，电导率随之下降。这和上面三段的分析完全对应。
+
+\begin{recipe}[label=rcp:rho-T]{分析电阻率随温度变化的题}
+① 写出 $\rho=1/(nq\mu_n+pq\mu_p)$，把问题拆成 $n$（或 $p$）和 $\mu$ 两部分。\\
+② 判断载流子浓度处在哪个温区：低温电离、饱和（全电离，$n\approx\ND$）、本征（$n\approx\nit$），用第~\ref{ch:stat}~章的温区（\pageref{sec:n-regions}）。\\
+③ 判断迁移率由谁主导：低温杂质散射（$\mu\propto T^{3/2}$），高温晶格散射（$\mu\propto T^{-3/2}$）。\\
+④ 两部分的变化方向合起来，得到 $\rho$ 升还是降；本征区以 $\nit$ 的指数增长为主，迁移率的变化可以不管。
+\end{recipe}
+
+% =====================================================================
+\section{强电场效应与热载流子}\label{sec:hot}\ix{热载流子}\ix{强电场效应}
+
+\begin{idea}[漂移速度追上热运动速度以后]
+前面一直假设平均自由时间 $\tau$ 与电场无关，所以 $\mu$ 是常数，$\bar v_d\propto\mathcal E$。这在弱电场下是对的，因为载流子本来就在以约 $10^7\,\mathrm{cm/s}$ 的速度做热运动，电场添上的那一点漂移速度微不足道，碰撞的频繁程度由热运动决定。电场强到漂移速度能和热运动速度相比时，载流子跑得更快，碰撞更频繁，$\tau$ 变短，迁移率就降下来了。
+\end{idea}
+
+\subsection[课件的三个问题]{课件的三个问题 \kj{4-2}{22}}
+课件用三个问题引出这一节。第一，迁移率的两个公式 $|\bar v_d|=\mu|\mathcal E|$ 和 $\mu_n=q\tau_n/\men$，依据分别是什么，有什么关系？前者是迁移率的定义，是宏观的实验规律；后者由平均自由时间推出（\pageref{fml:tau-mu}），给出迁移率的微观来源。只要 $\tau$ 与电场无关，两者一致，$\mu$ 就是常数。第二，室温下没有电场时，电子热运动的平均速度约为 $10^7\,\mathrm{cm/s}$。第三，既有热运动又有电场驱动时，电子怎样运动，平均自由时间由什么决定？这正是下面要回答的。
+
+\subsection[现象与解释]{现象与解释 \kj{4-2}{23}}
+实验现象分三段：低场下 $\bar v_d\propto\mathcal E$，是线性关系；中等强度电场下 $\bar v_d\propto\mathcal E^{1/2}$，是亚线性关系；强场下 $\bar v_d$ 饱和（\pageref{sec:mobility}的漂移速度图）。用 $\mu=q\tau/m^*$ 可以这样解释：
+
+\begin{enumerate}
+\item 低场下 $\bar v_d\ll\bar v_T\approx10^7\,\mathrm{cm/s}$，$\tau$ 由热运动速度 $\bar v_T$ 决定，与 $\bar v_d$ 无关，也就与 $\mathcal E$ 无关，$\mu$ 是常数。
+\item 中场下（$\mathcal E\ge10^3\sim10^4\,\mathrm{V/cm}$），$\bar v_d$ 与 $\bar v_T$ 可以相比，$\tau$ 由 $\bar v_T$ 和 $\bar v_d$ 共同决定：$\mathcal E$ 增大，$\tau$ 减小，$\mu$ 减小。
+\item 强场下，发射光学声子成为动量弛豫和能量弛豫的主要机制，载流子从电场得到的能量很快以光学声子的形式交给晶格，速度可以饱和。
+\end{enumerate}
+
+\subsection[热载流子]{热载流子 \kj{4-2}{24}}\ix{热载流子}
+强场下载流子的平均动能明显高于热平衡时的值，这样的载流子叫\textbf{热载流子}。热载流子有两个特点：一是受电离杂质散射弱（跑得快，掠过杂质的时间短，与\pageref{sec:ion-scatter}的道理相同），但声子散射，特别是光学声子散射可以很强；二是可以在等价或不等价的能谷间转移。
+
+GaAs 漂移速度曲线上的那个峰就和第二点有关。下面这段是补充内容（依据刘恩科《半导体物理学》第 4 章的耿氏效应部分）：GaAs 导带除了 $\Gamma$ 点的主能谷外，高约 0.3 eV 处还有有效质量大得多的卫星能谷，电场足够强时，热电子转移到卫星能谷，迁移率骤降，漂移速度反而随电场增大而减小，出现负微分迁移率，耿氏二极管就利用了这一点。
+
+\begin{exam}{弱场还是强场}\label{ex:hot}
+室温硅中电子 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$，饱和速度约 $10^7\,\mathrm{cm/s}$。分别在 $\mathcal E=100\,\mathrm{V/cm}$ 和 $10^4\,\mathrm{V/cm}$ 下估算漂移速度，判断能否用 $\bar v_d=\mu\mathcal E$。
+
+\textbf{解}\quad $\mathcal E=100\,\mathrm{V/cm}$ 时，$\bar v_d=\mu\mathcal E=1350\times100=1.35\times10^5\,\mathrm{cm/s}$，只有热运动速度的百分之一，属于弱场，可以用。$\mathcal E=10^4\,\mathrm{V/cm}$ 时，按线性关系会得到 $1.35\times10^7\,\mathrm{cm/s}$，已经超过饱和速度，说明线性关系早已不成立，实际漂移速度接近 $10^7\,\mathrm{cm/s}$。$1\,\mu\mathrm m$ 长的沟道上加 1 V 电压，电场就是 $10^4\,\mathrm{V/cm}$，所以小尺寸器件里速度饱和是常态。
+\end{exam}
+
+\begin{idea}[课件附的 Drude 模型对照 \kj{4-2}{27}\kj{4-2}{28}]
+本章用平均自由时间讲迁移率的思路，源自金属电导的 Drude 模型。课件把它的基本假设和实际情形做了对照：独立电子近似（电子之间没有相互作用）是很好的近似，只在强关联体系中才要考虑电子间相互作用；自由电子近似（离子实不动、势能是常数）忽略了电子与离子的作用，实际的周期势让电子成为近自由电子，用绝热近似加周期势近似更准确；碰撞和弛豫时间假设（碰撞瞬时发生，碰撞后速度只与温度有关）难以实测，却是很好的简化，是讨论散射机制的基础，而弛豫时间与晶体结构和散射机制有关，平均自由程远大于原子间距。Drude 用的是理想气体的玻尔兹曼统计，高估了比热容、低估了自由程，两个误差恰好抵消，得到接近实际的结果；严格的处理要用满足泡利不相容原理的费米-狄拉克统计。
+\end{idea}
+
+% =====================================================================
+\section{霍尔效应}\label{sec:hall}\ix{霍尔效应}
+
+\begin{idea}[磁场把载流子推到一侧，堆起来的电荷产生横向电场]
+运动电荷在磁场里受洛伦兹力，力的方向垂直于速度和磁场。样品里沿 $x$ 方向流着电流，磁场沿 $z$ 方向，载流子就被推向 $y$ 方向的一侧表面，在那里堆积起来。堆积的电荷产生一个横向电场，它对载流子的力与洛伦兹力相反，堆到两者相等时就不再堆积，达到稳态。这个横向电场就是霍尔电场，在样品两侧量到的电压就是霍尔电压。妙处在于：无论多子是空穴还是电子，都被推向同一侧（空穴顺着电流走，电子逆着电流走，两者的速度方向和电荷符号都相反，洛伦兹力方向就相同），所以堆在那一侧的电荷正负直接告诉我们多子是哪一种。
+\end{idea}
+
+\subsection[现象与霍尔系数的定义]{现象与霍尔系数的定义 \kj{6-H}{2}}
+把通有电流的半导体放在均匀磁场中，磁场沿 $+z$ 方向，磁感应强度为 $B_z$；外加电场沿 $+x$ 方向，电场强度为 $\mathcal E_x$。电荷沿 $x$ 方向运动时，由于洛伦兹力的作用而偏转，向 $y$ 方向运动；偏转造成电荷在 $-y$ 一面积累，于是在垂直于电场和磁场的方向上产生一个横向电场 $\mathcal E_y$。这个现象叫\textbf{霍尔效应}。实验表明，横向电场与电流密度和磁感应强度都成正比：
+\[ \mathcal E_y=R_HJ_xB_z,\qquad R_H=\frac{\mathcal E_y}{J_xB_z}, \]
+比例系数 $R_H$ 叫\textbf{霍尔系数}\ix{霍尔系数}。课件要求样品长度远大于宽度（$L\gg b$），这样两端电极不会把霍尔电场短路。
+
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.55cm,0.4cm)},z={(0cm,1cm)},>=Stealth,font=\small]
+\draw[fill=gray!8] (0,0,0)--(5,0,0)--(5,0,0.6)--(0,0,0.6)--cycle;
+\draw[fill=gray!22] (0,0,0.6)--(5,0,0.6)--(5,2.2,0.6)--(0,2.2,0.6)--cycle;
+\draw[fill=gray!4] (5,0,0)--(5,2.2,0)--(5,2.2,0.6)--(5,0,0.6)--cycle;
+\foreach \x in {0.5,1.2,...,4.7} \node[font=\scriptsize] at (\x,0,0.3) {$+$};
+\draw[->,thick] (2.6,1.1,0.6)--(2.6,1.1,2.0) node[above]{$B_z$};
+\draw[->,thick] (5.3,1.1,0.3)--(6.5,1.1,0.3) node[right]{$I_x$，$J_x$};
+\draw[->,thick] (1.0,0.25,0.6)--(1.0,1.95,0.6);
+\node[font=\scriptsize] at (0.55,1.6,0.6) {$\mathcal E_y$};
+\draw[->] (3.6,1.1,0.6)--(4.6,1.1,0.6); \node[font=\scriptsize] at (4.1,1.45,0.6) {$\mathcal E_x$};
+\draw[<->] (0,-0.6,0)--(5,-0.6,0) node[midway,below]{$l$};
+\draw[<->] (-0.4,0,0.65)--(-0.4,2.2,0.65) node[midway,above left]{$W$};
+\draw[<->] (-0.25,0,0)--(-0.25,0,0.6) node[midway,left]{$d$};
+\draw[->] (-2.2,0,0)--(-1.4,0,0) node[right,font=\scriptsize]{$x$};
+\draw[->] (-2.2,0,0)--(-2.2,1.1,0) node[above right,font=\scriptsize]{$y$};
+\draw[->] (-2.2,0,0)--(-2.2,0,0.8) node[above,font=\scriptsize]{$z$};
+\node[font=\scriptsize,align=left,anchor=west] at (9.0,0,1.2) {p 型：空穴沿 $+x$ 运动\\洛伦兹力 $q\bm v\times\bm B$ 指向 $-y$\\正电荷积在 $-y$ 面（前面）\\$\mathcal E_y$ 沿 $+y$，$R_H>0$};
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：霍尔效应的几何（p 型）。样品长 $l$、宽 $W$、厚 $d$，电流沿 $x$，磁场沿 $z$，霍尔电压 $V_H$ 在 $y$ 方向的前后两面之间测量。n 型时电子同样被推向 $-y$ 面，那里积累负电荷，$\mathcal E_y$ 沿 $-y$。}
+
+\subsection[霍尔系数]{霍尔系数（可抄）\kj{6-H}{3}}\label{sec:hall-coef}
+先在最简单的假设下求 $R_H$：只有一种载流子，温度均匀，所有载流子的速度一致。稳态时，电荷积累形成的电场力与洛伦兹力平衡。
+
+对 p 型，空穴以速度 $v_x$ 沿 $+x$ 运动，受到沿 $-y$ 方向的洛伦兹力 $\bm F=q\bm v\times\bm B$，大小 $qv_xB_z$；电荷积累造成的电场力 $q\mathcal E_y$ 沿 $+y$ 方向。两者相等，再用 $J_x=pqv_x$ 把速度换成电流密度：
+\[ q\mathcal E_y=qv_xB_z,\quad J_x=pqv_x\quad\Longrightarrow\quad \mathcal E_y=v_xB_z=\frac1{pq}J_xB_z,\qquad R_H=\frac1{pq}>0 . \]
+对 n 型，电子逆着电流运动，也被推向 $-y$ 面，那里积累负电荷，$\mathcal E_y$ 沿 $-y$ 方向。同样的平衡写成 $-q\mathcal E_y=qv_xB_z$，$J_x=nqv_x$（$v_x$ 取电子漂移速度的大小），得到 $R_H=-\dfrac1{nq}<0$。
+
+\begin{formula}[label=fml:hall-coef]{单一载流子的霍尔系数 \kj{6-H}{2}\kj{6-H}{3}}
+\zhongdian{霍尔系数 $R_H=1/(pq)$、$-1/(nq)$：由正负判导电类型，由大小求浓度}
+\[ \mathcal E_y=R_HJ_xB_z,\qquad R_H=\frac{\mathcal E_y}{J_xB_z};\qquad
+\text{p 型：}\ R_H=\frac1{pq}>0,\qquad \text{n 型：}\ R_H=-\frac1{nq}<0 . \]
+\textbf{$R_H$ 的正负给出导电类型，大小给出载流子浓度}。浓度越低，$R_H$ 越大，所以半导体的霍尔效应比金属明显得多。单位是 $\mathrm{m^3/C}$（或 $\mathrm{cm^3/C}$，$1\,\mathrm{m^3/C}=10^6\,\mathrm{cm^3/C}$）。
+\end{formula}
+
+\subsection[霍尔角]{霍尔角 \kj{6-H}{4}～\kj{6-H}{6}}\label{sec:hall-angle}\ix{霍尔角}
+横向霍尔电场的存在说明，有垂直磁场时，样品内的电场和电流不在同一方向。达到稳定时 $y$ 方向没有电流，而 $x$ 方向仍有持续的电流，所以 $\mathcal E_y$ 和 $\mathcal E_x$ 合成的总电场不再沿 $x$ 方向，对 p 型来说落在 $xy$ 面的第一象限。总电场与电流之间的夹角 $\theta$ 叫\textbf{霍尔角} \kj{6-H}{4}。把稳态条件 $q\mathcal E_y=qv_xB_z$ 中的 $v_x$ 换成 $\mu\mathcal E_x$，就得到它和迁移率的关系。
+
+\begin{formula}[label=fml:hall-angle]{霍尔角 \kj{6-H}{4}\kj{6-H}{5}}
+\[ \text{p 型：}\ \tan\theta=\frac{\mathcal E_y}{\mathcal E_x}=\mu_pB_z>0;\qquad
+\text{n 型：}\ \tan\theta=-\frac{|\mathcal E_y|}{\mathcal E_x}=-\mu_nB_z<0 . \]
+霍尔角的大小由 $\mu B$ 决定，\textbf{迁移率越大，霍尔效应越明显} \kj{6-H}{4}。注意 $\mu B$ 是无量纲的，$\mu$ 要用 $\mathrm{m^2/(V\cdot s)}$、$B$ 用 T。
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{scope}
+\draw[->,thick] (0,0)--(3,0) node[right]{$\mathcal E_x$，$J_x$};
+\draw[->,thick] (3,0)--(3,1.2) node[right]{$\mathcal E_y$};
+\draw[->,very thick] (0,0)--(3,1.2) node[above]{$\bm{\mathcal E}$};
+\draw (1.0,0) arc (0:21.8:1.0); \node at (1.3,0.22) {$\theta$};
+\node at (1.5,-0.6) {p 型：$\theta>0$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[->,thick] (0,0)--(3,0) node[right]{$\mathcal E_x$，$J_x$};
+\draw[->,thick] (3,0)--(3,-1.2) node[right]{$\mathcal E_y$};
+\draw[->,very thick] (0,0)--(3,-1.2) node[below]{$\bm{\mathcal E}$};
+\draw (1.0,0) arc (0:-21.8:1.0); \node at (1.3,-0.22) {$\theta$};
+\node at (1.5,0.6) {n 型：$\theta<0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection[考虑速度分布：霍尔因子]{考虑速度分布：霍尔因子 \kj{6-H}{7}}
+上面假设所有载流子速度相同。实际上载流子的速度有统计分布，不同速度的载流子受到的洛伦兹力不同，平均下来霍尔系数要乘一个修正因子：
+\[ \text{空穴：}\ R_H=\Big(\frac{\mu_H}{\mu}\Big)_p\frac1{pq}>0,\qquad \text{电子：}\ R_H=-\Big(\frac{\mu_H}{\mu}\Big)_n\frac1{nq}<0 . \]
+修正因子等于\textbf{霍尔迁移率与电导迁移率之比} $A=\mu_H/\mu$。对简单能带结构的半导体，$A$ 的值随散射过程而异，通常 $A\sim1$：散射由晶格振动散射决定时 $A=1.18$，由电离杂质散射决定时 $A=1.93$，简并半导体 $A=1$ \kj{6-H}{7}。做题时若不特别说明，就取 $A=1$。
+
+\subsection[霍尔电压与测量]{霍尔电压与测量 \kj{6-H}{8}}\label{sec:hall-meas}
+实验中是通过测量霍尔电压得到霍尔系数，从而确定半导体的导电类型和载流子浓度的。设矩形样品长 $l$、宽 $W$、厚 $d$，外加电流 $I_x$ 沿长度方向，则 $J_x=I_x/(Wd)$。霍尔电场乘上宽度就是霍尔电压：
+\[ V_H=\mathcal E_yW=R_HJ_xB_zW=R_H\frac{I_x}{Wd}B_zW=R_H\frac{I_xB_z}{d}. \]
+宽度 $W$ 约掉了，只剩厚度 $d$，所以样品做得越薄，霍尔电压越大。
+
+\begin{formula}[label=fml:hall-volt]{霍尔电压与霍尔迁移率 \kj{6-H}{8}\kj{6-H}{9}}
+\[ V_H=R_H\frac{I_xB_z}{d},\qquad R_H=\frac{V_Hd}{I_xB_z};\qquad
+\mu_H=|R_H|\,\sigma,\qquad \sigma=\frac{I_xl}{V_xWd}. \]
+\textbf{霍尔电压与霍尔系数正负相同} \kj{6-H}{8}。再测出样品沿长度方向的电压 $V_x$，得到电导率 $\sigma$，两者相乘就是迁移率（取 $A=1$ 时就是电导迁移率），这就是课件例题第 (3) 问的做法 \kj{6-H}{9}。
+\end{formula}
+
+\begin{recipe}[label=rcp:hall]{霍尔效应测量题}
+\zhongdian{霍尔效应测量题：判类型、求浓度和迁移率}
+① 统一单位：长度用 m，磁场用 T，电流用 A，电压用 V。\\
+② 由 $R_H=V_Hd/(I_xB_z)$ 求霍尔系数，\textbf{符号跟着 $V_H$}：正为 p 型，负为 n 型。\\
+③ 求多子浓度：$p=1/(qR_H)$ 或 $n=-1/(qR_H)$，结果是 $\mathrm{m^{-3}}$，除以 $10^6$ 换成 $\mathrm{cm^{-3}}$。\\
+④ 求迁移率：由 $J_x=nq\mu\mathcal E_x$，$\mathcal E_x=V_x/l$，得 $\mu=I_xl/(nqWdV_x)$；或先求 $\sigma=I_xl/(V_xWd)$（给出电阻 $R$ 时 $\sigma=l/(RWd)$），再 $\mu_H=|R_H|\sigma$。\\
+⑤ 结果换成 $\mathrm{cm^2/(V\cdot s)}$（乘 $10^4$），和常见值比一比数量级。
+\end{recipe}
+
+\begin{exam}{课件例题：由霍尔电压求类型、浓度和迁移率 \kj{6-H}{9}}\label{ex:hall-kj}
+已知半导体样品 $l=10^{-1}\,\mathrm{cm}$，$W=10^{-2}\,\mathrm{cm}$，$d=10^{-3}\,\mathrm{cm}$。设 $I_x=1.0\,\mathrm{mA}$，$V_x=12.5\,\mathrm V$，$V_H=-6.25\,\mathrm{mV}$，$B_z=5\times10^{-2}\,\mathrm T$。求 (1) 霍尔系数 $R_H$；(2) 多子的浓度；(3) 多子的迁移率。
+
+\textbf{解}\quad (1) 先把长度换成米：$d=10^{-5}\,\mathrm m$，$W=10^{-4}\,\mathrm m$，$l=10^{-3}\,\mathrm m$。
+\[ R_H=\frac{V_Hd}{I_xB_z}=\frac{(-6.25\times10^{-3})\times(10^{-3}\times10^{-2})}{(1.0\times10^{-3})\times(5\times10^{-2})}=-1.25\times10^{-3}\,\mathrm{m^3/C}. \]
+$R_H<0$，样品是 n 型，多子是电子。
+
+(2) 由 $R_H=-1/(nq)$，
+$n=\dfrac1{|R_H|q}=\dfrac1{1.25\times10^{-3}\times1.6\times10^{-19}}=5\times10^{21}\,\mathrm{m^{-3}}=5\times10^{15}\,\mathrm{cm^{-3}}$。
+
+(3) 由 $J_x=qn\mu_n\mathcal E_x=qn\mu_nV_x/l$，而 $J_x=I_x/(Wd)$，得
+\begin{align*}
+\mu_n&=\frac{J_xl}{qnV_x}=\frac{I_xl}{WdqnV_x}=\frac{10^{-3}\times10^{-3}}{10^{-4}\times10^{-5}\times1.6\times10^{-19}\times5\times10^{21}\times12.5}\\
+&=0.10\,\mathrm{m^2/(V\cdot s)}=1000\,\mathrm{cm^2/(V\cdot s)}.
+\end{align*}
+\end{exam}
+
+\begin{exam}{由样品电阻和霍尔电压求霍尔迁移率（总复习课件第 56 页的例题）}\label{ex:hall-rev}
+长 30 mm、宽 6 mm、厚 1 mm 的 p 型半导体样品，电阻为 $500\,\Omega$。把它放在垂直于样品平面的 0.5 T 磁场中，沿长度方向通 10 mA 电流时，宽度方向出现 5 mV 的霍尔电压。求霍尔迁移率 $\mu_H$ 和载流子浓度。
+
+\textbf{解}\quad 先由电阻求电导率。$R=\dfrac{L}{\sigma S}$，$S=0.6\times0.1=0.06\,\mathrm{cm^2}$，所以
+$\sigma=\dfrac{L}{RS}=\dfrac{3}{500\times0.06}=0.1\,(\Omega\cdot\mathrm{cm})^{-1}=10\,(\Omega\cdot\mathrm m)^{-1}$。
+
+霍尔系数（$d=10^{-3}\,\mathrm m$）：
+$R_H=\dfrac{V_Hd}{I_xB_z}=\dfrac{5\times10^{-3}\times10^{-3}}{10\times10^{-3}\times0.5}=10^{-3}\,\mathrm{m^3/C}$，为正，与 p 型相符。
+
+载流子浓度 $p=\dfrac1{qR_H}=\dfrac1{1.6\times10^{-19}\times10^{-3}}=6.25\times10^{21}\,\mathrm{m^{-3}}=6.25\times10^{15}\,\mathrm{cm^{-3}}$。
+
+霍尔迁移率 $\mu_H=R_H\sigma=10^{-3}\times10=10^{-2}\,\mathrm{m^2/(V\cdot s)}=100\,\mathrm{cm^2/(V\cdot s)}$。可以验算：$pq\mu_H=6.25\times10^{21}\times1.6\times10^{-19}\times10^{-2}=10\,(\Omega\cdot\mathrm m)^{-1}$，正好等于 $\sigma$。
+\end{exam}
+
+\begin{warn}[总复习课件里这道题的浓度]
+总复习课件第 56 页这道题的解答把浓度写成 $6.2\times10^{20}\,\mathrm{m^{-3}}=6.2\times10^{14}\,\mathrm{cm^{-3}}$，按 $1/(qR_H)=1/(1.6\times10^{-19}\times10^{-3})$ 算应为 $6.25\times10^{21}\,\mathrm{m^{-3}}=6.25\times10^{15}\,\mathrm{cm^{-3}}$，上面用 $pq\mu_H=\sigma$ 验算也支持后者。迁移率 $100\,\mathrm{cm^2/(V\cdot s)}$ 两者一致。
+\end{warn}
+
+\begin{exam}{霍尔角有多大}\label{ex:hall-angle}
+n 型硅中电子 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$，磁场 $B_z=0.5\,\mathrm T$，求霍尔角。
+
+\textbf{解}\quad 换单位 $\mu_n=0.135\,\mathrm{m^2/(V\cdot s)}$，$\tan\theta=-\mu_nB_z=-0.135\times0.5=-0.0675$，$|\theta|=3.9^\circ$。普通磁场下霍尔角只有几度，所以 $\tan\theta\approx\theta$；要让霍尔效应明显，就要选迁移率大的材料。
+\end{exam}
+
+% =====================================================================
+\section{两种载流子的霍尔效应}\label{sec:hall-two}\ix{霍尔效应}
+
+\begin{idea}[电子和空穴在横向各自的电流抵消]
+只有一种载流子时，稳态是每个载流子受的电场力和洛伦兹力都平衡，横向没有电流。电子和空穴同时存在时，霍尔电场只有一个，不可能让两种载流子各自都平衡，于是稳态的条件放宽为：横向的空穴电流和电子电流加起来为零。洛伦兹力把电子和空穴推向同一侧，而它们堆出来的电荷正负相反，两者的作用相互抵消一部分，所以霍尔系数由两者谁占上风决定，而占上风的标准是 $p\mu_p^2$ 和 $n\mu_n^2$ 谁大，迁移率是平方进入的。
+\end{idea}
+
+\subsection[横向电流与霍尔系数的推导]{横向电流与霍尔系数的推导（可抄）\kj{6-H}{11}\kj{6-H}{12}}
+先看空穴。霍尔电场引起的空穴电流沿电场方向，大小为 $pq\mu_p\mathcal E_y$。洛伦兹力 $F=qv_xB_z$ 的作用可以等效为一个电场 $F/q$，它引起的空穴电流沿 $-y$ 方向，大小为
+\[ pq\mu_p\frac Fq=pq\mu_p\frac{q(v_p)_xB_z}{q}=pq\mu_p(\mu_p\mathcal E_x)B_z=pq\mu_p^2\mathcal E_xB_z . \]
+所以总的空穴横向电流为 $(J_p)_y=pq\mu_p\mathcal E_y-pq\mu_p^2\mathcal E_xB_z$。只有一种载流子时，稳态下这个式子为零，就回到了上一节的结果 \kj{6-H}{11}。
+
+再看电子。霍尔电场引起的电子电流和洛伦兹力引起的电子电流，方向都沿 $+y$ \kj{6-H}{11}，所以 $(J_n)_y=nq\mu_n\mathcal E_y+nq\mu_n^2\mathcal E_xB_z$。稳态时 $y$ 方向的总电流为零：
+\[ J_y=(J_p)_y+(J_n)_y=0\quad\Longrightarrow\quad(nq\mu_n+pq\mu_p)\mathcal E_y+(nq\mu_n^2-pq\mu_p^2)\mathcal E_xB_z=0 . \]
+解出霍尔电场，再用 $x$ 方向的电流密度 $J_x=q(p\mu_p+n\mu_n)\mathcal E_x$ 消去 $\mathcal E_x$：
+\[ \mathcal E_y=\frac{p\mu_p^2-n\mu_n^2}{p\mu_p+n\mu_n}\mathcal E_xB_z,\qquad
+R_H=\frac{\mathcal E_y}{J_xB_z}=\frac1q\,\frac{p\mu_p^2-n\mu_n^2}{(p\mu_p+n\mu_n)^2}. \]
+
+\begin{formula}[label=fml:hall-two]{两种载流子的霍尔系数 \kj{6-H}{12}}
+\[ R_H=\frac1q\,\frac{p\mu_p^2-n\mu_n^2}{(p\mu_p+n\mu_n)^2}=\frac1q\,\frac{p-nb^2}{(p+nb)^2},\qquad b=\frac{\mu_n}{\mu_p}. \]
+$n=0$ 时回到 $1/(pq)$，$p=0$ 时回到 $-1/(nq)$。$R_H$ 的正负由分子 $p\mu_p^2-n\mu_n^2$ 决定，$R_H=0$ 的条件是 $p\mu_p^2=n\mu_n^2$，即 $p=nb^2$。
+\end{formula}
+
+\begin{warn}[课件这里的两处笔误]
+课件第 12 页把用 $b$ 表示的式子写成了 $R_H=\dfrac1q\dfrac{p-nb^2}{p+nb^2}$ \kj{6-H}{12}，分母应为 $(p+nb)^2$：把 $\mu_n=b\mu_p$ 代进左边的式子，分子分母各提出 $\mu_p^2$ 就得到 $(p+nb)^2$，而且只有这样 $p=0$ 时才回到 $-1/(nq)$。课件第 14 页的图注写本征时 $\mu_p>\mu_n$、$R_H<0$ \kj{6-H}{14}，按同一页标题的 $\mu_n>\mu_p$，应为 $\mu_n>\mu_p$，正是因为电子迁移率大，本征材料的 $R_H$ 才是负的。
+\end{warn}
+
+\subsection[霍尔系数随温度的变化]{霍尔系数随温度的变化 \kj{6-H}{13}\kj{6-H}{14}}
+对大多数半导体 $\mu_n>\mu_p$（$b>1$），按分子 $p\mu_p^2-n\mu_n^2$ 的正负，可以分三种情况讨论 \kj{6-H}{13}：
+\begin{enumerate}
+\item 本征半导体，或高温下本征激发起主要作用的杂质半导体，$n=p$，分子为负，$R_H<0$；温度升高，载流子增多，$R_H$ 的绝对值减小。
+\item p 型半导体，强电离区 $p\gg n$，$R_H>0$。温度升高，本征激发使 $n$ 增加，到某一温度 $p\mu_p^2=n\mu_n^2$，$R_H=0$；温度继续升高，$p\mu_p^2<n\mu_n^2$，$R_H<0$，再往后趋于本征的特性。所以\textbf{p 型样品的霍尔系数随温度升高会变号}，而这时 $p$ 仍然大于 $n$（$p=nb^2$）。
+\item n 型半导体，不论什么温度都有 $p\mu_p^2<n\mu_n^2$，所以 $R_H<0$，温度升高时绝对值变小，逐渐接近本征的特性。
+\end{enumerate}
+极高温度下，$n$、$p$ 都趋向 $\nit$，三条曲线合到一起 \kj{6-H}{14}。
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.2cm,xmin=-2.5,xmax=1.5,ymin=-1.15,ymax=1.15,
+  axis lines=left,xlabel={$\lg(\nit/N)$（向右温度升高）},ylabel={$R_H\,qN$},
+  declare function={tt(\x)=10^(\x); aa(\x)=0.5+sqrt(0.25+tt(\x)^2); cc(\x)=tt(\x)^2/aa(\x);},
+  extra y ticks={0},extra y tick style={grid=major},
+  legend style={font=\scriptsize,draw=none,at={(0.98,0.98)},anchor=north east,fill=none},
+  label style={font=\small},tick label style={font=\scriptsize}]
+\addplot[thick,domain=-2.5:1.5,samples=120] {(aa(x)-cc(x)*7.84)/(aa(x)+cc(x)*2.8)^2};
+\addlegendentry{p 型（$\NA=N$）}
+\addplot[thick,dashed,domain=-2.5:1.5,samples=120] {(cc(x)-aa(x)*7.84)/(cc(x)+aa(x)*2.8)^2};
+\addlegendentry{n 型（$\ND=N$）}
+\addplot[thin,densely dotted,domain=-0.4:1.5,samples=60] {(1-7.84)/(tt(x)*3.8^2)};
+\addlegendentry{本征 $n=p=\nit$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\noindent 图：按\pageref{fml:hall-two}的公式、取 $b=2.8$ 算出的霍尔系数（以 $1/(qN)$ 为单位），横轴用 $\nit/N$ 代表温度。p 型曲线从 $+1$ 开始，在 $p=nb^2$ 处过零变负，经过一个负的极小后贴近本征曲线；n 型始终为负。课件 \kj{6-H}{14} 的示意图画的是同样的趋势（横轴为 $1000/T$，方向与此相反）。}
+
+\begin{exam}{两种载流子的霍尔系数}\label{ex:hall-two}
+室温硅取 $\mu_n=1350$，$\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$，$\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$。(1) 求本征硅的霍尔系数；(2) p 型硅升温时，$p$ 与 $n$ 之比为多少时霍尔系数变为零？
+
+\textbf{解}\quad $b=\mu_n/\mu_p=2.81$。
+
+(1) 本征时 $n=p=\nit$，代入公式：
+\[ R_H=\frac1q\,\frac{\nit(\mu_p^2-\mu_n^2)}{\nit^2(\mu_p+\mu_n)^2}=-\frac1{q\nit}\,\frac{b-1}{b+1}=-\frac{0.475}{q\nit}. \]
+数值为 $R_H=-\dfrac{0.475}{1.602\times10^{-19}\times1.5\times10^{10}}=-1.98\times10^8\,\mathrm{cm^3/C}=-198\,\mathrm{m^3/C}$。$n=p$ 却是负值，因为电子迁移率大，横向电子电流占了上风。
+
+(2) $R_H=0$ 要求 $p=nb^2$，即 $p/n=b^2=7.9$。也就是说，空穴还是电子的近 8 倍时，霍尔系数就已经过零了，这时若只看霍尔系数的符号，会把一块 p 型样品误判成 n 型。
+\end{exam}
+
+\subsection*{本章小结 \kj{6-H}{16}}
+课件给霍尔效应一章列出的重要术语和知识点是：\textbf{霍尔效应}，半导体中载流子在相互垂直的电场和磁场中运动时发生偏转，在垂直于电场和磁场的方向产生霍尔电压的效应；\textbf{霍尔电压}，霍尔效应测量中半导体上产生的横向电压，它的正负反映了半导体的导电类型。要会描述霍尔效应，会根据霍尔电压的正负判断导电类型，会利用霍尔效应计算载流子的浓度和迁移率。课件第 4 章布置的作业是教材第 4 章习题 1、2、3、5、11、15 \kj{4-2}{26}。
+
+% =====================================================================
+\section*{本章公式一页纸}\addcontentsline{toc}{section}{本章公式一页纸}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}P{3.4cm}P{9.2cm}r@{}}
+\toprule
+要算的 & 公式 & 页码\\\midrule
+\endhead
+欧姆定律微分形式 & $J=\sigma\mathcal E$，$\sigma=1/\rho$ & \pageref{fml:ohm}\\
+漂移速度、迁移率 & $|\bar v_d|=\mu|\mathcal E|$，$J=nq\mu\mathcal E$ & \pageref{fml:drift}\\
+电导率、电阻率 & $\sigma=nq\mu_n+pq\mu_p$；n 型 $\rho=1/(nq\mu_n)$，p 型 $\rho=1/(pq\mu_p)$，本征 $\rho_i=1/[\nit q(\mu_n+\mu_p)]$ & \pageref{fml:sigma-np}\\
+平均自由时间 & $N(t)=N_0\ee^{-t/\tau}$，$\tau=1/P$ & \pageref{fml:tau-mu}\\
+迁移率的微观来源 & $\mu_n=q\tau_n/\men$，$\mu_p=q\tau_p/\mep$ & \pageref{fml:tau-mu}\\
+电导有效质量 & $1/m_{\mathrm c}=\frac13(1/m_l+2/m_t)$，$\mu_c=q\tau/m_{\mathrm c}$ & \pageref{fml:mc}\\
+电离杂质散射 & $P_i\propto N_iT^{-3/2}$，$\mu_i\propto T^{3/2}/N_i$ & \pageref{fml:ion-scatter}\\
+晶格振动散射 & 声学波 $\mu_s\propto T^{-3/2}$；光学波 $\mu_o\propto\ee^{\hbar\omega_o/\kT}-1$ & \pageref{fml:lattice-scatter}\\
+多种散射 & $1/\mu=\sum1/\mu_i$；Si、Ge：$\mu=\dfrac{q}{m^*}\dfrac1{AT^{3/2}+BN_i/T^{3/2}}$ & \pageref{fml:matthiessen}\\
+补偿材料 & 浓度用 $\ND-\NA$，迁移率按 $\ND+\NA$ & \pageref{sec:mu-NT}\\
+$\rho$ 随 $T$ 三段 & 电离区降，饱和区升，本征区急降 & \pageref{fml:rho-T}\\
+强电场 & 低场 $\bar v_d\propto\mathcal E$，中场 $\propto\mathcal E^{1/2}$，强场饱和约 $10^7\,\mathrm{cm/s}$ & \pageref{sec:hot}\\
+霍尔系数 & $\mathcal E_y=R_HJ_xB_z$；p 型 $1/(pq)$，n 型 $-1/(nq)$ & \pageref{fml:hall-coef}\\
+霍尔角 & $\tan\theta=\pm\mu B_z$ & \pageref{fml:hall-angle}\\
+霍尔电压、霍尔迁移率 & $V_H=R_HI_xB_z/d$，$\mu_H=|R_H|\sigma$ & \pageref{fml:hall-volt}\\
+两种载流子 & $R_H=\dfrac1q\dfrac{p\mu_p^2-n\mu_n^2}{(p\mu_p+n\mu_n)^2}=\dfrac1q\dfrac{p-nb^2}{(p+nb)^2}$ & \pageref{fml:hall-two}\\
+\bottomrule
+\end{longtable}}
+\input{tiku-ch05b-drift}

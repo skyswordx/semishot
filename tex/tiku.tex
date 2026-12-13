@@ -1,0 +1,182 @@
+% ---------- 习题精解：题目框与题目一览 ----------
+% 写法按 handbook-style/TIKU-INTERFACE.md：每章的习题精解写在 tex/tiku-<章文件名>.tex，章文件最后一行 \input 它，
+% 文件里是 \section{本章习题精解}，每道题写成一个 tiku 环境：
+%
+%   \begin{tiku}{Z-30-1}{总复习 p30}{已知费米能级位置求占据几率}
+%   \tkq 题目原文……
+%   \tks 思路……
+%   \tka 解答……
+%   \tkw 易错……
+%   \end{tiku}
+%
+% 第一个参数是编号，写成 前缀-页-序号。前缀只有三种：Z 是总复习（页为 PDF 页序），X 是习题课（页为幻灯片序号），
+% L 是教材课后题（刘恩科《半导体物理学》第七版，页的位置写章号，序号写题号，例如 L-3-7）。页可以带前导零（Z-03-1）；
+% 序号后面可以带字母等后缀（Z-32-1a），排序只看开头的数字；一页只有一道题时也可以写成 Z-30。
+% 第二个参数是印在框标题右边的来源说明，留空时按编号自动生成（Z-30-1 印成 总复习 p30 第 1 题）。
+% 第三个参数是一句话题意，印在框标题里，同时进题目一览。最前面还可以加一个方括号，放 tcolorbox 的额外选项。
+% 框里的 \tkq \tks \tka \tkw 分别开始 题目、思路、解答、易错 四部分。框里可以写 \label，引用时得到题号（例如 5.3）和页码。
+%
+% 每道题把 编号、题号、题意、页码 写进 \jobname.tkl，题目一览（ch00-tiku.tex 里的 \printtiku）读它，
+% 按前缀分三组、组内按页和序号排序。写入用 \addtocontents，页码在这一页真正输出时才确定，框跨页也只记一次
+% （落在框开头的那一页）；读的时候再按内部流水号去重。编号写得不合规矩时只给警告（Package hbtk Warning），不中断编译。
+\makeatletter
+\newcounter{hbtk}[chapter]% 章内题号
+\renewcommand{\thehbtk}{\thechapter.\arabic{hbtk}}
+\newcounter{hbtkid}% 全书流水号，只用来做跳转锚点和去重
+% 图标：黑底白字的 题 字，和例题框的铅笔区分开
+\newcommand{\icoT}{{\fboxsep=1.2pt\colorbox{black}{\color{white}\sffamily\bfseries\small 题}}}
+\tcbset{
+  % 题目：上下两条粗线、两侧不画线，标题浅灰底、下面一条细线
+  tikustyle/.style={bxbase,sharp corners,colback=white,colframe=black,colbacktitle=gray!12,coltitle=black,
+    boxrule=0.4pt,toprule=1.6pt,bottomrule=1.6pt,leftrule=0pt,rightrule=0pt,titlerule=0.4pt,
+    left=3pt,right=3pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt},
+}
+\newtcolorbox{hbtkbox}[2][]{tikustyle,title={#2},#1}
+% 四个部分的小标签
+\newif\ifhbtk@first
+\newcommand{\hbtk@part}[2]{\par
+  \ifhbtk@first\global\hbtk@firstfalse\else\addvspace{3pt}\fi
+  \noindent{\fboxsep=1.2pt\fboxrule=0.4pt\fbox{\sffamily\bfseries\small #1#2}}\enspace\ignorespaces}
+\newcommand{\tkq}{\hbtk@part{}{题目}}
+\newcommand{\tks}{\hbtk@part{\icoI\,}{思路}}
+\newcommand{\tka}{\hbtk@part{}{解答}}
+\newcommand{\tkw}{\hbtk@part{\icoW\,}{易错}}
+\ExplSyntaxOn
+% 解析编号：设定 \hbtk@g（组 zf、xt、jc）、\hbtk@p（页或章，整数）、\hbtk@q（序号开头的整数，没有为 0）、
+% \hbtk@qs（序号原样）和自动生成的来源说明 \hbtk@autosrc
+\seq_new:N \l__hbtk_src_seq
+\seq_new:N \l__hbtk_num_seq
+\tl_new:N \l__hbtk_pre_tl
+\tl_new:N \l__hbtk_ps_tl
+\bool_new:N \l__hbtk_bad_bool
+\cs_new_protected:Npn \__hbtk_lead:NN #1#2
+  {% #1 里开头的数字取出来放进 #2，没有数字就是 0
+    \exp_args:NnV \regex_extract_once:nnNTF { \A\d+ } #1 \l__hbtk_num_seq
+      { \tl_set:Nx #2 { \int_eval:n { \seq_item:Nn \l__hbtk_num_seq { 1 } } } }
+      { \tl_set:Nn #2 { 0 } }
+  }
+\cs_new_protected:Npn \__hbtk_parse:n #1
+  {
+    \exp_args:NNx \seq_set_split:Nnn \l__hbtk_src_seq { \tl_to_str:n { - } } {#1}
+    \tl_set:Nx \l__hbtk_pre_tl { \seq_item:Nn \l__hbtk_src_seq { 1 } }
+    \tl_set:Nx \l__hbtk_ps_tl { \seq_item:Nn \l__hbtk_src_seq { 2 } }
+    \tl_set:Nx \hbtk@qs { \seq_item:Nn \l__hbtk_src_seq { 3 } }
+    \bool_set_false:N \l__hbtk_bad_bool
+    \int_compare:nNnT { \seq_count:N \l__hbtk_src_seq } > { 3 } { \bool_set_true:N \l__hbtk_bad_bool }
+    \int_compare:nNnT { \seq_count:N \l__hbtk_src_seq } < { 2 } { \bool_set_true:N \l__hbtk_bad_bool }
+    \exp_args:NnV \regex_match:nnF { \A\d+\Z } \l__hbtk_ps_tl { \bool_set_true:N \l__hbtk_bad_bool }
+    \__hbtk_lead:NN \l__hbtk_ps_tl \hbtk@p
+    \__hbtk_lead:NN \hbtk@qs \hbtk@q
+    \exp_args:NV \str_case:nnF \l__hbtk_pre_tl
+      {
+        { Z } { \tl_set:Nn \hbtk@g { zf } \tl_set:Nx \hbtk@autosrc { 总复习 \c_space_tl p \hbtk@p } }
+        { X } { \tl_set:Nn \hbtk@g { xt } \tl_set:Nx \hbtk@autosrc { 习题课 \c_space_tl p \hbtk@p } }
+        { L } { \tl_set:Nn \hbtk@g { jc } \tl_set:Nx \hbtk@autosrc { 教材第 \c_space_tl \hbtk@p \c_space_tl 章 } }
+      }
+      {
+        \bool_set_true:N \l__hbtk_bad_bool
+        \tl_set:Nn \hbtk@g { zf } \tl_set:Nn \hbtk@autosrc { ? }
+      }
+    \tl_if_blank:VF \hbtk@qs
+      { \tl_put_right:Nx \hbtk@autosrc { \c_space_tl 第 \c_space_tl \hbtk@qs \c_space_tl 题 } }
+    \bool_if:NT \l__hbtk_bad_bool { \msg_warning:nnn { hbtk } { badsrc } {#1} }
+  }
+\msg_new:nnn { hbtk } { badsrc }
+  { 题目编号~#1~不合规矩：应当写成~前缀-页-序号，前缀是~Z、X、L~之一，例如~Z-30-1。已按总复习排在组内。 }
+\cs_set_eq:NN \hbtk@parse \__hbtk_parse:n
+
+% 题目一览：\hbtkentry{流水号}{组}{页}{序号的整数部分}{编号原样}{题号}{题意}{页码} 由 tkl 文件调用，只收集不排版
+\seq_new:N \g__hbtk_zf_seq
+\seq_new:N \g__hbtk_xt_seq
+\seq_new:N \g__hbtk_jc_seq
+\cs_new_protected:Npn \hbtkentry #1#2#3#4#5#6#7#8
+  {
+    \cs_if_exist:cF { hbtk@seen@#1 }
+      {
+        \cs_gset:cpn { hbtk@seen@#1 } { }
+        \seq_if_exist:cT { g__hbtk_#2_seq }
+          { \seq_gput_right:cn { g__hbtk_#2_seq } { {#3} {#4} {#1} {#5} {#6} {#7} {#8} } }
+      }
+  }
+% 排序键依次是 页、序号、流水号（同一位置的几道题按出现顺序）
+\cs_new:Npn \__hbtk_key:nn #1#2 { \tl_item:nn {#1} {#2} }
+\cs_new_protected:Npn \__hbtk_sort:N #1
+  {
+    \seq_gsort:Nn #1
+      {
+        \int_compare:nNnTF { \__hbtk_key:nn {##1} {1} } = { \__hbtk_key:nn {##2} {1} }
+          {
+            \int_compare:nNnTF { \__hbtk_key:nn {##1} {2} } = { \__hbtk_key:nn {##2} {2} }
+              {
+                \int_compare:nNnTF { \__hbtk_key:nn {##1} {3} } > { \__hbtk_key:nn {##2} {3} }
+                  { \sort_return_swapped: } { \sort_return_same: }
+              }
+              {
+                \int_compare:nNnTF { \__hbtk_key:nn {##1} {2} } > { \__hbtk_key:nn {##2} {2} }
+                  { \sort_return_swapped: } { \sort_return_same: }
+              }
+          }
+          {
+            \int_compare:nNnTF { \__hbtk_key:nn {##1} {1} } > { \__hbtk_key:nn {##2} {1} }
+              { \sort_return_swapped: } { \sort_return_same: }
+          }
+      }
+  }
+\cs_generate_variant:Nn \__hbtk_sort:N { c }
+% 一行：编号、题号、题意（可点击）、页码。#1 页 #2 序号 #3 流水号 #4 编号 #5 题号 #6 题意 #7 页码
+\cs_new_protected:Npn \__hbtk_line:nnnnnnn #1#2#3#4#5#6#7
+  {
+    \par\noindent
+    \hbox_to_wd:nn { 5.6em } { \sffamily #4 \hfil }
+    \hbox_to_wd:nn { 3.4em } { \sffamily\bfseries \hyperlink { tiku.#3 } {#5} \hfil }
+    \hangindent=9em \hangafter=1
+    \hyperlink { tiku.#3 } {#6}
+    \nobreak\leaders\hbox_to_wd:nn { 0.8em } { \hss.\hss } \hfill\nobreak
+    \hbox:n { \hyperlink { tiku.#3 } { p.\,#7 } } \par
+  }
+\cs_new_protected:Npn \__hbtk_group:nnn #1#2#3
+  {
+    \__hbtk_sort:c { g__hbtk_#1_seq }
+    \par\addvspace{8pt}\Needspace{4\baselineskip}
+    \noindent{\sffamily\bfseries #2}\quad
+    {\small\sffamily
+      \seq_if_empty:cTF { g__hbtk_#1_seq } { 暂无 }
+        { 共~\seq_count:c { g__hbtk_#1_seq }~题，#3 }}
+    \par\nobreak\vspace{2pt}
+    \seq_map_inline:cn { g__hbtk_#1_seq } { \__hbtk_line:nnnnnnn ##1 }
+  }
+\cs_new_protected:Npn \printtiku
+  {
+    \group_begin:
+    \parskip=3pt
+    \seq_gclear:N \g__hbtk_zf_seq
+    \seq_gclear:N \g__hbtk_xt_seq
+    \seq_gclear:N \g__hbtk_jc_seq
+    \@starttoc{tkl}
+    \bool_lazy_all:nTF
+      { { \seq_if_empty_p:N \g__hbtk_zf_seq } { \seq_if_empty_p:N \g__hbtk_xt_seq } { \seq_if_empty_p:N \g__hbtk_jc_seq } }
+      { \par\noindent 目前还没有题目。\par }
+      {
+        \__hbtk_group:nnn { zf } { 总复习 } { 按~PDF~页序 }
+        \__hbtk_group:nnn { xt } { 习题课 } { 按幻灯片序号 }
+        \__hbtk_group:nnn { jc } { 教材课后题 } { 按章和题号 }
+      }
+    \group_end:
+  }
+\ExplSyntaxOff
+% 题目环境
+\NewDocumentEnvironment{tiku}{O{}mmm}{%
+  \hbtk@parse{#2}%
+  \par\refstepcounter{hbtk}\stepcounter{hbtkid}%
+  \edef\hbtk@id{\the\c@hbtkid}\edef\hbtk@num{\thehbtk}%
+  \def\@currentHref{tiku.\hbtk@id}% 框里的 \label 跳到框的开头
+  \if\relax\detokenize{#3}\relax\let\hbtk@src\hbtk@autosrc\else\def\hbtk@src{#3}\fi
+  \begin{hbtkbox}[#1]{\icoT\ 【题 \hbtk@num】#4\hfill\mbox{\normalfont\sffamily\small\hbtk@src}}%
+  % 锚点和一览条目放在一个零高度的盒子里，不另起一行；\vskip-\parskip 抵消下一段开头的段间距
+  \hbox to\z@{\raisebox{2.4\baselineskip}[0pt][0pt]{\hypertarget{tiku.\hbtk@id}{}}\hss}\nointerlineskip
+  \addtocontents{tkl}{\protect\hbtkentry{\hbtk@id}{\hbtk@g}{\hbtk@p}{\hbtk@q}{\detokenize{#2}}{\hbtk@num}%
+    {\unexpanded{#4}}{\thepage}}%
+  \vskip-\parskip
+  \global\hbtk@firsttrue\ignorespaces
+}{\end{hbtkbox}}
+\makeatother

@@ -1,0 +1,393 @@
+% =====================================================================
+% 本章习题精解：漂移、散射、迁移率、电阻率与霍尔效应
+% 数值核对见 tests/test_tiku_drift.py
+% =====================================================================
+\section{本章习题精解}\label{sec:tk-drift}
+
+本章的题目大致分三类。第一类是概念简答，问漂移运动、迁移率、散射和电阻率各是什么、与哪些因素有关，答案要点都在正文里，只要把 $\sigma=nq\mu_n+pq\mu_p$ 和两种散射的温度关系记牢，就能答得完整。第二类是电导率和电阻率的计算，从强电离时的 $n_0\approx\ND$，到补偿，再到本征激发不能忽略、必须解二次方程，难度一步步加大，建议先做题~\ref{tk:drift-z47}和题~\ref{tk:drift-x24}，再做题~\ref{tk:drift-x28}和题~\ref{tk:drift-x27}，最后用教材题巩固。第三类是霍尔效应，先做推导题~\ref{tk:drift-z54}和计算题~\ref{tk:drift-z56}，再看读图题~\ref{tk:drift-z57}。讲散射的题~\ref{tk:drift-x25}和题~\ref{tk:drift-l19}把平均自由时间、热运动速度和漂移速度放在一起比较，适合学完散射以后做。下面的数值除特别说明外取 $q=1.602\times10^{-19}\,\mathrm C$，室温硅 $\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$，锗 $\nit=2.4\times10^{13}\,\mathrm{cm^{-3}}$。
+
+% ---------------------------------------------------------------------
+\subsection{漂移、迁移率、散射与电阻率的概念}
+
+\begin{tiku}{Z-36-1}{}{漂移运动与总漂移电流密度}\label{tk:drift-z36a}
+\tkq 载流子的漂移运动是什么？写出总漂移电流密度方程。
+
+\tks 这是定义题，考的是本章开头的两个公式框。漂移运动的关键词是在电场作用下的定向运动；电流密度方程就是把电子和空穴两股漂移电流加起来（\pageref{fml:sigma-np}）。所以答题时要把三件事说清楚：运动由电场引起，电流密度正比于浓度、迁移率和电场，两种载流子的电流同向相加。
+
+\tka 答案要点：
+
+① 漂移运动是载流子在外加电场作用下的定向运动。没有电场时载流子只做无规则的热运动，平均速度为零；加上电场后，热运动之上叠加了一个沿电场力方向的平均速度，这就是漂移速度，弱场下 $|\bar v_d|=\mu|\mathcal E|$（\pageref{sec:mobility}）。
+
+② 电子逆着电场漂移，空穴顺着电场漂移，但电子带负电，所以两者的电流都沿电场方向，总漂移电流密度为
+\[ J=J_n+J_p=(nq\mu_n+pq\mu_p)\mathcal E=\sigma\mathcal E . \]
+
+③ 漂移电流密度与载流子浓度、迁移率和外加电场的大小有关，比例系数 $\sigma=nq\mu_n+pq\mu_p$ 就是电导率，上式正是欧姆定律的微分形式 $J=\sigma\mathcal E$（\pageref{fml:ohm}）。
+
+\tkw 最常见的扣分点是把两项写成相减。电子的漂移速度虽然与电场反向，可它的电荷也是负的，两个负号抵消，电子电流仍与电场同向，所以是相加。另一个扣分点是把漂移和扩散混为一谈：扩散由浓度梯度驱动，与电场无关，这道题只问漂移。
+\end{tiku}
+
+\begin{tiku}{Z-36-2}{}{迁移率的物理意义、单位和影响因素}\label{tk:drift-z36b}
+\tkq 迁移率的物理意义？迁移率的单位是什么？载流子的迁移率与哪些因素有关？
+
+\tks 三问分别对应迁移率的定义（\pageref{sec:mobility}）、单位和本章后半部分的散射理论。第三问是重点。迁移率由 $\mu=q\tau/m^*$ 决定（\pageref{fml:tau-mu}），有效质量是材料本身定下的，会变的是平均自由时间 $\tau$；$\tau$ 由散射决定，而散射主要来自电离杂质和晶格振动，于是影响因素就落到杂质浓度和温度上（\pageref{fml:matthiessen}）。
+
+\tka 答案要点：
+
+① 物理意义：迁移率是单位电场作用下载流子获得的平均漂移速度，$\mu=|\bar v_d|/|\mathcal E|$，反映了载流子在电场作用下输运能力的强弱。
+
+② 单位：$\mathrm{cm^2/(V\cdot s)}$，国际单位为 $\mathrm{m^2/(V\cdot s)}$，$1\,\mathrm{m^2/(V\cdot s)}=10^4\,\mathrm{cm^2/(V\cdot s)}$。
+
+③ 影响因素：由 $\mu=q\tau/m^*$，迁移率与有效质量成反比，与平均自由时间成正比，后者由散射决定。Si、Ge 中起主要作用的两种散射给出
+\[ \frac1\mu=\frac1{\mu_s}+\frac1{\mu_i},\qquad \mu_s\propto T^{-3/2},\qquad \mu_i\propto\frac{T^{3/2}}{N_i}. \]
+所以迁移率与杂质浓度和温度有关。杂质浓度增大，电离杂质散射增强，迁移率减小，补偿材料要按 $N_i=\ND+\NA$ 计算；温度升高，晶格散射增强，迁移率减小。重掺杂样品在低温下以电离杂质散射为主，温度升高迁移率反而增大，到较高温度才转为下降。
+
+\tkw 课件的答案只写了温度升高迁移率减小。这对轻掺杂材料成立，答题时最好补上重掺杂低温段的例外（\pageref{sec:mu-NT}），并说明这是两种散射谁占主导的结果。另外，补偿材料的载流子浓度看 $\ND-\NA$，迁移率却看 $\ND+\NA$，两者不要弄混。
+\end{tiku}
+
+\begin{tiku}{Z-37-1}{}{散射的概念和两种主要散射机制}\label{tk:drift-z37}
+\tkq 什么是载流子的散射？半导体中载流子有哪两种主要散射机制？
+
+\tks 考散射的概念（\pageref{sec:scatter-concept}）和主要散射机构（\pageref{sec:scatter-mech}）。回答什么是散射时，粒子和波两种说法都写上：粒子的说法是碰撞后速度改变，波的说法是周期势场被破坏、电子波被散射。机制要写出名称，最好再附上各自的温度关系，后面解释迁移率随温度变化靠的就是它们。
+
+\tka 答案要点：
+
+① 无外电场时，载流子在半导体中做无规则的热运动，不断与热振动着的晶格原子或电离杂质离子发生碰撞，碰撞后速度的大小和方向都发生改变，这就是散射。用波的概念说，严格周期性的势场并不散射电子，电离杂质的库仑场、晶格振动等使周期势场受到破坏，产生附加势场，电子波在半导体中传播时因此遭到散射，从 $\kv$ 态跃迁到 $\kv'$ 态。
+
+② 两种主要的散射机制。一是电离杂质散射：电离施主、受主的库仑场使载流子偏转，$P_i\propto N_iT^{-3/2}$，杂质越多越强，温度越高越弱（\pageref{fml:ion-scatter}）。二是晶格振动散射：Si、Ge 中以长纵声学波散射为主，$P_s\propto T^{3/2}$，温度越高越强；离子性较强的化合物中长纵光学波散射也很重要（\pageref{fml:lattice-scatter}）。
+
+③ 正是散射使载流子的定向速度不能无限增大，恒定电场下得到恒定的平均漂移速度，所以迁移率是有限的，电流也是恒定的。
+
+\tkw 容易把散射说成电子撞在原子上。排列整齐的原子并不散射布洛赫波，散射来自对理想周期性的偏离，所以晶格散射指的是原子的热振动，而不是静止的原子本身。机制的名称写晶格散射、声子散射或格波散射都可以，意思相同。
+\end{tiku}
+
+\begin{tiku}{Z-38-1}{}{电阻率与哪些因素有关}\label{tk:drift-z38}
+\tkq 半导体的电阻率（或电导率）与哪些因素有关？
+
+\tks 从 $\rho=1/(nq\mu_n+pq\mu_p)$ 出发（\pageref{fml:sigma-np}），电阻率由载流子浓度和迁移率两部分决定，而这两部分又都随杂质浓度和温度变化。所以先写出 n 型、p 型和本征三种情形的公式，再分别讲杂质浓度和温度的影响；温度的影响用本章杂质半导体电阻率的三段曲线（\pageref{fml:rho-T}）来说明最完整。
+
+\tka 答案要点：
+
+① 公式：
+\begin{align*}
+\text{n 型：}&\quad \sigma=nq\mu_n,\qquad \rho=\frac1{nq\mu_n};\\
+\text{p 型：}&\quad \sigma=pq\mu_p,\qquad \rho=\frac1{pq\mu_p};\\
+\text{本征：}&\quad \sigma=\nit q\mu_n+\nit q\mu_p,\qquad \rho_i=\frac1{\nit q(\mu_n+\mu_p)}.
+\end{align*}
+
+② 电阻率与载流子浓度和迁移率有关，二者又都与杂质浓度和温度有关。
+
+③ 杂质浓度的影响：轻掺杂时杂质全部电离，迁移率变化不大，电阻率近似与杂质浓度成反比；重掺杂时杂质不能全部电离，迁移率也明显下降，电阻率偏离反比关系。
+
+④ 温度的影响：本征半导体的 $\nit$ 随温度指数增大，电阻率单调下降。杂质半导体分三段：低温杂质电离区，载流子增多、电离杂质散射减弱，电阻率下降；饱和区，载流子浓度不变、晶格散射增强，电阻率上升；本征激发区，$\nit$ 急剧增加，电阻率急剧下降。
+
+\tkw 只写公式、不讲机理会丢分，因为题目问的是与哪些因素有关。另一个常见错误是把饱和区说成电阻率不变：这一段载流子浓度确实不变，但迁移率随温度升高而下降，所以电阻率是随温度上升的。
+\end{tiku}
+
+% ---------------------------------------------------------------------
+\subsection{平均自由时间、热运动速度与漂移速度}
+
+\begin{tiku}{X-25-1}{习题课 p25（习题 4.2）}{高纯锗的热运动速度、平均自由时间、自由程和漂移速度}\label{tk:drift-x25}
+\tkq 在室温下，高纯锗的电子迁移率 $\mu_n=3900\,\mathrm{cm^2/(V\cdot s)}$。设电子的有效质量 $m_n=0.3m\approx3\times10^{-28}\,\mathrm g$，试计算：（1）热运动速度平均值 $\bar v$（取方均根速度）；（2）平均自由时间 $\tau$；（3）平均自由程 $l$；（4）在外加电场为 $10\,\mathrm{V/cm}$ 时的漂移速度 $v_d$，并简单讨论（3）和（4）中所得的结果。
+
+\tks 方均根速度来自能量均分，$\frac12m_nv^2=\frac32\kT$；平均自由时间由 $\mu_n=q\tau_n/\men$ 反解（\pageref{fml:tau-mu}）；平均自由程等于热运动速度乘平均自由时间，因为载流子在两次散射之间主要靠热运动跑路；漂移速度用 $|\bar v_d|=\mu\mathcal E$（\pageref{sec:mobility}）。全部换成国际单位最稳妥：$\mu_n=0.39\,\mathrm{m^2/(V\cdot s)}$，$m_n=3\times10^{-31}\,\mathrm{kg}$。为了和课件对照，本题按课件取 $\kT=0.026\,\mathrm{eV}$、$q=1.6\times10^{-19}\,\mathrm C$。
+
+\tka (1) 方均根速度：
+\begin{align*}
+\bar v&=\sqrt{\frac{3\kT}{m_n}}=\sqrt{\frac{3\times0.026\times1.6\times10^{-19}}{3\times10^{-31}}}\ \mathrm{m/s}\\
+&=2.04\times10^{5}\,\mathrm{m/s}=2.04\times10^{7}\,\mathrm{cm/s}.
+\end{align*}
+(2) 平均自由时间：
+\[ \tau=\frac{\mu_nm_n}{q}=\frac{0.39\times3\times10^{-31}}{1.6\times10^{-19}}\ \mathrm s=7.31\times10^{-13}\,\mathrm s. \]
+(3) 平均自由程：
+\[ l=\bar v\tau=2.04\times10^{7}\times7.31\times10^{-13}\ \mathrm{cm}=1.49\times10^{-5}\,\mathrm{cm}. \]
+(4) 电子逆着电场漂移：
+\[ v_d=-\mu_n\mathcal E=-3900\times10\ \mathrm{cm/s}=-3.90\times10^{4}\,\mathrm{cm/s}. \]
+讨论：$|v_d|/\bar v\approx1.9\times10^{-3}$，漂移速度远小于热运动速度。在一个平均自由时间里，电子沿电场方向只漂移 $|v_d|\tau=3.90\times10^{4}\times7.31\times10^{-13}\,\mathrm{cm}=2.85\times10^{-8}\,\mathrm{cm}$，约为平均自由程的五百分之一。也就是说，电子在频繁的散射之间主要做热运动，电场在每段自由飞行里添上的定向速度很小，所以弱场下 $\tau$ 由热运动决定、与电场无关，迁移率是常数（\pageref{sec:hot}）。平均自由程约 $150\,\mathrm{nm}$，比原子间距大几百倍，说明电子并不是每遇到一个原子就被散射一次。
+
+\tkw 课件解答把平均自由时间写成约 $7.5\times10^{-13}\,\mathrm s$，按它自己代入的 $0.39\times3\times10^{-31}/(1.6\times10^{-19})$ 算出来应是 $7.31\times10^{-13}\,\mathrm s$；平均自由程 $1.5\times10^{-5}\,\mathrm{cm}$ 不受影响。代数时最容易出错的是单位：迁移率必须换成 $\mathrm{m^2/(V\cdot s)}$ 才能和 kg、C 配套，直接代 3900 会差 $10^4$ 倍；有效质量给的是克，要先换成千克。方均根速度里用的是有效质量 $m_n$，不是自由电子质量。
+\end{tiku}
+
+\begin{tiku}{L-4-19}{}{硅中电子的热运动速度与强场下的漂移速度}\label{tk:drift-l19}
+\tkq 假设 Si 中电子的平均动能为 $3k_0T/2$，试求室温时电子热运动的均方根速度。如将 Si 置于 $10\,\mathrm{V/cm}$ 的电场中，证明电子的平均漂移速度小于热运动速度，设电子迁移率为 $1500\,\mathrm{cm^2/(V\cdot s)}$。如仍设迁移率为上述数值，计算电场为 $10^4\,\mathrm{V/cm}$ 时的平均漂移速度，并与热运动速度作一比较。这时电子的实际平均漂移速度和迁移率应为多少？
+
+\tks 第一问与题~\ref{tk:drift-x25}同理，质量取电导有效质量 $m_{\mathrm c}=0.26m_0$（\pageref{fml:mc}），因为这里关心的是电子沿一个方向的运动。后两问用 $\bar v_d=\mu\mathcal E$ 算出数值，再与热运动速度比较。最后一问要用强电场下漂移速度趋于饱和的结论（\pageref{sec:hot}）：漂移速度一旦能和热运动速度相比，线性关系就不再成立。
+
+\tka (1) 由 $\frac12m_{\mathrm c}v^2=\frac32k_0T$：
+\begin{align*}
+v_{\mathrm{rms}}&=\sqrt{\frac{3k_0T}{m_{\mathrm c}}}=\sqrt{\frac{3\times1.381\times10^{-23}\times300}{0.26\times9.109\times10^{-31}}}\ \mathrm{m/s}\\
+&=2.29\times10^{5}\,\mathrm{m/s}=2.29\times10^{7}\,\mathrm{cm/s}.
+\end{align*}
+(2) $\mathcal E=10\,\mathrm{V/cm}$：
+\[ \bar v_d=\mu_n\mathcal E=1500\times10\ \mathrm{cm/s}=1.50\times10^{4}\,\mathrm{cm/s}\ll v_{\mathrm{rms}}, \]
+只有热运动速度的 $6.5\times10^{-4}$，所以漂移速度远小于热运动速度。
+
+(3) $\mathcal E=10^4\,\mathrm{V/cm}$，仍按线性关系：
+\[ \bar v_d=\mu_n\mathcal E=1500\times10^{4}\ \mathrm{cm/s}=1.50\times10^{7}\,\mathrm{cm/s}, \]
+与热运动速度同一数量级，约为它的 0.65 倍。
+
+(4) 漂移速度已经能和热运动速度相比，散射随电场加剧，$\tau$ 变短，$\bar v_d=\mu\mathcal E$ 不再成立。硅中电子在这样的电场下漂移速度趋于饱和，实际约为 $10^{7}\,\mathrm{cm/s}$（\pageref{ex:hot}），对应的迁移率约为
+\[ \mu=\frac{\bar v_d}{\mathcal E}\approx\frac{10^{7}}{10^{4}}\ \mathrm{cm^2/(V\cdot s)}=1\times10^{3}\,\mathrm{cm^2/(V\cdot s)}, \]
+比弱场下的 1500 小，而且电场再增大时还会继续下降。
+
+\tkw 方均根速度里的质量取法会影响数值：用自由电子质量 $m_0$ 得 $1.17\times10^{7}\,\mathrm{cm/s}$，用电导有效质量得 $2.29\times10^{7}\,\mathrm{cm/s}$，两者同一数量级，结论不变，答题时写明取了哪一个即可。最后一问不能照搬 $1.50\times10^{7}\,\mathrm{cm/s}$，题目问实际值，要的正是线性关系只在弱场下成立这一点。
+\end{tiku}
+
+% ---------------------------------------------------------------------
+\subsection{由掺杂求载流子浓度和电导率}
+
+\begin{tiku}{Z-47-1}{}{补偿硅中的漂移电流密度}\label{tk:drift-z47}
+\tkq 例 1：$T=300\,\mathrm K$ 时，硅的掺杂浓度为 $\NA=10^{14}\,\mathrm{cm^{-3}}$，$\ND=10^{15}\,\mathrm{cm^{-3}}$，电子的迁移率 $\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$，空穴的迁移率 $\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$。若外加电场强度 $\mathcal E=35\,\mathrm{V/cm}$，求漂移电流密度。
+
+\tks 分两步。先按补偿求载流子浓度（\pageref{sec:compensated}）：室温下杂质全部电离，受主先吃掉一部分施主电子，$n_0=\ND-\NA$，少子由 $n_0p_0=\nit^2$ 求出。再代入 $J=q(n_0\mu_n+p_0\mu_p)\mathcal E$（\pageref{fml:sigma-np}）。这道题就是本章的例题（\pageref{ex:drift-comp}），这里给出完整的答卷写法。
+
+\tka 
+\begin{align*}
+n_0&=\ND-\NA=10^{15}-10^{14}=9.00\times10^{14}\,\mathrm{cm^{-3}},\\
+p_0&=\frac{\nit^2}{n_0}=\frac{(1.5\times10^{10})^2}{9.00\times10^{14}}=2.50\times10^{5}\,\mathrm{cm^{-3}}\ll n_0,\\
+J&=q(n_0\mu_n+p_0\mu_p)\mathcal E\approx qn_0\mu_n\mathcal E\\
+&=1.602\times10^{-19}\times9.00\times10^{14}\times1350\times35\ \mathrm{A/cm^2}\\
+&=6.81\,\mathrm{A/cm^2}.
+\end{align*}
+空穴项只有 $qp_0\mu_p\mathcal E=6.73\times10^{-10}\,\mathrm{A/cm^2}$，完全可以忽略。
+
+\tkw 课件取 $q=1.6\times10^{-19}\,\mathrm C$ 得 $6.80\,\mathrm{A/cm^2}$，取 $1.602\times10^{-19}$ 得 6.81，两者都对。最容易错的是把 $n_0$ 写成 $\ND=10^{15}$，忘了受主先抵消掉一部分电子。题目给了迁移率就照用；严格说补偿材料的迁移率由 $\ND+\NA$ 决定，这里两者只差 10\%，影响不大。
+\end{tiku}
+
+\begin{tiku}{X-24-1}{习题课 p24（习题 4.1）}{由本征电阻率求本征浓度，再求掺锑锗的电阻率}\label{tk:drift-x24}
+\tkq 室温下，本征锗的电阻率为 $47\,\Omega\cdot\mathrm{cm}$，试求本征载流子浓度。若掺入锑杂质，使每 $10^6$ 个锗原子中有一个杂质原子，计算室温下电子浓度和空穴浓度。设杂质全部电离。锗原子的浓度为 $4.4\times10^{22}\,\mathrm{cm^{-3}}$，试求该掺杂锗材料的电阻率。设 $\mu_n=3600\,\mathrm{cm^2/(V\cdot s)}$，$\mu_p=1700\,\mathrm{cm^2/(V\cdot s)}$，且认为不随掺杂而变化。$\nit=2.5\times10^{13}\,\mathrm{cm^{-3}}$。
+
+\tks 第一问由本征电阻率 $\rho_i=1/[\nit q(\mu_n+\mu_p)]$ 反解 $\nit$（\pageref{fml:sigma-np}）。锑是 V 族元素，在锗里作施主，杂质浓度等于锗原子浓度乘 $10^{-6}$。杂质全部电离且 $\ND\gg\nit$，电子浓度就是 $\ND$，空穴浓度由浓度积 $n_0p_0=\nit^2$ 求（\pageref{fml:np}）。电阻率只需电子一项。
+
+\tka 
+\begin{align*}
+\nit&=\frac1{\rho_iq(\mu_n+\mu_p)}=\frac1{47\times1.602\times10^{-19}\times(3600+1700)}=2.51\times10^{13}\,\mathrm{cm^{-3}},\\
+\ND&=4.4\times10^{22}\times10^{-6}=4.40\times10^{16}\,\mathrm{cm^{-3}},\\
+n_0&=\ND=4.40\times10^{16}\,\mathrm{cm^{-3}},\\
+p_0&=\frac{\nit^2}{n_0}=\frac{(2.5\times10^{13})^2}{4.40\times10^{16}}=1.42\times10^{10}\,\mathrm{cm^{-3}},\\
+\rho&\approx\frac1{n_0q\mu_n}=\frac1{4.40\times10^{16}\times1.602\times10^{-19}\times3600}=3.94\times10^{-2}\,\Omega\cdot\mathrm{cm}.
+\end{align*}
+只掺入百万分之一的锑，电阻率就从 $47\,\Omega\cdot\mathrm{cm}$ 降到 $0.0394\,\Omega\cdot\mathrm{cm}$，降低了一千多倍。
+
+\tkw 课件答案 $\rho=4\times10^{-2}\,\Omega\cdot\mathrm{cm}$ 是 $3.94\times10^{-2}$ 的约数，没有错。常见的错误是把锑当成受主，或者在 $n_0p_0=\nit^2$ 里误用了硅的 $\nit$。题目最后给的 $\nit=2.5\times10^{13}$ 与第一问反解的结果一致，后面统一用它即可。
+\end{tiku}
+
+\begin{tiku}{L-4-2}{}{本征硅与掺百万分之一砷的硅的电导率}\label{tk:drift-l2}
+\tkq 试计算本征 Si 在室温时的电导率，设电子和空穴迁移率分别为 $1450\,\mathrm{cm^2/(V\cdot s)}$ 和 $500\,\mathrm{cm^2/(V\cdot s)}$。当掺入百万分之一的 As 后，设杂质全部电离，试计算其电导率。比本征 Si 的电导率增大了多少倍？
+
+\tks 本征电导率 $\sigma_i=\nit q(\mu_n+\mu_p)$，$\nit$ 取 $1.5\times10^{10}\,\mathrm{cm^{-3}}$（\pageref{fml:ni}）。As 是施主，百万分之一指杂质原子数占硅原子数的 $10^{-6}$，硅的原子密度是 $5.00\times10^{22}\,\mathrm{cm^{-3}}$，于是 $\ND$ 就知道了。全部电离后 $n_0=\ND\gg\nit$，电导率只需电子一项（\pageref{fml:sigma-np}）。
+
+\tka 
+\begin{align*}
+\sigma_i&=\nit q(\mu_n+\mu_p)=1.5\times10^{10}\times1.602\times10^{-19}\times(1450+500)\ \mathrm{S/cm}\\
+&=4.69\times10^{-6}\,\mathrm{S/cm},\\
+\ND&=5.00\times10^{22}\times10^{-6}=5.00\times10^{16}\,\mathrm{cm^{-3}},\\
+\sigma&\approx\ND q\mu_n=5.00\times10^{16}\times1.602\times10^{-19}\times1450\ \mathrm{S/cm}=11.6\,\mathrm{S/cm},\\
+\frac{\sigma}{\sigma_i}&=\frac{11.6}{4.69\times10^{-6}}=2.48\times10^{6}.
+\end{align*}
+电导率增大了约 $2.5\times10^{6}$ 倍。
+
+\tkw 题目让迁移率不随掺杂变化，这是为了简化。实际上 $5\times10^{16}\,\mathrm{cm^{-3}}$ 的掺杂已经使电离杂质散射明显增强，电子迁移率比 1450 小（\pageref{fig:mu-N}），真实的电导率要小一些，但增大约百万倍的结论不变。另一个常见错误是把百万分之一理解成质量之比，这里指的是原子数之比。
+\end{tiku}
+
+\begin{tiku}{L-4-3}{}{由 p 型硅的电阻率求多子和少子浓度}\label{tk:drift-l3}
+\tkq 电阻率为 $10\,\Omega\cdot\mathrm m$ 的 p 型 Si 样品，试计算室温时多数载流子和少数载流子浓度。
+
+\tks 先换单位，$10\,\Omega\cdot\mathrm m=1000\,\Omega\cdot\mathrm{cm}$。电阻率这么大，说明掺杂很轻，杂质全部电离，迁移率取轻掺杂时的 $\mu_p=500\,\mathrm{cm^2/(V\cdot s)}$（\pageref{tab:mu300}）。由 $\rho=1/(pq\mu_p)$ 反求空穴浓度，再由浓度积求电子浓度（\pageref{fml:np}）。
+
+\tka 
+\begin{align*}
+p_0&=\frac1{\rho q\mu_p}=\frac1{1000\times1.602\times10^{-19}\times500}=1.25\times10^{13}\,\mathrm{cm^{-3}},\\
+n_0&=\frac{\nit^2}{p_0}=\frac{(1.5\times10^{10})^2}{1.25\times10^{13}}=1.80\times10^{7}\,\mathrm{cm^{-3}}.
+\end{align*}
+检验：$p_0\gg\nit$，电子电导与空穴电导之比 $n_0\mu_n/(p_0\mu_p)$ 只有约 $4\times10^{-6}$，只用空穴一项是合理的。
+
+\tkw 最常见的错误出在单位上，$\Omega\cdot\mathrm m$ 不换成 $\Omega\cdot\mathrm{cm}$ 就代入，浓度会差 100 倍。题目没给迁移率，答题时要写明取的是哪个值；用 480 算得 $p_0=1.30\times10^{13}\,\mathrm{cm^{-3}}$，是同一数量级。
+\end{tiku}
+
+\begin{tiku}{L-4-5}{}{由掺硼质量求受主浓度和电阻率}\label{tk:drift-l5}
+\tkq 500 g 的 Si 单晶，掺有 $4.5\times10^{-5}\,\mathrm g$ 的 B，设杂质全部电离，试求该材料的电阻率（设 $\mu_p=500\,\mathrm{cm^2/(V\cdot s)}$，硅单晶的密度为 $2.33\,\mathrm{g/cm^3}$，B 原子量为 10.8）。
+
+\tks 关键是把质量换成浓度。硼原子数等于硼的质量除以摩尔质量再乘阿伏伽德罗常数，晶体体积等于硅的质量除以密度，两者相除就是受主浓度 $\NA$。硼是 III 族受主，全部电离后 $p_0=\NA$，再用 $\rho=1/(pq\mu_p)$（\pageref{fml:sigma-np}）。
+
+\tka 
+\begin{align*}
+V&=\frac{500}{2.33}\ \mathrm{cm^3}=215\,\mathrm{cm^3},\\
+N_{\mathrm B}&=\frac{4.5\times10^{-5}}{10.8}\times6.022\times10^{23}=2.51\times10^{18},\\
+\NA&=\frac{N_{\mathrm B}}V=\frac{2.51\times10^{18}}{215}\ \mathrm{cm^{-3}}=1.17\times10^{16}\,\mathrm{cm^{-3}},\\
+\rho&=\frac1{\NA q\mu_p}=\frac1{1.17\times10^{16}\times1.602\times10^{-19}\times500}\ \Omega\cdot\mathrm{cm}=1.07\,\Omega\cdot\mathrm{cm}.
+\end{align*}
+
+\tkw 体积要用硅的质量和密度来算，不是硼的。原子量 10.8 的单位是 $\mathrm{g/mol}$，与质量用克配套。$\NA=1.17\times10^{16}\,\mathrm{cm^{-3}}$ 已经超过 $10^{16}$，实际空穴迁移率比 500 略小（\pageref{fig:mu-N}），题目给了就按 500 算。
+\end{tiku}
+
+\begin{tiku}{L-4-17}{}{最小电导率的条件及锗、硅的数值}\label{tk:drift-l17}
+\tkq ① 证明当 $\mu_n\neq\mu_p$ 且电子浓度 $n=\nit\sqrt{\mu_p/\mu_n}$，$p=\nit\sqrt{\mu_n/\mu_p}$ 时，材料的电导率最小，并求 $\sigma_{\min}$ 的表达式；② 试求 300 K 时 Ge 和 Si 样品的最小电导率的数值，并和本征电导率相比较。
+
+\tks 热平衡时 $p=\nit^2/n$，电导率 $\sigma=q(n\mu_n+p\mu_p)$ 就成了 $n$ 一个变量的函数，对 $n$ 求极值即可（\pageref{fml:sigma-np}，\pageref{fml:np}）。物理上可以这样理解：往本征材料里加一点受主，把一部分电子换成空穴，由于 $\mu_p<\mu_n$，减少的电子电导大于增加的空穴电导，电导率先降后升，所以最小值出现在略偏 p 型的地方。
+
+\tka ① 求极值：
+\begin{align*}
+\sigma(n)&=q\Big(n\mu_n+\frac{\nit^2}{n}\mu_p\Big),\\
+\frac{\dd\sigma}{\dd n}&=q\Big(\mu_n-\frac{\nit^2}{n^2}\mu_p\Big)=0
+\ \Longrightarrow\ n=\nit\sqrt{\frac{\mu_p}{\mu_n}},\qquad p=\frac{\nit^2}{n}=\nit\sqrt{\frac{\mu_n}{\mu_p}},\\
+\frac{\dd^2\sigma}{\dd n^2}&=\frac{2q\nit^2\mu_p}{n^3}>0\quad\text{（是极小值）},\\
+\sigma_{\min}&=q\Big(\nit\sqrt{\frac{\mu_p}{\mu_n}}\,\mu_n+\nit\sqrt{\frac{\mu_n}{\mu_p}}\,\mu_p\Big)=2q\nit\sqrt{\mu_n\mu_p}.
+\end{align*}
+与本征电导率相比，$\dfrac{\sigma_i}{\sigma_{\min}}=\dfrac{\mu_n+\mu_p}{2\sqrt{\mu_n\mu_p}}\ge1$，算术平均不小于几何平均，等号只在 $\mu_n=\mu_p$ 时成立，所以 $\mu_n\neq\mu_p$ 时最小电导率一定小于本征电导率。
+
+② 迁移率取本章的表（\pageref{tab:mu300}），$\nit$ 取\pageref{fml:ni}的测量值：
+\begin{align*}
+\text{Ge：}\ \sigma_{\min}&=2\times1.602\times10^{-19}\times2.4\times10^{13}\times\sqrt{3900\times1900}\ \mathrm{S/cm}=2.09\times10^{-2}\,\mathrm{S/cm},\\
+\sigma_i&=2.4\times10^{13}\times1.602\times10^{-19}\times(3900+1900)\ \mathrm{S/cm}=2.23\times10^{-2}\,\mathrm{S/cm},\qquad \frac{\sigma_i}{\sigma_{\min}}=1.07;\\
+\text{Si：}\ \sigma_{\min}&=2\times1.602\times10^{-19}\times1.5\times10^{10}\times\sqrt{1350\times500}\ \mathrm{S/cm}=3.95\times10^{-6}\,\mathrm{S/cm},\\
+\sigma_i&=1.5\times10^{10}\times1.602\times10^{-19}\times(1350+500)\ \mathrm{S/cm}=4.45\times10^{-6}\,\mathrm{S/cm},\qquad \frac{\sigma_i}{\sigma_{\min}}=1.13.
+\end{align*}
+两种材料的最小电导率都只比本征值小百分之几到十几，$\mu_n/\mu_p$ 越大，两者差得越多。
+
+\tkw 很多人以为本征材料的电导率最小，其实最小值出现在 $p/n=\mu_n/\mu_p$ 的弱 p 型材料里，这时 $p>n$。第二问的迁移率和 $\nit$ 题目没给，要写明取值；Si 的空穴迁移率若取 480，比值为 1.14。
+\end{tiku}
+
+% ---------------------------------------------------------------------
+\subsection{本征激发不能忽略：补偿与升温}
+
+\begin{tiku}{X-28-1}{习题课 p28（习题 4.4）}{补偿锗中本征浓度与净杂质可比，求电场强度}\label{tk:drift-x28}
+\tkq 在半导体锗材料中掺入施主杂质浓度 $\ND=10^{14}\,\mathrm{cm^{-3}}$，受主杂质浓度 $\NA=7\times10^{13}\,\mathrm{cm^{-3}}$；设室温下本征锗材料的电阻率 $\rho_i=60\,\Omega\cdot\mathrm{cm}$，假设电子和空穴的迁移率分别为 $\mu_n=3800\,\mathrm{cm^2/(V\cdot s)}$，$\mu_p=1800\,\mathrm{cm^2/(V\cdot s)}$，若流过样品的电流密度为 $52.3\,\mathrm{mA/cm^2}$，求所加的电场强度。
+
+\tks 先由 $\rho_i$ 求出 $\nit\approx1.86\times10^{13}\,\mathrm{cm^{-3}}$，会发现它和净施主浓度 $\ND-\NA=3\times10^{13}\,\mathrm{cm^{-3}}$ 是同一数量级，所以不能再简单地取 $n_0=\ND-\NA$，要把电中性条件 $p_0+\ND=n_0+\NA$ 和浓度积 $n_0p_0=\nit^2$ 联立，解一个二次方程（补偿材料的过渡区，\pageref{sec:compensated}）。求出 $n_0$、$p_0$ 以后，两种载流子都要计入电导率，最后由 $\mathcal E=J/\sigma$ 求电场（\pageref{fml:ohm}）。
+
+\tka 本征载流子浓度：
+\[ \nit=\frac1{\rho_iq(\mu_n+\mu_p)}=\frac1{60\times1.602\times10^{-19}\times(3800+1800)}=1.86\times10^{13}\,\mathrm{cm^{-3}}. \]
+电中性条件 $p_0+\ND=n_0+\NA$ 与 $p_0=\nit^2/n_0$ 联立：
+\begin{align*}
+&n_0^2-(\ND-\NA)n_0-\nit^2=0,\\
+n_0&=\frac{\ND-\NA}2+\frac{\sqrt{(\ND-\NA)^2+4\nit^2}}2=\frac{3\times10^{13}}2+\frac{4.78\times10^{13}}2=3.89\times10^{13}\,\mathrm{cm^{-3}},\\
+p_0&=\frac{\nit^2}{n_0}=\frac{(1.86\times10^{13})^2}{3.89\times10^{13}}=8.89\times10^{12}\,\mathrm{cm^{-3}}.
+\end{align*}
+电导率和电场：
+\begin{align*}
+\sigma&=q(n_0\mu_n+p_0\mu_p)\\
+&=1.602\times10^{-19}\times(3.89\times10^{13}\times3800+8.89\times10^{12}\times1800)\ \mathrm{S/cm}\\
+&=2.62\times10^{-2}\,\mathrm{S/cm},\\
+\mathcal E&=\frac J\sigma=\frac{52.3\times10^{-3}}{2.62\times10^{-2}}\ \mathrm{V/cm}=2.00\,\mathrm{V/cm}.
+\end{align*}
+
+\tkw 课件解答的最终结果 $\mathcal E=1.996\,\mathrm{V/cm}$ 是对的，但中间有几处印刷错误，照抄会出错：$\nit$ 式子分母里的迁移率应为 $3800+1800$，课件印成了 $3800-1800$；电中性条件应为 $p_0+\ND^+=n_0+\NA^-$，课件把 $\ND^+$ 印成 $\ND^-$、把 $n_0$ 印成 $\nit$；联立后的方程首项应为 $n_0^2$，课件印成 $\nit^2$；代数时 $-(\NA-\ND)=3\times10^{13}$ 印成了 $3\times10^{10}$，$n_0$ 的结果和 $p_0$ 式中的分母也印错了数量级，按上面的推导应为 $3.89\times10^{13}$。本题最容易犯的错误是直接取 $n_0=\ND-\NA=3\times10^{13}$ 并忽略空穴，这样得到 $\sigma=1.83\times10^{-2}\,\mathrm{S/cm}$、$\mathcal E=2.86\,\mathrm{V/cm}$，偏大四成多。
+\end{tiku}
+
+\begin{tiku}{X-27-1}{习题课 p27（习题 4.3）}{本征硅热敏电阻随温度的变化}\label{tk:drift-x27}
+\tkq 用本征硅材料制成的一个热敏电阻，在 290 K 时的电阻值是 $500\,\Omega$。设硅的禁带宽度 $\Eg=1.12\,\mathrm{eV}$，且认为不随温度变化，若假设载流子迁移率不变，试估计在 325 K 时热敏电阻的近似值。
+
+\tks 本征材料 $\sigma=\nit q(\mu_n+\mu_p)$，迁移率不变时电阻只随 $\nit$ 变化，$R\propto1/\nit$。而 $\nit\propto T^{3/2}\ee^{-\Eg/2\kT}$（\pageref{fml:ni}），所以两个温度下的电阻之比只剩幂次因子和指数因子，未知的比例常数约掉了。这也是电阻率随温度变化中本征情形的定量版本（\pageref{sec:rho-NT}）。
+
+\tka 
+\begin{align*}
+\frac{R_2}{R_1}&=\frac{n_{\mathrm i}(T_1)}{n_{\mathrm i}(T_2)}=\Big(\frac{T_2}{T_1}\Big)^{-3/2}\exp\Big[\frac{\Eg}{2k_0}\Big(\frac1{T_2}-\frac1{T_1}\Big)\Big],\\
+\frac{\Eg}{2k_0}&=\frac{1.12}{2\times8.617\times10^{-5}}\ \mathrm K=6.50\times10^{3}\,\mathrm K,\\
+\Big(\frac{325}{290}\Big)^{-3/2}&=0.843,\qquad
+\exp\Big[6.50\times10^{3}\times\Big(\frac1{325}-\frac1{290}\Big)\Big]=\ee^{-2.41}=0.0895,\\
+\frac{R_2}{R_1}&=0.843\times0.0895=0.0755,\\
+R_2&=500\times0.0755\ \Omega=37.7\,\Omega.
+\end{align*}
+温度只升高 35 K，电阻就降到原来的约 7.5\%，本征半导体正是因为这样灵敏才能做热敏电阻。
+
+\tkw 课件答案约 $38.1\,\Omega$，是把两个温度下的指数 $\Eg/2k_0T$ 分别取成 19.9 和 22.3 后相减得到的，更精确的值是 20.0 和 22.4，算出 $37.7\,\Omega$，两者只在第三位有效数字上有差别。另外课件写成 $R_2/500=(290/325)^{-3/2}\ee^{\cdots}$，幂次因子的指数符号印反了，应为 $(325/290)^{-3/2}$，也就是 $(290/325)^{3/2}=0.843$，课件代数时用的正是这个数。最常见的错误是漏掉 $T^{3/2}$ 因子，只算指数项，得到 $44.8\,\Omega$；或者把指数里的 2 漏掉，结果差得更远。
+\end{tiku}
+
+\begin{tiku}{L-4-11}{}{轻掺 p 型硅在室温和 400 K 的电导率与电流}\label{tk:drift-l11}
+\tkq 截面积为 $10^{-3}\,\mathrm{cm^2}$，掺杂浓度为 $10^{13}\,\mathrm{cm^{-3}}$ 的 p 型 Si 样品，样品内部加有强度为 $10^3\,\mathrm{V/cm}$ 的电场，求：① 室温时样品的电导率及流过样品的电流密度和电流；② 400 K 时样品的电导率及流过样品的电流密度和电流。
+
+\tks 室温下 $\NA=10^{13}\gg\nit$，$p_0=\NA$，按 $\sigma=pq\mu_p$ 计算即可。400 K 时要先估计 $\nit$：由 $\nit\propto T^{3/2}\ee^{-\Eg/2\kT}$ 从 300 K 的值换算（\pageref{fml:ni}，$\Eg$ 取 1.12 eV 不变），会发现 $\nit$ 已经升到 $10^{12}$ 量级，和 $\NA$ 可以相比，必须像题~\ref{tk:drift-x28}那样解电中性方程。轻掺杂时迁移率由晶格散射决定，按 $\mu\propto T^{-3/2}$ 换算（\pageref{rcp:mu}）。题目没给迁移率，取 $\mu_n=1450$、$\mu_p=500\,\mathrm{cm^2/(V\cdot s)}$，与题~\ref{tk:drift-l2}相同。
+
+\tka ① 300 K：
+\begin{align*}
+\sigma&=\NA q\mu_p=10^{13}\times1.602\times10^{-19}\times500\ \mathrm{S/cm}=8.01\times10^{-4}\,\mathrm{S/cm},\\
+J&=\sigma\mathcal E=8.01\times10^{-4}\times10^{3}\ \mathrm{A/cm^2}=0.801\,\mathrm{A/cm^2},\\
+I&=JS=0.801\times10^{-3}\ \mathrm A=0.801\,\mathrm{mA}.
+\end{align*}
+② 400 K。先换算本征载流子浓度：
+\begin{align*}
+\nit(400)&=\nit(300)\Big(\frac{400}{300}\Big)^{3/2}\exp\Big[\frac{\Eg}{2k_0}\Big(\frac1{300}-\frac1{400}\Big)\Big]\\
+&=1.5\times10^{10}\times1.54\times\ee^{5.42}\ \mathrm{cm^{-3}}=5.19\times10^{12}\,\mathrm{cm^{-3}}.
+\end{align*}
+再由 $p_0=n_0+\NA$ 与 $n_0p_0=\nit^2$ 联立：
+\begin{align*}
+p_0&=\frac{\NA}2+\sqrt{\frac{\NA^2}4+\nit^2}=5\times10^{12}+\sqrt{(5\times10^{12})^2+(5.19\times10^{12})^2}=1.22\times10^{13}\,\mathrm{cm^{-3}},\\
+n_0&=\frac{\nit^2}{p_0}=\frac{(5.19\times10^{12})^2}{1.22\times10^{13}}=2.21\times10^{12}\,\mathrm{cm^{-3}}.
+\end{align*}
+迁移率按晶格散射换算，再求电导率：
+\begin{align*}
+\mu_p(400)&=500\times(4/3)^{-3/2}=325\,\mathrm{cm^2/(V\cdot s)},\qquad
+\mu_n(400)=1450\times(4/3)^{-3/2}=942\,\mathrm{cm^2/(V\cdot s)},\\
+\sigma&=q(p_0\mu_p+n_0\mu_n)=1.602\times10^{-19}\times(1.22\times10^{13}\times325+2.21\times10^{12}\times942)\ \mathrm{S/cm}\\
+&=9.69\times10^{-4}\,\mathrm{S/cm},\\
+J&=\sigma\mathcal E=0.969\,\mathrm{A/cm^2},\qquad I=JS=0.969\,\mathrm{mA}.
+\end{align*}
+升温到 400 K，迁移率下降了约三分之一，但本征激发补进来的电子和空穴更多，电导率反而略有上升，说明这个轻掺杂样品已经开始进入本征激发区（\pageref{fml:rho-T}）。
+
+\tkw 400 K 时如果仍取 $p_0=\NA$、只换算迁移率，会得到 $\sigma=5.20\times10^{-4}\,\mathrm{S/cm}$，电导率下降，结论正好相反。轻掺杂样品进入本征区的温度很低，遇到升温的题，一定要先估算 $\nit$，再决定用哪个温区的公式。如果计入 $\Eg$ 随温度升高而变窄，$\nit(400)$ 还会更大，本征激发的作用更明显。
+\end{tiku}
+
+% ---------------------------------------------------------------------
+\subsection{霍尔效应}
+
+\begin{tiku}{Z-54-1}{总复习 p53 到 p55}{霍尔系数与霍尔电压的推导}\label{tk:drift-z54}
+\tkq 霍尔效应（复习要点，推导型）：霍尔电场 $\mathcal E_y=R_HJ_xB_z$，比例系数 $R_H=\dfrac{\mathcal E_y}{J_xB_z}$ 称为霍尔系数。实验中通过测量霍尔电压测霍尔系数，从而确定半导体的导电类型和载流子浓度。设矩形样品长 $l$、宽 $b$、厚 $d$，由 $J_x=\dfrac{I_x}{bd}$ 得霍尔电压 $V_H=\mathcal E_yb=R_H\dfrac{I_xB_z}{d}$，即 $R_H=\dfrac{V_Hd}{I_xB_z}$。
+
+\tks 复习要点要求能把这几个关系推出来，并会用 $R_H$ 判型、求浓度。推导分两步。第一步由横向力的平衡求 $R_H$：稳态时霍尔电场力抵消洛伦兹力，再用 $J_x=pqv_x$ 消去速度（\pageref{sec:hall-coef}）。第二步把场量换成测量量：霍尔电场乘宽度就是霍尔电压，电流密度等于电流除以截面积，宽度在中间约掉了（\pageref{fml:hall-volt}）。课件把宽度记作 $b$，本章正文记作 $W$，是同一个量。
+
+\tka 以 p 型为例，电流沿 $+x$，磁场沿 $+z$，空穴以速度 $v_x$ 沿 $+x$ 运动。
+
+① 洛伦兹力 $\bm F=q\bm v\times\bm B$ 沿 $-y$，大小为 $qv_xB_z$，空穴在 $-y$ 面积累，产生沿 $+y$ 的霍尔电场 $\mathcal E_y$。
+
+② 稳态时横向不再积累电荷，电场力与洛伦兹力平衡：
+\begin{align*}
+q\mathcal E_y&=qv_xB_z,\qquad J_x=pqv_x,\\
+\mathcal E_y&=v_xB_z=\frac1{pq}J_xB_z\ \Longrightarrow\ R_H=\frac{\mathcal E_y}{J_xB_z}=\frac1{pq}>0 .
+\end{align*}
+n 型时电子逆着电流运动，同样被推向 $-y$ 面，那里积累负电荷，$\mathcal E_y$ 沿 $-y$，得 $R_H=-\dfrac1{nq}<0$（\pageref{fml:hall-coef}）。
+
+③ 换成测量量：
+\begin{align*}
+J_x&=\frac{I_x}{bd},\qquad V_H=\mathcal E_yb=R_HJ_xB_zb=R_H\frac{I_x}{bd}B_zb=R_H\frac{I_xB_z}{d},\\
+R_H&=\frac{V_Hd}{I_xB_z}.
+\end{align*}
+
+④ 应用：$V_H$ 与 $R_H$ 同号，$R_H>0$ 为 p 型，$R_H<0$ 为 n 型；载流子浓度 $p=\dfrac1{qR_H}$ 或 $n=-\dfrac1{qR_H}$。再测出电导率，$\mu_H=|R_H|\sigma$ 就是迁移率。
+
+\tkw 霍尔电压只与厚度 $d$ 有关，宽度 $b$ 在推导中约掉了，代数时最常见的错误是把 $b$ 和 $d$ 搞反，记住 $d$ 是沿磁场方向的那个尺寸。另外，电子和空穴被洛伦兹力推向同一侧，而不是相反的两侧，正因为如此，积累电荷的正负才能区分导电类型。这里假设所有载流子速度相同，计入速度分布时 $R_H$ 还要乘一个霍尔因子，题目不特别说明时取 1。
+\end{tiku}
+
+\begin{tiku}{Z-56-1}{}{由电阻和霍尔电压求霍尔迁移率和载流子浓度}\label{tk:drift-z56}
+\tkq 例题 1：长 30 mm、宽 6 mm、厚 1 mm 的 p 型半导体样品，其电阻值为 $500\,\Omega$。把它放置于垂直样品平面的 0.5 T 的磁场中，当通过样品的电流为 10 mA（长度方向）时，在宽度方向上出现 5 mV 的霍尔电压，试求样品的霍尔迁移率 $\mu_H$ 和载流子浓度。
+
+\tks 按霍尔测量题的套路（\pageref{rcp:hall}）：由电阻和尺寸求电导率，由霍尔电压求 $R_H$，再由 $R_H$ 求浓度，由 $|R_H|\sigma$ 求迁移率。磁场垂直于样品平面，也就是沿厚度方向，所以公式里的 $d$ 是 1 mm。霍尔部分统一用国际单位，并和课件一样取 $q=1.6\times10^{-19}\,\mathrm C$。本章的例题（\pageref{ex:hall-rev}）就是这道题。
+
+\tka 
+\begin{align*}
+\sigma&=\frac{L}{RS}=\frac{3\,\mathrm{cm}}{500\,\Omega\times(0.6\times0.1)\,\mathrm{cm^2}}=0.100\,\mathrm{S/cm}=10.0\,\mathrm{S/m},\\
+R_H&=\frac{V_Hd}{I_xB_z}=\frac{5\times10^{-3}\times10^{-3}}{10\times10^{-3}\times0.5}\ \mathrm{m^3/C}=1.00\times10^{-3}\,\mathrm{m^3/C}>0,\\
+p&=\frac1{qR_H}=\frac1{1.6\times10^{-19}\times10^{-3}}\ \mathrm{m^{-3}}=6.25\times10^{21}\,\mathrm{m^{-3}}=6.25\times10^{15}\,\mathrm{cm^{-3}},\\
+\mu_H&=R_H\sigma=1.00\times10^{-3}\times10.0\ \mathrm{m^2/(V\cdot s)}=1.00\times10^{-2}\,\mathrm{m^2/(V\cdot s)}=100\,\mathrm{cm^2/(V\cdot s)}.
+\end{align*}
+$R_H>0$，与 p 型相符。验算：$pq\mu_H=6.25\times10^{15}\times1.6\times10^{-19}\times100\,\mathrm{S/cm}=0.100\,\mathrm{S/cm}$，正好等于 $\sigma$。
+
+\tkw 课件这道题的浓度错了一个数量级：解答写 $p=6.2\times10^{20}\,\mathrm{m^{-3}}=6.2\times10^{14}\,\mathrm{cm^{-3}}$，而 $1/(1.6\times10^{-19}\times10^{-3})=6.25\times10^{21}\,\mathrm{m^{-3}}$，即 $6.25\times10^{15}\,\mathrm{cm^{-3}}$，用 $pq\mu_H=\sigma$ 验算也只有后者自洽；迁移率 $100\,\mathrm{cm^2/(V\cdot s)}$ 没有错。本题另一个容易错的地方是单位混用：电导率按厘米算出 $0.1\,\mathrm{S/cm}$，乘以单位为 $\mathrm{m^3/C}$ 的 $R_H$ 之前，要先换成 $10\,\mathrm{S/m}$。
+\end{tiku}
+
+\begin{tiku}{Z-57-1}{}{两种载流子时霍尔系数随温度变化的读图}\label{tk:drift-z57}
+\tkq 两种载流子的霍尔效应，霍尔系数 $R_H=\dfrac1q\dfrac{p\mu_p^2-n\mu_n^2}{(p\mu_p+n\mu_n)^2}$（设 $\mu_n>\mu_p$）。读图说明 $R_H$ 随温度的变化。（课件附图：纵轴为 $R_H$，横轴为 $1000/T$，向左温度升高；图中画有本征样品、p 型样品和 n 型样品的几条曲线。）
+
+\tks 读图的钥匙是分子 $p\mu_p^2-n\mu_n^2$ 的正负（\pageref{fml:hall-two}），它决定 $R_H$ 的符号，分母则决定大小。温度升高时，载流子先由杂质提供，后由本征激发提供（\pageref{fml:regions}），把每种样品在各温区的 $n$、$p$ 代进分子，就能逐段说出曲线怎样变化。本章正文按同一个公式画出了曲线（\pageref{sec:hall-two}），它的横轴方向与课件相反，读的时候注意。
+
+\tka 答案要点（$\mu_n>\mu_p$，记 $b=\mu_n/\mu_p>1$）：
+
+① 本征样品：$n=p=\nit$，分子 $\nit(\mu_p^2-\mu_n^2)<0$，$R_H=-\dfrac1{q\nit}\,\dfrac{b-1}{b+1}<0$。温度升高，$\nit$ 迅速增大，$|R_H|$ 快速减小。
+
+② p 型样品：强电离区 $p\gg n$，分子大于 0，$R_H\approx\dfrac1{pq}>0$。温度升高，本征激发使 $n$ 增加，$R_H$ 变小，到 $p\mu_p^2=n\mu_n^2$ 即 $p=nb^2$ 时 $R_H=0$；温度再升高，分子变负，$R_H<0$，先向负方向增大，经过一个负的极值后绝对值减小，最后趋近本征曲线。变号时 $p$ 仍是 $n$ 的 $b^2$ 倍，样品依然是 p 型。
+
+③ n 型样品：任何温度下都有 $n\mu_n^2>p\mu_p^2$，$R_H<0$。温度升高，载流子增多，$|R_H|$ 变小，慢慢接近本征的特性。
+
+④ 极高温度下 $n$、$p$ 都趋向 $\nit$，各条曲线汇合到本征曲线上。
+
+\tkw 课件图中本征那条曲线的注释写着 $\mu_p>\mu_n$，与标题的 $\mu_n>\mu_p$ 矛盾，是笔误，只有 $\mu_n>\mu_p$ 时本征样品的 $R_H$ 才是负的。读图时还要注意横轴是 $1000/T$，向左才是温度升高。最容易答错的是第②条：$R_H$ 过零并不意味着 $p=n$，而是 $p=nb^2$，所以高温下不能单凭 $R_H$ 的符号判断导电类型，本章例题（\pageref{ex:hall-two}）算出硅的 $b^2\approx7.9$。
+\end{tiku}

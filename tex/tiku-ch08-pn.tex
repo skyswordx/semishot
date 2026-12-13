@@ -1,0 +1,207 @@
+% 本章习题精解：pn 结。总复习和习题课里没有 pn 结的题，这里收刘恩科《半导体物理学》第七版第 6 章的课后题 8 道。
+% 数值核对见 tests/test_tiku_pn.py。
+\section{本章习题精解}\label{sec:tk-pn}
+总复习和习题课里都没有 pn 结的题，所以这一节从刘恩科教材第 6 章的课后题里挑了八道最常考的计算题。它们走的几乎是同一条路：先由接触电势差公式（\pageref{fml:vd}）求 $V_D$，再由势垒宽度公式（\pageref{fml:xd}）求 $X_D$ 和最大电场，最后接着算电容、电流或击穿电压，步骤和本章的套路（\pageref{rcp:pn-static}，\pageref{rcp:pn-iv}）一致。建议先做题 \ref{tk:L-6-1} 和题 \ref{tk:L-6-9}，把接触电势差和单边结的势垒宽度练熟；再做题 \ref{tk:L-6-12} 和题 \ref{tk:L-6-13}，看清最大电场怎样随反偏增大、增大到临界电场就击穿；题 \ref{tk:L-6-5} 和题 \ref{tk:L-6-6} 是连在一起的一对，从电阻率出发一直算到电流和电容，最能检验整章是否学通。文中硅取 $\nit=1.5\times10^{10}\,\mathrm{cm^{-3}}$、$\varepsilon_r\varepsilon_0=1.054\times10^{-12}\,\mathrm{F/cm}$，室温 $\kT=0.0259\,\mathrm{eV}$，题目另给的以题目为准。
+
+\subsection{接触电势差、势垒宽度与最大电场}
+
+\begin{tiku}{L-6-1}{}{锗突变结的接触电势差}\label{tk:L-6-1}
+\tkq 若 $\ND=5\times10^{15}\,\mathrm{cm^{-3}}$，$\NA=10^{17}\,\mathrm{cm^{-3}}$，求室温下 Ge 突变 pn 结的 $V_D$。
+
+\tks 题目只问接触电势差，直接用接触电势差公式（\pageref{fml:vd}）$V_D=(\kT/q)\ln(\NA\ND/\nit^2)$。这个公式成立的前提是两边杂质全部电离，锗的浅杂质电离能只有百分之一电子伏左右，室温下早就全部电离，所以 $n_{n0}\approx\ND$、$p_{p0}\approx\NA$ 可以直接代入。题目没有给 $\nit$，要查常数表（\pageref{tab:consts}），锗取 $\nit=2.4\times10^{13}\,\mathrm{cm^{-3}}$。做法和本章的课件例题（\pageref{ex:pn-vd}）里的锗结完全相同，只是 n 区浓度换成了 $5\times10^{15}\,\mathrm{cm^{-3}}$。
+
+\tka 先算对数里的比值，再乘 $\kT/q$：
+\begin{align*}
+\frac{\NA\ND}{\nit^2}&=\frac{10^{17}\times5\times10^{15}}{(2.4\times10^{13})^2}=\frac{5\times10^{32}}{5.76\times10^{26}}=8.68\times10^{5},\\
+V_D&=\frac{\kT}{q}\ln\frac{\NA\ND}{\nit^2}=0.0259\times\ln\big(8.68\times10^{5}\big)=0.0259\times13.67=0.354\,\mathrm V.
+\end{align*}
+检验：$V_D$ 小于锗的 $\Eg/q=0.67\,\mathrm V$，两边费米能级都在禁带里，结果合理。答：室温锗结的 $V_D\approx0.354\,\mathrm V$。
+
+\tkw 最常见的扣分点是 $\nit$ 取错，比如顺手用了硅的 $1.5\times10^{10}$，那样会得到 $0.736\,\mathrm V$，比锗的禁带还宽，一看就不对。另外，锗的 $\nit$ 在不同书里取 $2.0\times10^{13}$ 到 $2.4\times10^{13}\,\mathrm{cm^{-3}}$ 不等，取 $2.0\times10^{13}$ 时 $V_D=0.364\,\mathrm V$，两者只差 $0.01\,\mathrm V$，原因和本章锗结那个易错框（\pageref{ex:pn-vd} 之后）讲的一样，答卷上写明所取的 $\nit$ 即可。
+\end{tiku}
+
+\begin{tiku}{L-6-9}{}{单边突变结的势垒高度、势垒宽度和电场电势分布}\label{tk:L-6-9}
+\tkq 已知突变结两边杂质浓度为 $\NA=10^{16}\,\mathrm{cm^{-3}}$，$\ND=10^{20}\,\mathrm{cm^{-3}}$，① 求势垒高度和势垒宽度；② 画出 $\mathcal E(x)$、$V(x)$ 图。
+
+\tks 两边浓度相差四个数量级，这是一个 $\mathrm n^+\mathrm p$ 单边突变结，耗尽层几乎全部落在轻掺杂的 p 区。势垒高度是 $qV_D$，先由 \pageref{fml:vd} 求出 $V_D$；势垒宽度用 \pageref{fml:xd}，单边结只由轻掺杂一侧的浓度决定，$X_D\approx x_p\approx\sqrt{2\varepsilon_r\varepsilon_0V_D/(q\NA)}$。画图时照本章突变结的电荷、电场、电势三联图（\pageref{sec:pn-depl}）来画，只是把 n 侧的宽度缩到几乎为零。题目没有说材料，按室温硅计算。
+
+\tka ① 势垒高度：
+\begin{align*}
+V_D&=0.0259\times\ln\frac{10^{16}\times10^{20}}{(1.5\times10^{10})^2}=0.0259\times\ln\big(4.44\times10^{15}\big)=0.0259\times36.03=0.933\,\mathrm V,\\
+qV_D&=0.933\,\mathrm{eV}.
+\end{align*}
+势垒宽度（$\NA\ll\ND$，用单边公式）：
+\begin{align*}
+X_D\approx x_p&=\sqrt{\frac{2\varepsilon_r\varepsilon_0V_D}{q\NA}}=\sqrt{\frac{2\times1.054\times10^{-12}\times0.933}{1.602\times10^{-19}\times10^{16}}}=3.50\times10^{-5}\,\mathrm{cm}=0.350\,\mu\mathrm m,\\
+x_n&=\frac{\NA}{\NA+\ND}X_D\approx10^{-4}X_D=3.5\times10^{-9}\,\mathrm{cm},
+\end{align*}
+$x_n$ 只有 $0.035\,\mathrm{nm}$，完全可以忽略。
+
+② 最大电场在冶金结 $x=0$ 处：
+\[ |\mathcal E_m|=\frac{2V_D}{X_D}=\frac{2\times0.933}{3.50\times10^{-5}}=5.33\times10^{4}\,\mathrm{V/cm}. \]
+p 区里电荷密度是 $-q\NA$，电场从 $x=-x_p$ 处的零线性地增大到 $x=0$ 处的 $|\mathcal E_m|$，方向由 n 区指向 p 区（取负值）；n 侧耗尽层极薄，电场在 $x_n$ 这么短的距离里就陡然回到零。电势是电场的积分，在 p 区是一段开口向上的抛物线 $V(x)=\dfrac{q\NA}{2\varepsilon_r\varepsilon_0}(x+x_p)^2$，从 $V(-x_p)=0$ 升到 $x=0$ 处的 $V_D$，n 侧几乎是平的。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,x=4cm]
+\begin{scope}[y=0.9cm]
+\draw[->] (-1.25,0)--(0.4,0) node[right]{$x$};
+\draw[->] (0,-1.4)--(0,0.5) node[above]{$\mathcal E$};
+\draw[thick] (-1.25,0)--(-1,0)--(0,-1.1)--(0.02,0)--(0.35,0);
+\node[above] at (-1,0) {$-x_p$};
+\node[anchor=west] at (0.04,-1.1) {$-|\mathcal E_m|=-5.33\times10^{4}\,\mathrm{V/cm}$};
+\end{scope}
+\begin{scope}[yshift=-3.4cm,y=1cm]
+\draw[->] (-1.25,0)--(0.4,0) node[right]{$x$};
+\draw[->] (0,-0.2)--(0,1.4) node[above]{$V$};
+\draw[thick] (-1.25,0)--(-1,0);
+\draw[thick,domain=-1:0,samples=40] plot (\x,{(\x+1)^2});
+\draw[thick] (0,1)--(0.35,1);
+\node[below] at (-1,0) {$-x_p$};
+\node[anchor=west] at (0.36,1) {$V_D=0.933\,\mathrm V$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+答：势垒高度 $qV_D=0.933\,\mathrm{eV}$，势垒宽度 $X_D\approx0.350\,\mu\mathrm m$，几乎全在 p 区。
+
+\tkw 用单边公式时，根号里放的是\textbf{轻掺杂一侧}的浓度 $\NA$；误用了 $\ND=10^{20}$ 会得到 $0.0035\,\mu\mathrm m$，小了一百倍。另外势垒高度是能量 $qV_D$，单位是 eV，接触电势差 $V_D$ 的单位才是 V，两者数值相同但不能混写。还要说明一点，$\ND=10^{20}\,\mathrm{cm^{-3}}$ 的 n 区已经简并（按非简并公式算，$\EF$ 已在 $\Ec$ 之上约 $0.03\,\mathrm{eV}$，\pageref{sec:degenerate}），玻尔兹曼统计在那一侧不再严格成立，所以 $0.933\,\mathrm V$ 只是估算；它仍小于 $\Eg/q=1.12\,\mathrm V$，作为教材题的答案是可以接受的。
+\end{tiku}
+
+\begin{tiku}{L-6-12}{}{$\mathrm p^+\mathrm n$ 结平衡和反偏时的最大电场}\label{tk:L-6-12}
+\tkq 分别计算硅 $\mathrm p^+\mathrm n$ 结在平衡和反向电压 $45\,\mathrm V$ 时的最大电场强度。已知 $\ND=5\times10^{15}\,\mathrm{cm^{-3}}$，$V_D=0.7\,\mathrm V$。
+
+\tks 最大电场在冶金结处，由 \pageref{fml:xd}，$|\mathcal E_m|=q\ND x_n/(\varepsilon_r\varepsilon_0)=2(V_D-V)/X_D$。$\mathrm p^+\mathrm n$ 结的耗尽层几乎全在 n 区，$X_D\approx x_n=\sqrt{2\varepsilon_r\varepsilon_0(V_D-V)/(q\ND)}$，代进去消掉 $X_D$，得到一个只含已知量的式子
+\[ |\mathcal E_m|=\sqrt{\frac{2q\ND(V_D-V)}{\varepsilon_r\varepsilon_0}}. \]
+平衡时 $V=0$；反偏 $45\,\mathrm V$ 时 $V=-45\,\mathrm V$，$V_D-V=45.7\,\mathrm V$。由这个式子还能看出 $|\mathcal E_m|\propto\sqrt{V_D-V}$，反偏电压大了很多倍，电场只按平方根增大。
+
+\tka 平衡时：
+\begin{align*}
+|\mathcal E_m|&=\sqrt{\frac{2\times1.602\times10^{-19}\times5\times10^{15}\times0.7}{1.054\times10^{-12}}}=3.26\times10^{4}\,\mathrm{V/cm},\\
+X_D&=\frac{2V_D}{|\mathcal E_m|}=\frac{2\times0.7}{3.26\times10^{4}}=4.29\times10^{-5}\,\mathrm{cm}=0.429\,\mu\mathrm m.
+\end{align*}
+反偏 $45\,\mathrm V$ 时：
+\begin{align*}
+|\mathcal E_m|&=3.26\times10^{4}\times\sqrt{\frac{45.7}{0.7}}=3.26\times10^{4}\times8.08=2.64\times10^{5}\,\mathrm{V/cm},\\
+X_D&=\frac{2\times45.7}{2.64\times10^{5}}=3.47\times10^{-4}\,\mathrm{cm}=3.47\,\mu\mathrm m.
+\end{align*}
+答：平衡时 $|\mathcal E_m|=3.26\times10^{4}\,\mathrm{V/cm}$，反偏 $45\,\mathrm V$ 时 $|\mathcal E_m|=2.64\times10^{5}\,\mathrm{V/cm}$。后者已经接近硅的雪崩临界电场 $3\times10^{5}\,\mathrm{V/cm}$（\pageref{sec:pn-break}），这样掺杂的结再加十几伏就会击穿。
+
+\tkw 反偏时最容易忘记把 $V_D$ 加上，直接用 $45\,\mathrm V$ 算，结果是 $2.62\times10^{5}\,\mathrm{V/cm}$，这道题里只差 1\%，但电压小时（比如反偏 $1\,\mathrm V$）差别就很大，养成写 $V_D-V=V_D+|V|$ 的习惯。还有人把 $|\mathcal E_m|$ 当成随电压线性增大，用 $3.26\times10^{4}\times45.7/0.7$ 去算，得到 $2.1\times10^{6}\,\mathrm{V/cm}$，错在忽略了耗尽层也随电压变宽。
+\end{tiku}
+
+\begin{tiku}{L-6-8}{}{线性缓变结反偏时的势垒宽度}\label{tk:L-6-8}
+\tkq 设硅线性缓变结的杂质浓度梯度为 $5\times10^{23}\,\mathrm{cm^{-4}}$，$V_D$ 为 $0.7\,\mathrm V$，求反向电压为 $8\,\mathrm V$ 时的势垒区宽度。
+
+\tks 线性缓变结的电荷密度随位置线性变化，解泊松方程得到的势垒宽度是三分之一次方的关系（\pageref{fml:linear}），$X_D=\big[12\varepsilon_r\varepsilon_0V_D/(q\alpha_j)\big]^{1/3}$，加偏压后把 $V_D$ 换成 $V_D-V$。反偏 $8\,\mathrm V$ 即 $V=-8\,\mathrm V$，$V_D-V=8.7\,\mathrm V$。浓度梯度 $\alpha_j$ 的单位是 $\mathrm{cm^{-4}}$，和 $\varepsilon_r\varepsilon_0$（$\mathrm{F/cm}$）、$q$（C）配在一起，长度就得 cm。
+
+\tka 把 $V_D-V=8.7\,\mathrm V$ 代进线性缓变结的公式：
+\begin{align*}
+X_D&=\left[\frac{12\varepsilon_r\varepsilon_0(V_D-V)}{q\alpha_j}\right]^{1/3}=\left[\frac{12\times1.054\times10^{-12}\times8.7}{1.602\times10^{-19}\times5\times10^{23}}\right]^{1/3}\\
+&=\big(1.37\times10^{-15}\,\mathrm{cm^3}\big)^{1/3}=1.11\times10^{-5}\,\mathrm{cm}=0.111\,\mu\mathrm m.
+\end{align*}
+作为对照，零偏时 $X_D=(12\times1.054\times10^{-12}\times0.7/8.01\times10^{4})^{1/3}=0.0480\,\mu\mathrm m$，电压增大到 $8.7/0.7=12.4$ 倍，宽度只增大到 $12.4^{1/3}=2.32$ 倍。答：$X_D\approx0.111\,\mu\mathrm m$。
+
+\tkw 三个常见错误：把立方根当成突变结的平方根；漏掉公式里的系数 12；反偏电压没有和 $V_D$ 相加。算立方根时可以先把底数凑成 $10^{-15}$ 这样指数是 3 的倍数的形式，$1.37\times10^{-15}$ 开立方就是 $1.11\times10^{-5}$，不容易错位。
+\end{tiku}
+
+\subsection{理想二极管的电流}
+
+\begin{tiku}{L-6-5}{}{由电阻率求空穴电流与电子电流之比、饱和电流和正向电流}\label{tk:L-6-5}
+\tkq 一硅突变 pn 结，n 区的 $\rho_n=5\,\Omega\cdot\mathrm{cm}$，$\tau_p=1\,\mu\mathrm s$；p 区的 $\rho_p=0.1\,\Omega\cdot\mathrm{cm}$，$\tau_n=5\,\mu\mathrm s$，计算室温下空穴电流与电子电流之比、饱和电流密度，以及在正向电压 $0.3\,\mathrm V$ 时流过 pn 结的电流密度。
+
+\tks 这题考理想二极管的电流电压方程（\pageref{fml:shockley}），按求理想二极管电流的套路（\pageref{rcp:pn-iv}）一步步来。难点在于题目给的是电阻率而不是杂质浓度，所以要先倒过来查两样东西：由硅的电阻率与杂质浓度关系（\pageref{sec:rho-NT}，刘恩科图 4-15）读出两边的浓度，再由迁移率与杂质浓度的关系（\pageref{sec:mu-NT}，刘恩科图 4-14(a) 的少子曲线）读出\textbf{少子}迁移率，用爱因斯坦关系（\pageref{fml:einstein}）换成扩散系数，用 $L=\sqrt{D\tau}$（\pageref{fml:diffeq}）求扩散长度。注意参数的归属：$D_p,\tau_p,L_p$ 是 n 区里空穴的，$D_n,\tau_n,L_n$ 是 p 区里电子的。空穴电流与电子电流之比就是肖克莱方程里两项之比，$\nit^2$ 约掉以后只剩
+\[ \frac{J_p}{J_n}=\frac{D_pp_{n0}/L_p}{D_nn_{p0}/L_n}=\frac{\NA D_pL_n}{\ND D_nL_p}. \]
+
+\tka ① 查浓度。n 区 $\rho_n=5\,\Omega\cdot\mathrm{cm}$，读得 $\ND\approx1\times10^{15}\,\mathrm{cm^{-3}}$（核对：$1/(q\ND\mu_n)=1/(1.602\times10^{-19}\times10^{15}\times1350)=4.6\,\Omega\cdot\mathrm{cm}$）；p 区 $\rho_p=0.1\,\Omega\cdot\mathrm{cm}$，读得 $\NA\approx3\times10^{17}\,\mathrm{cm^{-3}}$（对应的多子空穴迁移率 $1/(q\NA\rho_p)=208\,\mathrm{cm^2/(V\cdot s)}$，与图上的多子曲线相符）。
+
+② 查少子迁移率并换成扩散系数。n 区空穴（$\ND\approx10^{15}$）$\mu_p\approx500$，p 区电子（$\NA\approx3\times10^{17}$）$\mu_n\approx500\,\mathrm{cm^2/(V\cdot s)}$：
+\[ D_p=D_n=\frac{\kT}{q}\mu=0.0259\times500=12.95\,\mathrm{cm^2/s}. \]
+
+③ 扩散长度：
+\begin{align*}
+L_p&=\sqrt{D_p\tau_p}=\sqrt{12.95\times10^{-6}}=3.60\times10^{-3}\,\mathrm{cm},\\
+L_n&=\sqrt{D_n\tau_n}=\sqrt{12.95\times5\times10^{-6}}=8.05\times10^{-3}\,\mathrm{cm}.
+\end{align*}
+
+④ 平衡少子：$p_{n0}=\nit^2/\ND=2.25\times10^{20}/10^{15}=2.25\times10^{5}\,\mathrm{cm^{-3}}$，$n_{p0}=\nit^2/\NA=2.25\times10^{20}/3\times10^{17}=750\,\mathrm{cm^{-3}}$。
+
+⑤ 两项电流与它们的比：
+\begin{align*}
+J_p&=\frac{qD_pp_{n0}}{L_p}=\frac{1.602\times10^{-19}\times12.95\times2.25\times10^{5}}{3.60\times10^{-3}}=1.30\times10^{-10}\,\mathrm{A/cm^2},\\
+J_n&=\frac{qD_nn_{p0}}{L_n}=\frac{1.602\times10^{-19}\times12.95\times750}{8.05\times10^{-3}}=1.93\times10^{-13}\,\mathrm{A/cm^2},\\
+\frac{J_p}{J_n}&=671.
+\end{align*}
+因为这里 $D_p=D_n$，比值也可以写成 $\dfrac{\NA}{\ND}\sqrt{\dfrac{\tau_n}{\tau_p}}=300\times\sqrt5=671$，两种算法一致。
+
+⑥ 饱和电流密度：$J_s=J_p+J_n=1.30\times10^{-10}\,\mathrm{A/cm^2}$，几乎全是注入轻掺杂 n 区的空穴电流。
+
+⑦ 正向 $0.3\,\mathrm V$：
+\begin{align*}
+\ee^{qV/\kT}&=\ee^{0.3/0.0259}=\ee^{11.58}=1.07\times10^{5},\\
+J&=J_s\big(\ee^{qV/\kT}-1\big)=1.30\times10^{-10}\times1.07\times10^{5}=1.39\times10^{-5}\,\mathrm{A/cm^2}.
+\end{align*}
+最后检验小注入：n 区边界上的空穴 $p_{n0}\ee^{qV/\kT}=2.4\times10^{10}\,\mathrm{cm^{-3}}$，远小于 $\ND=10^{15}\,\mathrm{cm^{-3}}$，肖克莱方程适用。
+
+答：$J_p/J_n\approx671$，$J_s\approx1.30\times10^{-10}\,\mathrm{A/cm^2}$，正向 $0.3\,\mathrm V$ 时 $J\approx1.39\times10^{-5}\,\mathrm{A/cm^2}$。
+
+\tkw 最常见的错误是参数配错了区：$\tau_p=1\,\mu\mathrm s$ 是 n 区少子空穴的寿命，要和 n 区的 $p_{n0}$、$D_p$ 放在同一项里；另一个错误是用了多子迁移率，例如 p 区电子按多子曲线取 1350，会把 $D_n$ 高估近三倍。查图本身有读数误差，不同的书读出 $\NA$ 在 $(2\sim3)\times10^{17}$、少子迁移率差一两成都是正常的，比值因此会在几百的量级内浮动，答卷上写清所读的数即可，关键结论是\textbf{电流主要由注入轻掺杂一侧的少子承担}。
+\end{tiku}
+
+\begin{tiku}{L-6-7}{}{温度升高时硅结反向电流增加的倍数}\label{tk:L-6-7}
+\tkq 计算当温度从 $300\,\mathrm K$ 增加到 $400\,\mathrm K$ 时，硅 pn 结反向电流增加的倍数。
+
+\tks 理想 pn 结的反向电流就是饱和电流 $J_s$（\pageref{fml:shockley}），它的两项都正比于 $\nit^2$，而 $\nit^2\propto T^3\exp(-\Eg/\kT)$（\pageref{fml:ni}）。$D/L$ 随温度的变化很缓慢（刘恩科给出 $J_s\propto T^{3+\gamma/2}\ee^{-\Eg/\kT}$，见本章电流电压方程一节里讲温度影响的一段，\pageref{sec:pn-iv}），和指数因子比可以忽略，所以只要算 $\nit^2$ 之比。$\Eg$ 取 $1.12\,\mathrm{eV}$，认为不随温度变化。
+
+\tka 两个温度下的 $J_s$ 相除，只剩 $\nit^2$ 之比：
+\begin{align*}
+\frac{J_s(400\,\mathrm K)}{J_s(300\,\mathrm K)}&\approx\left(\frac{400}{300}\right)^3\exp\left[\frac{\Eg}{k_0}\left(\frac1{300}-\frac1{400}\right)\right],\\
+\frac{\Eg}{k_0}&=\frac{1.12}{8.617\times10^{-5}}=1.30\times10^{4}\,\mathrm K,\\
+\frac{\Eg}{k_0}\left(\frac1{300}-\frac1{400}\right)&=1.30\times10^{4}\times8.33\times10^{-4}=10.83,\\
+\frac{J_s(400\,\mathrm K)}{J_s(300\,\mathrm K)}&\approx2.37\times\ee^{10.83}=2.37\times5.06\times10^{4}=1.20\times10^{5}.
+\end{align*}
+答：反向电流约增加到原来的 $1.2\times10^{5}$ 倍。其中 $T^3$ 只贡献了 2.37 倍，绝大部分来自指数因子，这正是\textbf{禁带越宽、反向电流对温度越敏感}的原因。
+
+\tkw 第一个错误是两个温度都用 $\kT=0.0259\,\mathrm{eV}$，指数项必须用各自温度下的 $k_0T$，$400\,\mathrm K$ 时是 $0.0345\,\mathrm{eV}$。第二点要分清题意：这里按理想扩散电流计算；实际硅二极管室温下的反向电流主要是势垒区产生电流（\pageref{fml:gr}），它正比于 $\nit$ 而不是 $\nit^2$，按它算倍数是上面结果的平方根，约 $3.5\times10^{2}$ 倍。另外 $\Eg$ 实际随温度升高略有减小（\pageref{sec:eg-T}），计入后倍数还会更大一些。
+\end{tiku}
+
+\subsection{势垒电容}
+
+\begin{tiku}{L-6-6}{}{三种偏压下的势垒区宽度和单位面积电容}\label{tk:L-6-6}
+\tkq 条件与上题相同，计算下列电压下的势垒区宽度和单位面积上的电容：① $-10\,\mathrm V$；② $0\,\mathrm V$；③ $0.3\,\mathrm V$。
+
+\tks 上题指的是题 \ref{tk:L-6-5}，沿用那里查得的 $\ND\approx1\times10^{15}$、$\NA\approx3\times10^{17}\,\mathrm{cm^{-3}}$。先由 \pageref{fml:vd} 求 $V_D$，再用 \pageref{fml:xd} 求三种偏压下的 $X_D$（$V_D$ 换成 $V_D-V$），最后由突变结势垒电容公式（\pageref{fml:ct}）$C_T/A=\varepsilon_r\varepsilon_0/X_D$ 求单位面积电容。两边浓度差 300 倍，用单边公式误差只有 0.2\%，这里仍用完整公式，把不随电压变的系数先算出来，三种偏压就只差一个根号里的电压。
+
+\tka 接触电势差：
+\[ V_D=0.0259\times\ln\frac{3\times10^{17}\times10^{15}}{2.25\times10^{20}}=0.0259\times27.92=0.723\,\mathrm V. \]
+公共系数：
+\begin{align*}
+\frac{2\varepsilon_r\varepsilon_0(\NA+\ND)}{q\NA\ND}&=\frac{2\times1.054\times10^{-12}\times3.01\times10^{17}}{1.602\times10^{-19}\times3\times10^{32}}=1.32\times10^{-8}\,\mathrm{cm^2/V},\\
+X_D&=\sqrt{1.32\times10^{-8}\,(V_D-V)}.
+\end{align*}
+三种偏压下，单位面积电容都用 $C_T/A=\varepsilon_r\varepsilon_0/X_D=1.054\times10^{-12}/X_D$：
+\begin{alignat*}{3}
+&\text{① }V=-10\,\mathrm V\text{：}\quad &&V_D-V=10.72\,\mathrm V,\quad X_D=3.76\,\mu\mathrm m,\quad &&\frac{C_T}{A}=\frac{1.054\times10^{-12}}{3.76\times10^{-4}}=2.80\times10^{-9}\,\mathrm{F/cm^2};\\
+&\text{② }V=0\text{：} &&V_D-V=0.723\,\mathrm V,\quad X_D=0.977\,\mu\mathrm m,\quad &&\frac{C_T}{A}=\frac{1.054\times10^{-12}}{9.77\times10^{-5}}=1.08\times10^{-8}\,\mathrm{F/cm^2};\\
+&\text{③ }V=0.3\,\mathrm V\text{：} &&V_D-V=0.423\,\mathrm V,\quad X_D=0.747\,\mu\mathrm m,\quad &&\frac{C_T}{A}=\frac{1.054\times10^{-12}}{7.47\times10^{-5}}=1.41\times10^{-8}\,\mathrm{F/cm^2}.
+\end{alignat*}
+三种情况下耗尽层都几乎全在 n 区，例如反偏 $10\,\mathrm V$ 时 p 侧只占 $x_p=0.0125\,\mu\mathrm m$。答：势垒区宽度依次为 $3.76$、$0.977$、$0.747\,\mu\mathrm m$，单位面积势垒电容依次为 $2.80\times10^{-9}$、$1.08\times10^{-8}$、$1.41\times10^{-8}\,\mathrm{F/cm^2}$。
+
+\tkw 偏压的符号最容易弄反：反偏 $V$ 取负值，$V_D-V=V_D+10$，耗尽层变宽、电容变小；正偏相反。正偏时还要想一想扩散电容（\pageref{fml:cd}）要不要算：按题 \ref{tk:L-6-5} 的参数，$0.3\,\mathrm V$ 时单位面积扩散电容
+\[ \frac{C_D}{A}=\frac{q\big(n_{p0}L_n+p_{n0}L_p\big)\ee^{qV/\kT}}{\kT/q}=\frac{1.602\times10^{-19}\times816\times1.07\times10^{5}}{0.0259}=5.41\times10^{-10}\,\mathrm{F/cm^2}, \]
+只有势垒电容的 4\%，所以这一问的电容按势垒电容回答就够了；正偏再大一些，扩散电容会按 $\ee^{qV/\kT}$ 迅速超过它。
+\end{tiku}
+
+\subsection{击穿电压}
+
+\begin{tiku}{L-6-13}{}{由临界电场估算雪崩击穿电压}\label{tk:L-6-13}
+\tkq 高阻区杂质浓度为 $\ND=10^{16}\,\mathrm{cm^{-3}}$，$\mathcal E_c=4\times10^{5}\,\mathrm{V/cm}$，求击穿电压。
+
+\tks 只给了高阻区（轻掺杂一侧）的浓度，说明把它当作单边突变结，耗尽层只在高阻区里扩展。雪崩击穿按临界电场来判断：最大电场 $|\mathcal E_m|$ 达到 $\mathcal E_c$ 时击穿（\pageref{sec:pn-break}）。由 \pageref{fml:xd} 的 $|\mathcal E_m|=\sqrt{2q\ND(V_D+|V|)/(\varepsilon_r\varepsilon_0)}$ 令 $|\mathcal E_m|=\mathcal E_c$，再忽略比击穿电压小得多的 $V_D$，就是击穿机理判断公式框（\pageref{fml:vb}）里的 $V_B\approx\varepsilon_r\varepsilon_0\mathcal E_c^2/(2q\ND)$。题目没写材料，按硅计算。
+
+\tka 代入单边结的击穿电压公式，再求击穿时的耗尽层宽度：
+\begin{align*}
+V_B&\approx\frac{\varepsilon_r\varepsilon_0\mathcal E_c^2}{2q\ND}=\frac{1.054\times10^{-12}\times(4\times10^{5})^2}{2\times1.602\times10^{-19}\times10^{16}}=\frac{0.169}{3.20\times10^{-3}}=52.6\,\mathrm V,\\
+X_D&=\frac{2V_B}{\mathcal E_c}=\frac{2\times52.6}{4\times10^{5}}=2.63\times10^{-4}\,\mathrm{cm}=2.63\,\mu\mathrm m.
+\end{align*}
+检验机理：$V_B$ 远大于 $6\Eg/q\approx6.7\,\mathrm V$，属于雪崩击穿，用临界电场估算是对的。答：击穿电压约 $52.6\,\mathrm V$，击穿时耗尽层宽约 $2.63\,\mu\mathrm m$。
+
+\tkw 常见错误是漏掉分母里的 2，得到 $105\,\mathrm V$。单位要配套：$\mathcal E_c$ 用 $\mathrm{V/cm}$，$\varepsilon_r\varepsilon_0$ 就要用 $\mathrm{F/cm}$。若不忽略 $V_D$（取 $0.7\,\mathrm V$），$V_B=51.9\,\mathrm V$，只差约 1\%。和本章例题（\pageref{ex:pn-vb}）对比可以看出 $V_B\propto\mathcal E_c^2/\ND$：浓度高 10 倍、临界电场取 $4\times10^{5}$ 而不是 $3\times10^{5}$，击穿电压从 $296\,\mathrm V$ 降到 $52.6\,\mathrm V$。另外高阻区的厚度必须大于 $2.63\,\mu\mathrm m$，否则耗尽层先扩展到电极，会在更低的电压下穿通。
+\end{tiku}

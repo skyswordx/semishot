@@ -1,0 +1,204 @@
+% =====================================================================
+% 第 3 章 本章习题精解（由 ch03-mass.tex 最后一行 \input）
+% 数值核对：tests/test_tiku_mass.py
+% =====================================================================
+\section{本章习题精解}\label{sec:tk-mass}
+
+这一章的题分成三类。第一类是名词解释，有效质量和空穴各一道，答题时要讲清它们为什么要引入、带来了什么方便。第二类是由 $E(k)$ 求速度和有效质量，总复习的一维能带题和习题课的空穴题都属于这一类，做法是对 $E(k)$ 求一阶、二阶导数，难点在符号和单位。第三类是教材上的外场运动和回旋共振题，回旋共振题只要数清楚磁场和几根椭球主轴的夹角有几种，就知道有几个吸收峰。建议先做题~\ref{tk:mass-z10}和题~\ref{tk:mass-x06}，它们把有效质量、速度和空穴的波矢一起练到了。
+
+\subsection{有效质量与空穴的概念}
+
+\begin{tiku}{Z-06-1}{总复习 p6 到 p7}{电子有效质量的意义}\label{tk:mass-z06}
+\tkq 电子的有效质量。（总复习的要点：(1) 晶体中的电子在外电场作用下，除受外电场力外，还受内部原子核和其他电子的作用力，内部势场的作用力难以精确确定；有效质量把导带电子的加速度与外加作用力联系起来，概括了内部势场的作用，使得仍能用经典力学描述晶体中电子的运动，$f_{\text{外}}=\men a$。(2) 有效质量与能带结构有关，可以用它研究能带结构。(3) 有效质量可以由回旋共振实验测得，并据此推出能带结构。$\men=\hbar^2\big/\frac{\dd^2E}{\dd k^2}$。）
+
+\tks 名词解释题，答案分三层：为什么要引入（周期势的作用说不清，就把它折进质量里），它和能带是什么关系（由极值处的曲率决定），怎样测（回旋共振）。对应正文的\pageref{fml:mass-def}、\pageref{fml:newton}和\pageref{fml:mass-meaning}的公式框。公式一定要写出来，并说明它只在能带极值附近成立。
+
+\tka 答案要点如下。
+\begin{enumerate}
+\item \textbf{定义}：在能带极值附近把 $E(k)$ 展开成抛物线 $E(k)=E(0)+\frac{\hbar^2k^2}{2\men}$，其中
+\[\men=\frac{\hbar^2}{\dd^2E/\dd k^2}.\]
+\item \textbf{物理意义}：晶体中的电子既受外力，又受晶格周期势场的作用，后者无法精确写出。引入有效质量以后，周期势的作用已经概括在 $\men$ 里，外力作用下的运动可以写成牛顿定律的形式
+\[F_{\text{外}}=\men a,\qquad \hbar\frac{\dd k}{\dd t}=F_{\text{外}},\]
+于是可以不再去管内部势场，用经典力学来描述电子的运动。
+\item \textbf{与能带结构的关系}：$\men$ 由极值处 $E(k)$ 的曲率决定，曲线越尖（能带越宽），$\men$ 越小；越平，$\men$ 越大。导带底 $\men>0$，价带顶电子 $\men<0$。所以知道了 $\men$，就知道了极值附近能带的形状，反过来也可以用它研究能带结构。
+\item \textbf{实验测定}：把样品放进恒定磁场，载流子以回旋频率 $\omega_c=qB/\men$ 转圈，测出共振吸收的频率和磁场，就得到 $\men$；改变磁场方向，从吸收峰的个数和位置可以推出等能面的形状（\pageref{sec:cyclotron}）。
+\end{enumerate}
+
+\tkw 有效质量不是电子真的变重或变轻了，电子的质量始终是 $m_0$，$\men$ 只是把周期势折算进去的等效参数，所以它可以比 $m_0$ 小很多，也可以是负数。运动方程里的 $F$ 只能写外力，如果再把晶格的作用力加进去，就重复计算了。另外，$\men=\hbar^2/\frac{\dd^2E}{\dd k^2}$ 要在\textbf{极值处}取值，离开极值，抛物线近似不再成立。
+\end{tiku}
+
+\begin{tiku}{Z-08-1}{}{空穴的定义和性质}\label{tk:mass-z08}
+\tkq 空穴。（总复习的要点：在几乎被电子填满的能带中未被电子占据的少数空量子态，总处于能带顶附近；它是价电子脱离原子束缚后形成的电子空位，对应价带顶的电子空位；把空穴看成带电荷 $+q$、以该空状态相应的电子速度 $v(k)$ 运动的粒子，它具有正的有效质量，价带中大量电子的导电作用可以用少数空穴的导电作用来描写。）
+
+\tks 名词解释题，答案就是\pageref{fml:hole}的表格，再加上一句引入空穴的理由。几个性质最好成对地写：电荷 $+q$，有效质量 $\mep=-\men>0$，速度等于空状态的电子速度，波矢 $k_p=-k_n$。每一条都有推导（\pageref{sec:hole}），答题时不必推，但要知道为什么是这样，被追问时才答得出来。
+
+\tka 答案要点如下。
+\begin{enumerate}
+\item \textbf{定义}：价带几乎被电子填满时，其中少数未被电子占据的空量子态叫空穴，它们总处在价带顶附近。从晶格上看，它就是价电子挣脱共价键以后在键上留下的空位。
+\item \textbf{为什么引入}：满带不导电，价带缺少一个电子以后，剩下大量电子的集体运动等效于一个粒子的运动，只要描述这一个空穴，就不用再去跟踪价带里的全部电子。
+\item \textbf{性质}：电荷为 $+q$；速度等于该空状态 $k_n$ 上的电子速度 $v(k_n)$；有效质量为正，$\mep=-\men>0$；波矢 $k_p=-k_n$；在能带图上越往下能量越高，所以平衡时空穴集中在价带顶附近。
+\item \textbf{作用}：半导体里同时有导带电子和价带空穴两种载流子，在电场中两者的漂移电流同向相加，这是半导体与金属最大的区别。
+\end{enumerate}
+
+\tkw 空穴不是正电子，离开晶体就不存在。它的\textbf{速度方向和空状态电子的速度相同}，不是相反；相反的是它的波矢和受力方向。空穴的有效质量是价带顶电子有效质量的相反数，价带顶电子的有效质量本身是负的。
+\end{tiku}
+
+\subsection{由 $E(k)$ 求速度和有效质量}
+
+\begin{tiku}{Z-10-1}{总复习 p10 到 p13}{一维能带的带宽、速度和带底带顶有效质量}\label{tk:mass-z10}
+\tkq 一维晶体的电子能带可写为
+\[E(k)=\frac{\hbar^2}{ma^2}\Big(\frac78-\cos ka+\frac18\cos 2ka\Big),\]
+式中 $a$ 为晶格常数，试求：1. 能带宽度；2. 电子在波矢 $k$ 状态时的速度；3. 能带底部电子的有效质量；4. 能带顶部空穴的有效质量。
+
+\tks 按\pageref{rcp:mass-from-Ek}的套路：一阶导数为零找极值，极大减极小就是带宽；速度用\pageref{fml:vg}的 $v=\frac1\hbar\frac{\dd E}{\dd k}$；有效质量用\pageref{fml:mass-def}的 $\men=\hbar^2/\frac{\dd^2E}{\dd k^2}$，在带底、带顶分别取值，空穴再取相反数（\pageref{fml:hole}）。这里的 $m$ 是题目给的质量参数，结果都写成 $m$ 的倍数。
+
+\tka 1. 求极值。对 $k$ 求导，并用 $\sin2ka=2\sin ka\cos ka$ 化简：
+\begin{align*}
+\frac{\dd E}{\dd k}&=\frac{\hbar^2}{ma}\Big(\sin ka-\frac14\sin 2ka\Big)=\frac{\hbar^2}{ma}\sin ka\Big(1-\frac12\cos ka\Big).
+\end{align*}
+括号里的 $1-\frac12\cos ka\ge\frac12$，不会为零，所以极值只在 $\sin ka=0$，即 $k=n\pi/a$ 处：
+\begin{align*}
+k&=\frac{2n\pi}{a}: & E_{\min}&=\frac{\hbar^2}{ma^2}\Big(\frac78-1+\frac18\Big)=0,\\
+k&=\frac{(2n+1)\pi}{a}: & E_{\max}&=\frac{\hbar^2}{ma^2}\Big(\frac78+1+\frac18\Big)=\frac{2\hbar^2}{ma^2},\\
+\Delta E&=E_{\max}-E_{\min}=\frac{2\hbar^2}{ma^2}.
+\end{align*}
+2. 速度：
+\[v(k)=\frac1\hbar\frac{\dd E}{\dd k}=\frac{\hbar}{ma}\Big(\sin ka-\frac14\sin 2ka\Big).\]
+3. 二阶导数和带底有效质量：
+\begin{align*}
+\frac{\dd^2E}{\dd k^2}&=\frac{\hbar^2}{m}\Big(\cos ka-\frac12\cos 2ka\Big),\\
+\frac{\dd^2E}{\dd k^2}\Big|_{k=0}&=\frac{\hbar^2}{m}\Big(1-\frac12\Big)=\frac{\hbar^2}{2m},
+&\men&=\frac{\hbar^2}{\hbar^2/2m}=2m.
+\end{align*}
+4. 带顶 $ka=\pi$：
+\begin{align*}
+\frac{\dd^2E}{\dd k^2}\Big|_{ka=\pi}&=\frac{\hbar^2}{m}\Big(-1-\frac12\Big)=-\frac{3\hbar^2}{2m},
+&\men&=-\frac23m,\\
+\mep&=-\men=\frac23m .
+\end{align*}
+
+\tkw \textbf{课件 p13 的第 4 问答案印成了 $\mep=2m$，这是把带底的结果抄了过来}，按上面的二阶导数重算，带顶空穴的有效质量是 $\frac23m$，带顶比带底弯得更厉害，有效质量也就更小。另外两处常见的失误：对 $\cos ka$ 求二阶导数会带出 $a^2$，正好和前面的 $1/a^2$ 约掉，忘了这一步结果就差一个 $a^2$；课件 p11 把极大值的位置 $k=(2n+1)\pi/a$ 写成布里渊区边界，对这条能带两者恰好重合，但一般的能带极大值不一定在区边界，不要当成规律来记。
+\end{tiku}
+
+\begin{tiku}{X-06-1}{习题课 p6（习题 1.2）}{价带顶移走一个电子后空穴的有效质量、波矢和速度}\label{tk:mass-x06}
+\tkq 某半导体晶体价带顶附近能量 $E$ 可表示为 $E(k)=E_{\max}-10^{-26}k^2$（erg），现将其中一个波矢 $\bm k=10^7\,\bm i$（$\mathrm{cm^{-1}}$）的电子移走，试求此电子留下的空穴的有效质量、波矢及速度。
+
+（扫描件把系数印成了 $10^{26}$，由量纲和课件解答可知是 $10^{-26}\,\mathrm{erg\cdot cm^2}$。）
+
+\tks 题目用的是厘米克秒制，$\hbar=1.055\times10^{-27}\,\mathrm{erg\cdot s}$，质量单位是克。三问分别用到空穴的三条性质（\pageref{fml:hole}）：有效质量 $\mep=-\men$，其中 $\men$ 由\pageref{fml:mass-def}求；波矢 $k_p=-k_n$（\pageref{sec:hole}）；速度等于被移走的那个电子原来的速度 $v(k_n)=\frac1\hbar\frac{\dd E}{\dd k}$（\pageref{fml:vg}）。$E$ 只和 $k^2$ 有关，等能面是球面，有效质量是一个标量。
+
+\tka 有效质量。价带顶电子的有效质量和空穴的有效质量：
+\begin{align*}
+\frac{\dd^2E}{\dd k^2}&=-2\times10^{-26}\ \mathrm{erg\cdot cm^2},\qquad
+\men=\frac{\hbar^2}{\dd^2E/\dd k^2}=-\frac{\hbar^2}{2\times10^{-26}},\\
+\mep&=-\men=\frac{(1.055\times10^{-27})^2}{2\times10^{-26}}\ \mathrm g=5.56\times10^{-29}\ \mathrm g\approx0.0610\,m_0 .
+\end{align*}
+波矢：
+\[\bm k_p=-\bm k_n=-10^{7}\,\bm i\ \ \mathrm{cm^{-1}}.\]
+速度。空穴的速度等于被移走电子原来的速度：
+\begin{align*}
+\bm v&=\frac1\hbar\nabla_{\bm k}E\Big|_{\bm k_n}=\frac{-2\times10^{-26}\times10^{7}}{1.055\times10^{-27}}\,\bm i\ \ \mathrm{cm/s}
+=-1.90\times10^{8}\,\bm i\ \ \mathrm{cm/s}.
+\end{align*}
+用空穴自己的能量 $E_p(\bm k_p)=10^{-26}k_p^2$（加常数）和 $\bm k_p=-10^7\,\bm i$ 来算，$\bm v=\frac1\hbar\cdot2\times10^{-26}\bm k_p$，结果相同，两种算法互相印证。
+
+\tkw \textbf{课件的解答把 $\hbar$ 写成了 $h$}（代入 $6.62\times10^{-27}$），得到 $\mep=2.2\times10^{-27}\,\mathrm g$、$v=3.02\times10^{7}\,\mathrm{cm/s}$，两个数都错了，按 $\hbar$ 重算是 $5.56\times10^{-29}\,\mathrm g$ 和 $1.90\times10^{8}\,\mathrm{cm/s}$。课件的速度还多了一个负号，写成了 $+\bm i$ 方向；空穴的速度和被移走电子的速度相同，都沿 $-\bm i$，与波矢 $\bm k_n$ 的方向相反，这是因为价带顶附近 $E$ 随 $k$ 下降。这道题里空穴的波矢 $\bm k_p$ 和速度恰好都沿 $-\bm i$，方向要按公式逐个算出来，不要凭印象写。
+\end{tiku}
+
+\subsection{外场下电子在 $k$ 空间的运动}
+
+\begin{tiku}{L-1-2}{}{电子在电场中从能带底运动到能带顶所需的时间}\label{tk:mass-l12}
+\tkq 晶格常数为 $0.25\,\mathrm{nm}$ 的一维晶格，当外加 $10^2\,\mathrm{V/m}$、$10^7\,\mathrm{V/m}$ 的电场时，试分别计算电子自能带底运动到能带顶所需的时间。
+
+\tks 外力只改变电子的波矢，$\hbar\frac{\dd k}{\dd t}=F$（\pageref{fml:newton}），电场恒定时 $k$ 随时间匀速变化。题目默认这条能带的带底在 $k=0$、带顶在布里渊区边界 $k=\pi/a$（例如余弦形能带，\pageref{sec:accel}的图），从带底到带顶 $k$ 要走 $\Delta k=\pi/a$，用时就是 $\hbar\Delta k/F$。
+
+\tka 电子受力大小 $F=q\mathcal E$，波矢匀速变化：
+\begin{align*}
+\hbar\frac{\dd k}{\dd t}&=q\mathcal E\ \Longrightarrow\ t=\frac{\hbar\,\Delta k}{q\mathcal E}=\frac{\pi\hbar}{aq\mathcal E},\\
+\frac{\pi\hbar}{aq}&=\frac{3.142\times1.055\times10^{-34}}{0.25\times10^{-9}\times1.602\times10^{-19}}\ \mathrm{V\cdot s/m}=8.27\times10^{-6}\ \mathrm{V\cdot s/m}.
+\end{align*}
+代入两个电场：
+\begin{align*}
+\mathcal E&=10^2\ \mathrm{V/m}: & t&=8.27\times10^{-8}\ \mathrm s,\\
+\mathcal E&=10^7\ \mathrm{V/m}: & t&=8.27\times10^{-13}\ \mathrm s.
+\end{align*}
+把它和载流子两次散射之间的时间（室温约 $10^{-13}\,\mathrm s$ 量级，\pageref{ex:cyclotron-num}）比一比：一般电场下电子还没走出带底附近就被散射了，所以通常只用到带底的有效质量；只有电场强到 $10^7\,\mathrm{V/m}$ 量级，电子才有可能在一次散射之前走到带顶附近。
+
+\tkw 带底到带顶只是半个布里渊区，$\Delta k=\pi/a$，不是 $2\pi/a$。电子带负电，$k$ 的变化方向与电场相反，但所需时间只和 $|\Delta k|$ 有关，不受方向影响。代数时 $a$ 要换成米，电场用 $\mathrm{V/m}$，结果才是秒。
+\end{tiku}
+
+\subsection{回旋共振}
+
+\begin{tiku}{L-1-3}{}{导带极值在 [110] 方向时回旋共振有几个吸收峰}\label{tk:mass-l13}
+\tkq 如果 n 型半导体导带峰值在 $[110]$ 轴上及相应的对称方向上，回旋共振的实验结果应如何？
+
+\tks 照\pageref{rcp:peaks}数吸收峰。先数等价的能谷：立方晶体里和 $[110]$ 等价的方向有 12 个，每个方向一个旋转椭球，长轴沿该方向；正反两个方向（如 $[110]$ 和 $[\bar1\bar10]$）上的椭球与磁场的夹角相同，所以只要看 6 根主轴 $[110],[1\bar10],[101],[10\bar1],[011],[01\bar1]$。磁场与各主轴夹角余弦的平方有几种不同的值，就有几个吸收峰，每个峰的有效质量用\pageref{fml:cyclotron-aniso}的旋转椭球公式。
+
+\tka 有效质量公式（$\theta$ 是磁场与椭球长轴的夹角）：
+\[\frac1{m^*}=\sqrt{\frac{m_t\sin^2\theta+m_l\cos^2\theta}{m_t^2m_l}} .\]
+按磁场方向分别计算 6 根主轴的 $\cos^2\theta$：
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+$\bm B$ 方向 & 各主轴的 $\cos^2\theta$ & 分组 & 峰数\\ \midrule
+$[100]$ & $[110],[1\bar10],[101],[10\bar1]$ 为 $\frac12$；$[011],[01\bar1]$ 为 0 & 8 个椭球、4 个椭球 & 2\\
+$[111]$ & $[110],[101],[011]$ 为 $\frac23$；$[1\bar10],[10\bar1],[01\bar1]$ 为 0 & 6 个、6 个 & 2\\
+$[110]$ & $[110]$ 为 1；$[1\bar10]$ 为 0；其余 4 根为 $\frac14$ & 2 个、2 个、8 个 & 3\\
+一般方向 & 6 个值各不相同 & 每根主轴一组 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+各峰的有效质量：$\cos^2\theta=1$ 时 $m^*=m_t$，$\cos^2\theta=0$ 时 $m^*=\sqrt{m_tm_l}$，其余代入上式。所以实验结果是：磁场沿 $[100]$ 和 $[111]$ 时各有 2 个吸收峰，沿 $[110]$ 时有 3 个，沿一般方向最多有 6 个。
+
+\tkw 数的是\textbf{主轴}，不是椭球：正反两个方向上的椭球夹角余弦只差一个符号，平方相同，算一组。方向余弦要相对每个椭球自己的长轴来取（\pageref{fml:cyclotron-aniso}后的易错框），同一个磁场对不同椭球的 $\cos^2\theta$ 一般不同。和硅比较一下就能看出差别：硅的能谷沿 $\langle100\rangle$，磁场沿 $[111]$ 时只有 1 个峰（\pageref{ex:peaks}），这里却有 2 个，所以吸收峰的个数可以用来判断能谷沿哪个方向。
+\end{tiku}
+
+\begin{tiku}{L-1-4}{}{锗的导带极值在 [111] 方向时回旋共振的结果}\label{tk:mass-l14}
+\tkq n 型 Ge 导带极值在 $[111]$ 轴上及相应的对称方向上，回旋共振的实验结果应如何？
+
+\tks 和上一题一样数主轴。锗的导带底在 8 个 $\langle111\rangle$ 方向与布里渊区边界的交点，8 个半椭球合起来是 4 个完整椭球，主轴为 $[111],[11\bar1],[1\bar11],[\bar111]$（\pageref{sec:ellipsoid}）。正文\pageref{sec:peaks}末尾的补充框已经给出了峰数，这里再把有效质量算出来，取 $m_l=1.64m_0$，$m_t=0.0819m_0$。
+
+\tka 有效质量公式同上一题。按磁场方向分别计算：
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+$\bm B$ 方向 & 各主轴的 $\cos^2\theta$ & 峰数 & $m^*/m_0$\\ \midrule
+$[100]$ & 4 根都是 $\frac13$ & 1 & 0.135\\
+$[111]$ & $[111]$ 为 1；其余 3 根为 $\frac19$ & 2 & 0.0819（1 根），0.208（3 根）\\
+$[110]$ & $[111],[11\bar1]$ 为 $\frac23$；$[1\bar11],[\bar111]$ 为 0 & 2 & 0.0991，0.366\\
+一般方向 & 4 个值各不相同 & 4 & 4 个不同值\\
+\bottomrule
+\end{tabular}
+\end{center}
+以 $[100]$ 为例写出一步：
+\[\frac1{m^*}=\sqrt{\frac{0.0819\times\frac23+1.64\times\frac13}{0.0819^2\times1.64}}\,\frac1{m_0}=\frac{7.39}{m_0},\qquad m^*=0.135m_0 .\]
+所以磁场沿 $[100]$ 时只有 1 个吸收峰，沿 $[111]$ 和 $[110]$ 时各有 2 个，沿一般方向最多 4 个。
+
+\tkw 锗的 8 个半椭球不能当成 8 个椭球去数，它们沿 4 根主轴两两相对，只算 4 组，峰数最多是 4。锗和硅的结论正好相反：硅在 $[111]$ 只有一个峰，锗在 $[100]$ 只有一个峰，记混了就会答反。
+\end{tiku}
+
+\subsection{补充例题}
+
+\begin{exam}{硅的回旋共振：有效质量、峰数与频率}\label{ex7:cyc}
+硅 $m_l=0.98m_0$，$m_t=0.19m_0$。(1) $B$ 沿 [111]、[110]、[100] 时各有几个吸收峰，对应的 $m^*$ 是多少？(2) $B=0.1\,\mathrm T$ 沿 [111] 时共振频率是多少？
+
+\step{(1)} 6 个椭球的长轴是 $\pm[100]$、$\pm[010]$、$\pm[001]$，正负同轴的算一对。磁场方向 $(l,m,n)$ 与 $[100]$ 的夹角余弦是 $l$，其余两对依此类推。$\cos^2\theta$ 相同的椭球算出的 $m^*$ 相同，共振频率也相同，吸收峰叠在一起，所以\textbf{数峰只要数有几种不同的 $\cos^2\theta$}。结果如下表：
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$B$ 方向 & 三对椭球的 $\cos^2\theta$ & 峰数 & $m^*/m_0$\\ \midrule
+$[111]$ & $1/3,\ 1/3,\ 1/3$ & 1 & 0.279\\
+$[110]$ & $1/2,\ 1/2,\ 0$ & 2 & 0.246（4 个椭球），0.432（2 个）\\
+$[100]$ & $1,\ 0,\ 0$ & 2 & 0.190（2 个），0.432（4 个）\\
+一般方向 & 三个不同的值 & 3 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+以 [111] 为例，$m_t\sin^2\theta+m_l\cos^2\theta=0.19\times\frac23+0.98\times\frac13=0.453$，$m_t^2m_l=0.0354$，$1/m^*=\sqrt{12.8}=3.58$，$m^*=0.279m_0$。
+\step{(2)} $f_c=\dfrac{qB}{2\pi m^*}=\dfrac{1.6\times10^{-19}\times0.1}{2\pi\times0.279\times9.11\times10^{-31}}=1.0\times10^{10}\,\mathrm{Hz}$。
+\ans{[111] 一个峰（$0.279m_0$），[110] 两个，[100] 两个，一般方向三个；$f_c\approx10\,\mathrm{GHz}$，微波波段。}
+\end{exam}
+
+\begin{warn}[$\theta=0$ 时有效质量是 $m_t$，不是 $m_l$]
+直觉上容易以为磁场沿长轴时有效质量就该是 $m_l$。其实 $B$ 平行于椭球长轴时，\textbf{电子是在垂直于长轴的平面里转圈}，这个平面里两个方向都是 $m_t$，所以 $m^*=m_t$。代公式也一样：$\cos^2\theta=1$ 给出 $1/m^*=\sqrt{m_l/(m_t^2m_l)}=1/m_t$。
+\end{warn}

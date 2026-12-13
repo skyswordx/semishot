@@ -1,0 +1,194 @@
+% =====================================================================
+% 第 2 章 本章习题精解（由 ch02-band.tex 最后一行 \input）
+% 数值核对：tests/test_tiku_band.py
+% =====================================================================
+\section{本章习题精解}\label{sec:tk-band}
+
+这一章在总复习里考的主要是名词解释：能带、允带、禁带怎么来，导带、价带和禁带宽度怎么定义，直接带隙和间接带隙怎么区分。它们的答案都能在正文的公式框里找到，难点在于用自己的话把因果讲完整。计算题只有两类，一类是用布洛赫定理由波函数读出波矢（习题课的习题 1.3），另一类是由 $E(k)$ 求禁带宽度和跃迁时的准动量变化（教材习题 1-1，它的有效质量部分放在第 3 章细讲）。建议先做题~\ref{tk:band-x07}，它把布洛赫定理和布里渊区两件事一起练到了。
+
+\subsection{能带、允带和禁带}
+
+\begin{tiku}{Z-03-1}{总复习 p3 到 p4}{解释能带、允带、禁带和 k 空间的能带图}\label{tk:band-z03}
+\tkq 解释能带、允带、禁带、$k$ 空间的能带图。（附图画的是原子能级随原子间距减小而分裂成能带，并列出三点：越靠近内壳层的电子共有化运动越弱，能带越窄；各分裂能级间能量相差很小，可以看作准连续；有的能带被电子占满，叫满带，有的只部分占满，叫半满带，没有电子占据的叫空带。）
+
+\tks 这是名词解释题，考的是能带的来历（\pageref{sec:split}）和 $E(k)$ 图的读法（\pageref{fml:bz}）。四个名词之间有先后关系：先有原子能级分裂成能带，能带就是允带，允带之间空出来的是禁带，而把每条允带里的能量按波矢 $k$ 展开画出来，就是 $k$ 空间的能带图。答题时按这个顺序一路讲下来，比孤立地背四个定义更容易拿全分。
+
+\tka 答案要点如下。
+\begin{enumerate}
+\item \textbf{能带}：$N$ 个原子结合成晶体时，相邻原子的电子壳层互相交叠，电子不再局限于某一个原子，可以在整个晶体中做共有化运动。于是孤立原子的每个能级都分裂成 $N$ 个能量相差极小的能级，$N$ 很大，这些能级准连续，合起来叫一个能带。内层电子共有化运动弱，能带窄；外层电子共有化运动强，能带宽。
+\item \textbf{允带}：电子可以占据的能量范围，也就是能带本身。每条允带有 $N$ 个 $k$ 值（这里的 $N$ 是原胞数），计入自旋可以容纳 $2N$ 个电子。按电子填充的情况，允带分为满带、半满带和空带。
+\item \textbf{禁带}：相邻两个允带之间不存在电子状态的能量范围。在 $E(k)$ 图上，禁带出现在布里渊区边界 $k=n\pi/a$ 处，这里的电子波满足布拉格反射条件，形成两种能量不同的驻波，能量因此不连续。
+\item \textbf{$k$ 空间的能带图}：以波矢 $k$ 为横轴、电子能量 $E$ 为纵轴画出的 $E(k)$ 曲线，每条允带是一支曲线。同一能带的 $E(k)$ 以 $2\pi/a$ 为周期，所以通常只画第一布里渊区 $-\pi/a<k\le\pi/a$，叫简约布里渊区图。曲线的斜率给出电子的速度，极值处的曲率给出有效质量（第 3 章）。
+\end{enumerate}
+
+\tkw 第一，禁带是\textbf{没有电子状态}的能量范围，不能答成没有电子的地方，空带里也没有电子，可它是允带。第二，允带里能级的个数 $N$ 数的是原胞，原子能级分裂时说的 $N$ 数的是原子，硅一个原胞有两个原子，两种说法差一个倍数（\pageref{fml:bz}）。第三，在 $E(k)$ 图上禁带是纵轴方向上的一段能量空白，$k$ 轴本身是连续的，不要把禁带画成横轴上的缺口。
+\end{tiku}
+
+\begin{tiku}{Z-05-1}{}{导带、价带、禁带和禁带宽度的定义}\label{tk:band-z05}
+\tkq 半导体的导带、价带和禁带宽度。（图：上为导带，下为价带，中间标 $\Eg$。）
+
+\tks 直接考定义，答案就是\pageref{fml:band-defs}的公式框。定义里最容易丢分的是温度条件：导带、价带是按 $T=0\,\mathrm K$ 时电子的填充情况来命名的，室温下导带里已经有少量电子，如果不写这个条件，定义就不成立。
+
+\tka 答案要点如下。
+\begin{enumerate}
+\item \textbf{价带}：$T=0\,\mathrm K$ 时被电子填满的能量最高的能带，它的最高点叫价带顶 $\Ev$。
+\item \textbf{导带}：$T=0\,\mathrm K$ 时没有被电子填充的能量最低的能带，它的最低点叫导带底 $\Ec$。
+\item \textbf{禁带}：导带底与价带顶之间不存在电子状态的能量范围。
+\item \textbf{禁带宽度}：导带底与价带顶之间的能量差，
+\[\Eg=\Ec-\Ev .\]
+室温下 Si 为 $1.12\,\mathrm{eV}$，Ge 为 $0.67\,\mathrm{eV}$，GaAs 为 $1.43\,\mathrm{eV}$。半导体的 $\Eg$ 约为 $1\,\mathrm{eV}$，室温下能热激发出一定数量的电子和空穴，绝缘体的 $\Eg$ 有几 eV，几乎激发不出载流子，两者的区别只在禁带宽窄（\pageref{sec:classify}）。
+\end{enumerate}
+
+\tkw 总复习把禁带写成导带底与价带顶之间的能带，严格地说禁带是一段能量范围，不是一条能带，答题时写成能量范围更准确。另外，禁带宽度量的是\textbf{导带最低点与价带最高点}之差，间接带隙材料的这两点不在同一个 $k$ 上，也照样相减，不要去找同一个 $k$ 上导带和价带的距离。
+\end{tiku}
+
+\subsection{直接带隙与间接带隙}
+
+\begin{tiku}{Z-08-2}{}{直接带隙与间接带隙半导体}\label{tk:band-z08}
+\tkq 直接带隙半导体：导带底和价带顶对应的电子波矢相同；间接带隙半导体：导带底和价带顶对应的电子波矢不相同。（总复习以名词解释的形式给出，要求能说出两者的定义和区别。）
+
+\tks 看\pageref{sec:direct}一节。定义本身只有一句话，考场上要多写一步，说明这个区别为什么重要：光跃迁要同时满足能量守恒和准动量守恒，光子几乎不带动量，所以只有直接带隙材料能一步完成跃迁。
+
+\tka 答案要点如下。
+\begin{enumerate}
+\item \textbf{直接带隙}：在 $E(k)$ 图上，导带底和价带顶位于同一个波矢 $k$（通常都在布里渊区中心 $k=0$），例如 GaAs。
+\item \textbf{间接带隙}：导带底和价带顶位于不同的 $k$，例如 Si、Ge，它们的价带顶在 $k=0$，导带底分别在 $\langle100\rangle$ 方向和 $\langle111\rangle$ 方向的布里渊区边界附近。
+\item \textbf{区别带来的后果}：光子能量约为 $\Eg\sim1\,\mathrm{eV}$，动量 $h/\lambda$ 却只有布里渊区尺度 $h/a$ 的 $a/\lambda\approx5\times10^{-4}$，所以光吸收和光发射在 $E(k)$ 图上是竖直跃迁。直接带隙材料竖直跃迁一步就能完成，发光效率高，适合做发光二极管和激光器；间接带隙材料的跃迁还需要声子参与来补足准动量差 $\hbar\Delta k$，概率小得多，所以硅发光很差。
+\end{enumerate}
+
+\tkw 判断直接还是间接，看的是导带底和价带顶的 \textbf{$k$ 是否相同}，与禁带宽度的大小无关，直接带隙材料的 $\Eg$ 可大可小。总复习原文把导带底写成了导带低，是笔误。
+\end{tiku}
+
+\begin{tiku}{L-1-1}{}{由 E(k) 求禁带宽度和跃迁时的准动量变化}\label{tk:band-l11}
+\tkq 设晶格常数为 $a$ 的一维晶格，导带极小值附近能量 $\Ec(k)$ 和价带极大值附近能量 $\Ev(k)$ 分别为
+\[
+\Ec(k)=\frac{\hbar^2k^2}{3m_0}+\frac{\hbar^2(k-k_1)^2}{m_0},\qquad
+\Ev(k)=\frac{\hbar^2k_1^2}{6m_0}-\frac{3\hbar^2k^2}{m_0},
+\]
+式中 $m_0$ 为电子惯性质量，$k_1=\pi/a$，$a=0.314\,\mathrm{nm}$。试求：① 禁带宽度；② 导带底电子有效质量；③ 价带顶电子有效质量；④ 价带顶电子跃迁到导带底时准动量的变化。
+
+\tks 这道题和第 3 章的补充例题完全相同（\pageref{ex:mass-liu11}），步骤按\pageref{rcp:mass-from-Ek}的套路。这里把重点放在和本章有关的两问：禁带宽度要先分别找出导带的最低点和价带的最高点再相减；准动量变化看的是这两个极值点的 $k$ 差多少，差不为零就说明这是间接带隙（\pageref{sec:direct}）。有效质量的两问只写结果，推导见例题。
+
+\tka 先求两个极值点：
+\begin{align*}
+\frac{\dd\Ec}{\dd k}&=\frac{2\hbar^2k}{3m_0}+\frac{2\hbar^2(k-k_1)}{m_0}=0
+&&\Longrightarrow\ k_{\min}=\tfrac34k_1,\\
+E_{\mathrm c,\min}&=\frac{\hbar^2}{m_0}\Big(\frac{9k_1^2}{48}+\frac{k_1^2}{16}\Big)=\frac{\hbar^2k_1^2}{4m_0},\\
+\frac{\dd\Ev}{\dd k}&=-\frac{6\hbar^2k}{m_0}=0
+&&\Longrightarrow\ k_{\max}=0,\qquad E_{\mathrm v,\max}=\frac{\hbar^2k_1^2}{6m_0}.
+\end{align*}
+① 禁带宽度：
+\begin{align*}
+\Eg&=E_{\mathrm c,\min}-E_{\mathrm v,\max}=\frac{\hbar^2k_1^2}{12m_0},\\
+k_1&=\frac{\pi}{0.314\times10^{-9}\,\mathrm m}=1.00\times10^{10}\,\mathrm{m^{-1}},\qquad
+\frac{\hbar^2k_1^2}{m_0}=7.63\,\mathrm{eV},\\
+\Eg&=\frac{7.63}{12}\,\mathrm{eV}=0.636\,\mathrm{eV}.
+\end{align*}
+② 导带底：$\men=\hbar^2\big/\frac{\dd^2\Ec}{\dd k^2}=\frac38m_0=0.375m_0$。
+
+③ 价带顶电子：$\hbar^2\big/\frac{\dd^2\Ev}{\dd k^2}=-\frac16m_0=-0.167m_0$。
+
+④ 准动量变化：
+\begin{align*}
+\hbar\Delta k&=\hbar\,(k_{\min}-k_{\max})=\hbar\cdot\tfrac34k_1\\
+&=1.055\times10^{-34}\times7.50\times10^{9}\ \mathrm{kg\cdot m/s}=7.91\times10^{-25}\ \mathrm{kg\cdot m/s}.
+\end{align*}
+导带底在 $k=\frac34k_1$，价带顶在 $k=0$，两者不在同一个 $k$，所以这是间接带隙，电子跃迁时要靠声子提供这份准动量。
+
+\tkw 最常见的错误是把两条曲线在同一个 $k$ 上的能量差当成禁带宽度，比如取 $k=0$ 处的 $\Ec(0)-\Ev(0)=\frac{5\hbar^2k_1^2}{6m_0}$，那比真正的 $\Eg$ 大了十倍。第④问问的是\textbf{准动量}的变化，要乘 $\hbar$，单位是 $\mathrm{kg\cdot m/s}$，只写 $\Delta k=\frac34k_1$ 会被扣分。代数时 $\hbar^2k_1^2/m_0$ 先算成焦耳再除以 $1.602\times10^{-19}$ 换成 eV。
+\end{tiku}
+
+\subsection{布洛赫定理与布里渊区}
+
+\begin{tiku}{X-07-1}{习题课 p7 到 p8（习题 1.3）}{用布洛赫定理由波函数求波矢 k}\label{tk:band-x07}
+\tkq 在一维周期性势场中运动的电子，波函数分别具有下面的形式：
+\[
+(1)\ \psi_k(x)=\sin\frac{\pi}{a}x;\qquad (2)\ \psi_k(x)=i\cos\frac{3\pi}{a}x .
+\]
+这里 $a$ 是一维晶格的晶格常数，$f(x)$ 是某个确定的函数，试用布洛赫定理指出上述各种情形下的波矢 $k$ 值。
+
+（题面提到的 $f(x)$ 属于原题的另外两种形式，习题课删去了，解答最后补上。）
+
+\tks 布洛赫定理有两种等价的写法（\pageref{fml:bloch}），这里用第二种最方便：平移一个晶格常数，波函数只多出一个相位因子，
+\[\psi_k(x+a)=\ee^{ika}\psi_k(x).\]
+所以只要算出 $\psi_k(x+a)$ 是 $\psi_k(x)$ 的几倍，就知道 $\ee^{ika}$，再由它解出 $k$，最后按\pageref{fml:bz}把 $k$ 挪进第一布里渊区。用第一种写法去凑 $u_k(x)\ee^{ikx}$ 也能做，但容易凑错。
+
+\tka (1) 平移一个晶格常数：
+\begin{align*}
+\psi_k(x+a)&=\sin\Big(\frac{\pi}{a}x+\pi\Big)=-\sin\frac{\pi}{a}x=-\psi_k(x),\\
+\ee^{ika}&=-1\ \Longrightarrow\ ka=(2n+1)\pi,\qquad k=\frac{(2n+1)\pi}{a}\quad(n\ \text{为整数}).
+\end{align*}
+在第一布里渊区内取 $k=\dfrac{\pi}{a}$。
+
+(2) 同样平移：
+\begin{align*}
+\psi_k(x+a)&=i\cos\Big(\frac{3\pi}{a}x+3\pi\Big)=-i\cos\frac{3\pi}{a}x=-\psi_k(x),\\
+\ee^{ika}&=-1\ \Longrightarrow\ k=\frac{(2n+1)\pi}{a}.
+\end{align*}
+在第一布里渊区内同样取 $k=\dfrac{\pi}{a}$。
+
+补充原题的另外两种形式，$f(x)$ 是某个确定的函数：
+
+(3) $\psi_k(x)=\sum_{l}f(x-la)$。平移后 $\psi_k(x+a)=\sum_l f\big(x-(l-1)a\big)$，求和指标整体挪一位，和原来完全一样，所以 $\ee^{ika}=1$，第一布里渊区内 $k=0$。
+
+(4) $\psi_k(x)=\sum_{l}(-1)^lf(x-la)$。令 $l'=l-1$，
+\[\psi_k(x+a)=\sum_{l'}(-1)^{l'+1}f(x-l'a)=-\psi_k(x),\]
+所以 $\ee^{ika}=-1$，第一布里渊区内 $k=\dfrac{\pi}{a}$。
+
+\tkw 第 (2) 问最容易直接读成 $k=3\pi/a$，可 $3\pi/a$ 不在第一布里渊区，减去 $2\pi/a$ 后才是 $\pi/a$，两者代表同一个状态。另外，$k=\pi/a$ 和 $-\pi/a$ 也相差 $2\pi/a$，是同一个状态，按\pageref{fml:bz}的约定取 $\pi/a$。前两问的波函数都是实的正弦、余弦（只差常数因子 $i$），它们本身是驻波，正好对应布里渊区边界上布拉格反射形成的驻波（\pageref{sec:bz}），所以答案落在区边界并不意外。
+\end{tiku}
+
+\subsection{补充例题}
+
+\begin{exam}{能级间距与动能增量 \kj{1-2}{10}，\kj{1-2}{16}}\label{ex7:spacing}
+$10^{20}$ 个单电子原子组成的系统，允带宽 $1\,\mathrm{eV}$，(1) 每个电子占一个能级、能级等距，相邻能级差多少？(2) 电子速度 $10^7\,\mathrm{cm/s}$，速度增加 $1\,\mathrm{cm/s}$，动能增加多少？(3) 讨论延伸：每个能级放两个自旋相反的电子，能级间距又是多少？
+
+\step{(1)} $10^{20}$ 个能级平分 $1\,\mathrm{eV}$，所以 $\Delta E=1/10^{20}=10^{-20}\,\mathrm{eV}$。
+\step{(2)} 由 $E=\frac12m_0v^2$ 得 $\Delta E\approx m_0v\,\Delta v$：速度从 $v$ 变到 $v+\Delta v$，平方展开后多出 $2v\Delta v+\Delta v^2$，$\Delta v$ 远小于 $v$，平方项可以扔掉，乘上 $\frac12m_0$ 就是这个式子。换成 SI 制，$v=10^5\,\mathrm{m/s}$，$\Delta v=0.01\,\mathrm{m/s}$，
+\[
+\Delta E=9.11\times10^{-31}\times10^{5}\times0.01=9.11\times10^{-28}\,\mathrm J=5.7\times10^{-9}\,\mathrm{eV}.
+\]
+\step{(3)} 每个能级放两个电子，$10^{20}$ 个电子只需要 $5\times10^{19}$ 个能级，间距为 $1/(5\times10^{19})=2\times10^{-20}\,\mathrm{eV}$。
+\step{结论} 速度只变 $1\,\mathrm{cm/s}$，能量的变化就比能级间距大 $10^{11}$ 倍。电子在带内可以几乎连续地改变能量，所以能带是准连续的。
+\ans{$10^{-20}\,\mathrm{eV}$；$5.7\times10^{-9}\,\mathrm{eV}$；$2\times10^{-20}\,\mathrm{eV}$；准连续。}
+\end{exam}
+
+\begin{exam}{1 nm 势阱中的电子能级}\label{ex7:well}
+电子处在宽 $a=1\,\mathrm{nm}$ 的一维无限深势阱中，求最低三个能级。
+
+\step{③ 公式} $E_n=\dfrac{n^2h^2}{8m_0a^2}$，$n=1,2,3,\dots$
+\step{④ 代数}
+\[
+E_1=\frac{(6.625\times10^{-34})^2}{8\times9.11\times10^{-31}\times(10^{-9})^2}
+=6.02\times10^{-20}\,\mathrm J=0.376\,\mathrm{eV}.
+\]
+$E_2=4E_1=1.50\,\mathrm{eV}$，$E_3=9E_1=3.39\,\mathrm{eV}$（用没四舍五入的 $E_1$ 乘 9）。
+\step{⑤ 检验} 能级间距 $\sim0.1\sim1\,\mathrm{eV}$，远大于室温的 $\kT$，所以纳米尺度的结构里\textbf{量子化效应很显著}，量子点和多孔硅能发光就是这个道理（\pageref{sec:band-tune}）。
+\ans{$0.376$、$1.50$、$3.39\,\mathrm{eV}$。}
+\end{exam}
+
+\begin{exam}{$P'=8$，$a=4.5\,\textup{\AA}$，求 $ka=\pi$ 处的禁带宽度 \kj{1-2}{63}}\label{ex7:kp}
+\step{② 判断} $ka=\pi$ 即 $\cos ka=-1$，要解 $8\frac{\sin x}{x}+\cos x=-1$，其中 $x=\alpha a$。
+先弄清根大概在哪。在 $0<x<\pi$ 内 $\sin x>0$，所以第一项是正的，$f(x)>\cos x\ge-1$，等式不成立；到 $x=\pi$ 处 $\sin\pi=0$，$f=-1$，等式成立，这里是\textbf{第一允带的顶}。$x$ 再稍大于 $\pi$ 时 $\sin x<0$，$f<-1$，落在禁带里；$f$ 再次回到 $-1$ 的地方就是\textbf{第二允带的底}。用二分法解 $8\frac{\sin x}{x}+\cos x+1=0$ 在 $(\pi,2\pi)$ 内的根，得到 $x_2=5.141$。
+
+二分法的做法是：找一个区间，左端函数值和右端函数值一正一负，根就夹在中间；取中点算一次函数值，留下仍然一正一负的那一半，如此反复，每次把区间砍掉一半，算二三十次就够精确了。
+\step{③ 公式} 由 $\alpha^2=2m_0E/\hbar^2$ 和 $x=\alpha a$ 反解出能量，$E=\dfrac{\hbar^2x^2}{2m_0a^2}$；禁带宽度是第二允带底减第一允带顶，$E_g=E(x_2)-E(\pi)$。
+\step{④ 代数} $\dfrac{\hbar^2}{2m_0a^2}=\dfrac{(1.054\times10^{-34})^2}{2\times9.11\times10^{-31}\times(4.5\times10^{-10})^2}=3.011\times10^{-20}\,\mathrm J$，
+\[
+E_1=3.011\times10^{-20}\times\pi^2=2.97\times10^{-19}\,\mathrm J,\qquad
+E_2=3.011\times10^{-20}\times5.141^2=7.96\times10^{-19}\,\mathrm J,
+\]
+\[
+E_g=\frac{(7.96-2.97)\times10^{-19}}{1.6\times10^{-19}}=3.12\,\mathrm{eV}.
+\]
+\step{⑤ 检验} 用同样的办法可以算出第一允带底（$\cos ka=1$，解 $8\frac{\sin x}{x}+\cos x=1$，得 $x_0=2.529$，$E_0=1.20\,\mathrm{eV}$），于是第一允带宽 $1.86-1.20=0.66\,\mathrm{eV}$，比禁带窄。$P'$ 越大（势垒越强），\textbf{允带越窄、禁带越宽}，这与紧束缚的图像一致。
+\ans{$E_g\approx3.1\,\mathrm{eV}$（第一允带顶 $1.86\,\mathrm{eV}$，第二允带底 $4.97\,\mathrm{eV}$）。}
+\end{exam}
+
+\begin{warn}[KP 题的三个坑]
+\begin{itemize}
+\item $\alpha a$ 的根不能用 $\cos ka=-1$ 直接反解。等号右边固定以后，左边是超越方程，只能数值求解或者作图。
+\item 第一允带的顶恰好在 $\alpha a=\pi$，这是 $\sin\pi=0$ 带来的巧合，不是近似；第二允带底要真的去解。
+\item $\hbar$ 与 $h$ 别混，$E=\hbar^2\alpha^2/2m_0$ 用的是 $\hbar$。课件里的 $k$ 有时按 $2\pi/\lambda$ 定义，有时按 $1/\lambda$ 定义（\pageref{sec:free-e}），KP 方程里的 $k$ 是 $2\pi/\lambda$ 的那一种。
+\end{itemize}
+\end{warn}

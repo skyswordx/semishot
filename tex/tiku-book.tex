@@ -1,0 +1,56 @@
+% 习题册的正文部分，不能单独编译。python3 build.py <tex目录> --tiku 先整本编译手册，再把 main.tex 的导言区
+% （\begin{document} 之前的全部内容）接在本文件前面，生成 build/tikubook.tex 编译，输出 build/tiku.pdf。
+% 各章的 本章习题精解 一节由 build.py 从章文件里原样取出，写成 build/tk-chapters.tex；书末的公式框索引由 build.py
+% 从手册的 aux 文件里取出，写成 build/tk-fml.tex。所以题目只写在章文件里，改一处，手册和习题册两边同步。
+\usepackage{refcount,multicol}
+\usepackage{xr}
+\externaldocument[hb@]{main}% 读手册的 main.aux，标签加前缀 hb@
+\fancyhead[L]{\small\sffamily 半导体物理 · 习题册\quad\textbar\quad \hbversion}
+\renewcommand{\cleardoublepage}{\clearpage}% 习题册各章接着排，不补空白页
+% 习题册里省掉了 本章习题精解 这一节的标题，按考点分的小节直接跟在章后面编号（6.1、6.2……）
+\renewcommand{\thesubsection}{\thechapter.\arabic{subsection}}
+\counterwithin*{subsection}{chapter}
+% 题目里的 \pageref：习题册里有这个标签就印习题册的页码，只有手册里有（正文的节、公式框）就印 手册 p.页码
+\makeatletter
+\AtBeginDocument{\DeclareRobustCommand*{\pageref}[1]{%
+  \@ifundefined{r@#1}{\@ifundefined{r@hb@#1}{p.\,\hbpageref{#1}}{手册~p.\,\getpagerefnumber{hb@#1}}}{p.\,\hbpageref{#1}}}}
+\makeatother
+\newcommand{\hbtkfmlch}[1]{\par\addvspace{6pt}\Needspace{3\baselineskip}\noindent{\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\hbtkfml}[3]{\par\noindent\hangindent=2.6em\hangafter=1
+  \hbox to 2.6em{\sffamily\bfseries #1\hfil}#2\nobreak\leaders\hbox to 0.8em{\hss.\hss}\hfill\nobreak\hbox{#3}\par}
+\begin{document}
+\frontmatter
+\pagestyle{empty}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries\sffamily 半导体物理 · 习题精解\par}
+\vspace{0.8cm}
+{\Large\sffamily 半导体物理 · 入门手册 配套习题册\par}
+\vspace{0.5cm}
+{\large 总复习 · 习题课 · 教材课后题\par}
+\vfill
+\begin{minipage}{0.78\textwidth}\small\setlength{\parskip}{0.8ex}\setlength{\parindent}{2em}
+这本习题册收录入门手册各章末尾的习题精解，题目、题号和解答与手册完全相同。每道题的框里依次写着题目、思路、解答和易错点，框标题的右边是题目的来源。紧接着的题目一览按来源排列，拿着来源逐页对照，就能找到对应的题。
+
+解答里提到的页码，标着手册的是入门手册的页码，其余是本册的页码。解答用到的公式框沿用手册的编号，书末的公式框索引按章列出每个公式框的标题和它在手册里的页码。
+\end{minipage}
+\vfill
+{\large \hbversion\par}
+\vspace{1.6cm}
+\end{titlepage}
+\pagestyle{fancy}
+\markboth{题目一览}{题目一览}
+\input{ch00-tiku}
+\mainmatter
+\input{tk-chapters}
+\backmatter
+\chapter*{公式框索引}\addcontentsline{toc}{chapter}{公式框索引}\markboth{公式框索引}{公式框索引}
+\noindent 下面按章列出手册里的全部公式框，每条是公式框的编号、标题和它在手册里的页码。
+
+\medskip
+{\small\setlength{\parskip}{1pt}
+\begin{multicols}{2}
+\input{tk-fml}
+\end{multicols}}
+\end{document}
